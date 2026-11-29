@@ -1,61 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795524254;
-	b=5QyTK9WS6PK258f41Uct4D6FDs7NX0ikEGeOk8u1RBNCqrBKr8WEqPCfZaYHAlmBt+gZ
-	 PFVtWk/hdHD8NeIxNBvMQCURtujAfNahRbMiQsF7C7crufjIK+YNCx9aJymbXS/7kF4l0
-	 dsyVZw64Op8XVpYRZ2FyiJC9tYJ9Td5dlGmn8q92AMuxPI17Z/u2Ytrgji4ScPAsyOBR1
-	 x1WB+GCFFJr0C9wAenkRnfq3/y+ayU8szJKjKpZqPd5iSUE7OYUy140FV3AiQwIyJITH0
-	 sYPnaejJKyW7UfkEyDdx+9aXN1io5HIYSP9kYU0BQ3u+C2oqpO9CObr2z/Wa7y+1ZJg==
+	t=1795974766;
+	b=1/+gs3fuQHxF9t5xT40STvVqCosUhNBWwWaQl9GwcZ+8fahj+6zvOrID0m/3qDEz8Kp6
+	 VJt1Zzud8QFJoLIr/O9pPGBCZj32aPpQNqzbBftpBZ37d4hYBIDkxYdUCfaFPIlupGoo5
+	 zwCkCIkTvtbOMJM+QvOJj97+/7+z4XSvjw92whoXCC6hc7p/9mJ/4V+nDAdpt9ryqC/ej
+	 mdmPwrQ4zsq1KwyWnyyLTbWCy4z1aukK84MQJ/by3oMl2sW5jkZNsL2Vbb6+CpLagSgW0
+	 Mo9Uv3yYAZnLCHUBNBx7DNr0AOSPawuyq5mkSH2MTHiLdl1sRvPRhvp7UfU5DrN3FjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795524254;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=N3NTmfX35b2vV6UrMxA0DBPxvecP96wM7O5DoxJIPqY=;
-	b=X73p5O2gn8Fb+Wb3OxmlaQy+pv4Oa/sGLd42tgSrZvj87ICUB9HZNYpLe94WRs9AGgOx
-	 TMDZgjz0sWlkWUpgNuyy4gVrsy+7La6NIgEgk4xkxXtbYgLEtrcEzioMMe6v5O35e9GB0
-	 wJa7HV79Dq8se7wLi9+HVte7SNYn4OKz5qEntHzX2Ux24mnzv2SPU5MlnQVLm9Axe2KLt
-	 2PvgDEcCAI+V3VZJpy5P8Z+dmA+3Bv5zf6TUM9A4uS1olAkymjXI8WiHASADtf5VedMPh
-	 wXb+C4eFUzS2CsV9emiBLiYomSkSH+WvXJ81fRRgID7mo92a2KEOgVWlT5N1GLAighw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974766;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:User-Agent;
+	bh=6O60BMW28OwzmifnjLvjd0DVc+1+4CqzgM9Q+CuVIbE=;
+	b=QQF/hA1u2qrH/MeZ1zGf+Al0Zg+FiyKdRvBj3OG4Dw97WLA8LBxuIwIpQJm5vLqLaZmP
+	 aNJ2Al4q1xc3XLaJ2PZ5HeHJ7RjZxVlDzk/a9pV4IzvFodZsFt9GGCslWM6hQ/ZE4LRWN
+	 94sX3TD4AY5AZk84m43DTdkQIN/GqmL4PjpcXSICOYZB4jc5RrWOWVNd6tM/Lr5NllmsA
+	 4u9837+VGjpMkEv56hrUaHxUqlb7hYkjU7/X4ybQfTYZoeb0P2BuxhNq6flQNWNbGnD3C
+	 9yxXp+vvIYqi8ynz+iYLTKIWmJdp7TltD2Vu6koy0PX+uBqH2JpeEi8tauCI9cRD7fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=l4dtxQ4R;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xBJtS/Gx";
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5D1606A322
-	for <mhi@lists.linux.dev>; Tue, 24 Nov 2026 12:44:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA5D1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12C2606A323
+	for <mhi@lists.linux.dev>; Sun, 29 Nov 2026 17:52:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F12C2606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=l4dtxQ4R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=N3
-	NTmfX35b2vV6UrMxA0DBPxvecP96wM7O5DoxJIPqY=; b=l4dtxQ4RqQ/yceEb/K
-	yIFCu72UhYrVxChs+mcZUOBVlFkrMejN174rUcGCMo7ToULhdap9F8BqnwlhmmUU
-	KbHIe8nnYA8RfTxV4RnPGFb+XjsBI3RQ8Q1mCsWEZRVe0gNKePSXsxd4qf1q7iM7
-	m92EUFefLeW6uxYikp8THgYyg=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDXH4WDhgVrkSAEKA--.1379S2;
-	Tue, 24 Nov 2026 20:43:51 +0800 (CST)
-From: Hongxing Xu <xing1989093@163.com>
-To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-	mhi@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	xing1989093@163.com
-Subject: Re: [PATCH 1/2] bus: mhi: host: Add debug port personality switching
-Date: Tue, 24 Nov 2026 20:43:18 +0800
-Message-Id: <20261124124319.2316-1-xing1989093@163.com>
-X-Mailer: git-send-email 2.40.0.windows.1
-In-Reply-To: <6b3fbc60-34ec-4b7e-bbc7-84a0ec5d496e@oss.qualcomm.com>
-References: <6b3fbc60-34ec-4b7e-bbc7-84a0ec5d496e@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xBJtS/Gx
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3282db206d3so630107eec.0
+        for <mhi@lists.linux.dev>; Sun, 29 Nov 2026 09:52:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795974764; x=1796579564; darn=lists.linux.dev;
+        h=user-agent:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6O60BMW28OwzmifnjLvjd0DVc+1+4CqzgM9Q+CuVIbE=;
+        b=xBJtS/Gx1srJGDbBsTP7TugNUjFm0226FP0uhPr79drPVHW4lyhoo/Fa8z5TScyn7x
+         Ke6xo/j7/t5CdzGXfhqkU8HF8ktyBhfxsXow9CxTMUxW74AUu7rXQZ5pEv/o8FP99ry7
+         OqZyxb79qK/Mjmr3UtM8U/6wgXbvlA2LzLM0XlffWjtulbWPXs15Fw/eWCwKYeJsFdgb
+         AICoQoJ8Z7gI8VswCg3rWtNxdll6VGf36ojYxKOkDZoXIl0IVx/SXwvZhuMzIWGFrmZ2
+         jly50uSw0/RwceB82H/k5Dc5BHbwzCcaHJklAXdc8CG1i6RYrg7ulM3KscmBex8U174a
+         NePg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795974764; x=1796579564;
+        h=user-agent:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6O60BMW28OwzmifnjLvjd0DVc+1+4CqzgM9Q+CuVIbE=;
+        b=2DLeisxfQ4iVWamSnwKOy+5jVip4fFWBlTiF+cSfbFIkCBGfVmW2JX4ZY8nxutHZWU
+         5/nx/P2REDStfGwIsBjiI/XeBwqlOeoakdV3UoGzgvWtPYykMmSaUujBg467YN+RtDfc
+         Is5HXLxg5nwuyFtEqJ7Bx8GVSepUOMo2/9bgKRrZQYu4K7M3jX8qcJwz0SWYSPm53wN2
+         b7vBk9KtSa7Y99R1I88OTGfe9H02uS+6ldrotL40UtrqIs0zDqyPaPPpp1+PrDgwseAq
+         /SSapW0fr/eJadmKsBmdINwpjbc/dBN5lOhMo5u6TkGiPJhL4mrya8RaFKa/5RmFEVaX
+         Dk+w==
+X-Gm-Message-State: APuU4Z8sy9sIAhgdB/UhMAMzCHEs+C7EsJBIhMHSsOwUPjDmoUzwnSAw
+	4X0Grvnor+yw9oSbg7kbA54f0p3QVZjLU/AgilPxOLd9rprfsqzkHv9l
+X-Gm-Gg: AZFdTZebcz/lBt8HgzC/0euJom+kNSxkb/dn4s2hFGcKOZOvBm1cY/MkWaHXtQmSsVR
+	BD0XA6LgHxbjPLm1DzLR43YSwZgCyxkJ3+D6P5n5xC+CyQZuhmZP9GbD3ZwN8cTMUVhVx3sw43t
+	jXPkYsTNYEvQbsqb1fyWn9PZ904fOuqDSUKfyaEIzCfb6nZsU1av4knLEk2ytgRUBJqCnXUwEoJ
+	U3n/PHm86dsd24ABh0DE8tMIafRuhvYqERYFFCjWx3+WzbhlpX7i2EQxBsK05TWC1B8crEhgLUX
+	ucbcZ6TT/odUdDyLicTe2eWa3CQM0EQQusOOiT0Jr8KftLkguNErVwRXaQatJiMe0MCksB32wx5
+	We/e0S+EFmoHFMt5SEqndVBwWbC2teG1lTXFuePwQc3n+TPtWMoFdQ/XdP/pk1qrY3Wv6PbliJb
+	UBZGYlxnxS4uAxgIMq2MeVv88Y/MhLSSzVChxdiW/B9UGe2lX+IEhHZ90VdlcuTEKLD/tAtjdIG
+	DG7f4uVYhoVWIxv/4UZQgZCPCnLitXo68JH31aE0zSI2tOaoC3sZQSKTKeMeMpCRv8SE6ubQNUf
+	l0kyjTWaSusD0fR96eb5STHacQTpSGZp6o9pTHEVuHV3JSYOjJ1QVPWq5UUj8vyl7wT452EgPZz
+	bvOmRfIsNf0aNOnwqtg==
+X-Received: by 2002:a05:7300:f498:b0:386:a716:916b with SMTP id 5a478bee46e88-386a7169544mr25174331eec.31.1795974764026;
+        Sun, 29 Nov 2026 09:52:44 -0800 (PST)
+Received: from asus-ux3405ca ([2400:9800:1fb:2697:73c:c835:c2f3:172f])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385c6830815sm84200918eec.20.2026.11.29.09.52.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 09:52:43 -0800 (PST)
+Date: Mon, 30 Nov 2026 00:52:39 +0700
+From: Muhammad Huda Nugroho <mhudan21@gmail.com>
+To: mani@kernel.org, jeff.hugo@oss.qualcomm.com
+Cc: mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] bus: mhi: host: pci_generic: Enlarge the generic
+ Qualcomm IP_HW0 rings to 512
+Message-ID: <20261129175239.Kyoce%mhudan21@gmail.com>
+User-Agent: mail v14.9.25
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -64,95 +93,57 @@ List-Subscribe: <mailto:mhi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mhi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mhi+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXH4WDhgVrkSAEKA--.1379S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCF45Ww1rZFyfur1kJryftFb_yoWrXw4Dpa
-	nxGFZrJw4kJF4Skryv9F48GFWS9FZ7GF43GryDC345C398G34Svr1FqayYva47CryIqryj
-	vrZ8JF9xua4DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRYg4-UUUUU=
-X-CM-SenderInfo: 50lqwiqzyzimqt6rljoofrz/xtbC3wjfnGsFhoipFwAA3K
 
-Two questions, both pointing into this patch, so answering them together.
+modem_qcom_v1_mhi_channels gives the hardware-accelerated IP_HW0 UL/DL
+channels 128 ring descriptors. On a Quectel RG520N-EB (SDX6x) behind a
+dual-core Cortex-A53 (IPQ5018) that is too shallow: under sustained
+downlink the DL ring drains faster than mhi_net's delayed-work refill can
+replenish it, the ring runs empty, and the modem's hardware DL engine then
+stops for good - rx frozen, tx still flowing, link still up, and nothing
+short of a modem reset recovers it. It wedged after 30-43k packets, a few
+tens of MB.
 
-> > +What:           /sys/bus/mhi/devices/.../debug_ports
->
-> Why sysfs and not debugfs?
+Give the two channels 512 descriptors. 512 x 16-byte TRE is 8 KiB of ring
+per direction, and the deeper ring absorbs the refill latency: the same
+board now sustains 648 MB (450,768 rmnet packets at ~2.0k packets/s) with
+no stall, no rx error and no drop, where it used to wedge an order of
+magnitude earlier. The dedicated HW DL event ring (2048 entries) already
+satisfies the "event ring >= 2x channel ring" rule.
 
-Because this is not a debugging aid. It is a documented ABI that end
-users and provisioning tools drive on a shipped system, and it has to
-remain available there.
+512 is also what Qualcomm's own out-of-tree pcie_mhi driver uses
+(NUM_MHI_IPA_IN/OUT_RING_ELEMENTS), and what two profiles in this file,
+mhi_sierra_em919x and mhi_mv3x, already use for channels 100 and 101.
 
-What userspace gains is the ability to bring up, on demand, a group of
-ports that a given firmware product configuration does not enable by
-default: the diagnostic interface, and the same applies to the ADB and
-AT ports. A single switch that creates or destroys that whole group is
-what is needed; poking channels one at a time is not. That is why it is
-described alongside the other controller attributes in
-Documentation/ABI/stable/sysfs-bus-mhi.
+Note that the table is shared: mhi_qcom_sdx24_info, mhi_qcom_sdx55_info,
+mhi_qcom_sdx65_info and mhi_qcom_sdx75_info all reference it, so every
+generic Qualcomm modem matched to one of them gets the larger rings, not
+just the RG520N-EB this was measured on. The cost is the extra 8 KiB of
+coherent DMA per direction and per channel.
 
-debugfs cannot serve this, for two concrete reasons.
+What has not been measured is a faster link: the testing above ran at
+25-35 Mbps, and a link several times quicker could drain even a
+512-descriptor ring within one worker delay.
 
-The first is availability. CONFIG_MHI_BUS_DEBUG is a bool with no
-default, so it is off in the configurations product kernels ship, and
-it is a compile-time switch: with it disabled, debugfs.c is not built
-and the calls in mhi_register_controller() resolve to empty stubs. A
-user who needs these ports would have to rebuild the kernel to get at
-the control, which is not a usable interface.
+Signed-off-by: Muhammad Huda Nugroho <mhudan21@gmail.com>
+---
+ drivers/bus/mhi/host/pci_generic.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-The second is capability. MHI's debugfs already exposes states, events,
-channels and devices, and all of them are read-only listings. There is
-no debugfs entry in MHI that can create or destroy an MHI device, so
-this is not a choice between two equivalent interfaces.
-
-There is also a security reason to keep these ports off unless they are
-wanted. The diagnostic and ADB ports on a WWAN module are a meaningful
-attack surface, and a module that does not need them should not be
-exposing them. Hiding that decision behind an interface that is absent
-on production kernels would defeat the point.
-
-> > + * @debug_ports: Whether the debug port personality is active, ...
-> > + * @debug_ports_pending: Latest personality requested from userspace,
-> > + *		 applied by debug_ports_work
-> > + * @debug_ports_work: Applies @debug_ports_pending from the ordered
-> > + *		      high priority workqueue, ...
->
-> Are these optional?
-
-None of the three can be dropped for this feature to work, though none
-of them is populated by a driver either.
-
-debug_ports records the personality that is currently applied. It is
-read by mhi_chan_is_available() on every enumeration, which is what
-keeps a debug-only channel hidden while the commercial personality is
-active, and it backs the sysfs attribute so userspace can read back
-what is in effect. It belongs to the controller because the setting
-covers the controller as a whole.
-
-debug_ports_pending carries the value userspace has just written. The
-create and destroy work cannot run in the store function itself:
-channel devices are created and destroyed by the state transitions on
-the ordered hiprio_wq, and pm_mutex does not exclude those transitions,
-because a transition releases it before calling
-device_for_each_child(). So the work has to be queued on that same
-ordered workqueue, and by the time it runs it needs somewhere to read
-the request from. Keeping it separate from debug_ports also keeps
-"requested" and "applied" distinct while a switch is in flight.
-
-debug_ports_work is that work item. It is initialised in
-mhi_register_controller() next to the other work items, queued on the
-ordered workqueue, and flushed by the store so the write returns only
-once the ports exist.
-
-All three are zero-initialised, so a controller that declares no
-debug-only channel starts in the commercial personality and behaves
-exactly as before. I am happy to say so explicitly in the kernel-doc.
-
-Could I ask what you have in mind here? If the concern is that the docs
-should mark driver-populated fields as optional, these are not
-driver-populated and I can word it that way. If you would rather this
-state lived somewhere other than struct mhi_controller, I would like to
-know your preference before reworking it.
-
-Thanks
+diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
+index ca9ef4a..9635ab0 100644
+--- a/drivers/bus/mhi/host/pci_generic.c
++++ b/drivers/bus/mhi/host/pci_generic.c
+@@ -328,8 +328,8 @@ static const struct mhi_channel_config modem_qcom_v1_mhi_channels[] = {
+ 	MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
+ 	MHI_CHANNEL_CONFIG_UL(46, "IP_SW0", 64, 2),
+ 	MHI_CHANNEL_CONFIG_DL(47, "IP_SW0", 64, 3),
+-	MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 128, 4),
+-	MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 128, 5),
++	MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 512, 4),
++	MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 512, 5),
+ };
+ 
+ static struct mhi_event_config modem_qcom_v1_mhi_events[] = {
+-- 
+2.55.0
 
