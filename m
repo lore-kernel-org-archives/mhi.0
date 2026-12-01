@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145006;
-	b=N9St+no4xeQ/pjCH6joLlV4JvIcvegypH31aW77tsdh1tNgqaBQwrUjd6L5BNOJoTUci
-	 Q0hKR6+2UeqQnlEs65C6xoqhtXjIg0BaGdZnlPqGnADpkMfYY0RBiRKIj521XR0Y5O3uL
-	 +S919iRHeRxersBjVWg0kbsP9N5RqllirfuIacFTgiyTjPzqO/kTTsSuH/E3OJ56k53/v
-	 9idFZjI7KTDInyvjTCZCT5JPrW0ZHzSAZlEaO1H1nveu+1n1yJb66S7gjNwd8oXqlf9z+
-	 yn5aI/0DJCAoX5mYi8cZOi3VC5WctaANEixkWtKxguecEhsJ3IoZG72Qf4CsFS5PduQ==
+	t=1796146448;
+	b=42J370D3WJ1AvOrZ7Uqs5v69qfE6NZ3gPxrf+EET4wSCy48tALr7T2YUBj3oGJaT2kTy
+	 uwat4qMUv0PSqgMddxEBCaFgIsAsrw+taa6L5InBU05G5uVc5rngDgglF5eCwqXByDEyA
+	 6HnwFN81tBq15sku/pgSH6kTwut/qARimWaH3PqBJ26njwNM6KiFr8FO9KUbBA4JPYYub
+	 mNCdpk+6RSx7ibJeCfJq8o6HtGhdRS0J75skVvYQUqDLV42OUutkW+rESXqmhOPFWzjrH
+	 +uqwbpU9SE/ctTC9THH5XQrcmmojEZqKbX9mO/7EFZgE/eCHsyZTpBTDjpiPQ1rGxVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146448;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=NFTACIpWfFG7yhHVgVJeoMy5dVp1Da3VGKgZ9W0aQN8=;
-	b=iXtslpZlVGYfj9ht8n/4dmLKmotu1BNRq5bjuyYhcOTQ8MdzaS0ACf+r+zh++p6r9YLK
-	 rVMKR0xm2gm6v1w4oJjNwPX/FE/dO4gAPtaSB8hw22WiokdoGJ/LsMoQUtR3QqywELwW8
-	 iTjYJZfpFhNXnpbdJTo6DHbQ+My6hZkVLAA3LmHWvb3ZKGQpnbt0ffoT5etthYljb1p+/
-	 xnEdeH70Z6mWkMV8iG2Dw+XFD7DconcAwMKM0AGZYXlS0rnHl+pzxhdngEH0MIM/Vs0r7
-	 KNIFjmcAoN3N15zqi932mLprBiWH6OS0WPR4divvT+mbIyXduNd8T/LPhhvJX2VdJGg==
+	bh=eZlFcTNq7+c5sZAjqYvHwj07394LVnhOmPOehluecgA=;
+	b=yqMTugCy4ix6KRm+iQUuTdTHGYfcg9yK/3XCX/9znpxvyUEpHQ3YzT4D/tXBGoF3Pf9v
+	 7onGjys5cliP+qrOZYRzIZTUnYuMrDfV34QfLg90dMSomQz5M0no9e/kGHQpU4uWVTIlv
+	 SzhG/QTOonhgXcBz4iYBp/WEINRhwGQNO1iVK06jZsdst3q9qLJ5hizM1xfwQstK+Fyky
+	 pQ7xn8Ou23Bze7p58MCE4GtZAWq3saZ9+5xebMd8MjZDKEghByv4kbnakVKd/jmiYRqHl
+	 ErdxQvhhq2sZ6uQmUR/2FX+Fbl1pi1a+cEyTigzl1F7H7jv2AThSLbmYo7Zs4KtZJaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGPyuFZv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hl7HVzo7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4ED0606A322;
-	Tue,  1 Dec 2026 17:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22ECB606A31A;
+	Tue,  1 Dec 2026 17:34:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGPyuFZv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74A371F000C1;
-	Tue,  1 Dec 2026 17:10:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hl7HVzo7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F10FA1F00897;
+	Tue,  1 Dec 2026 17:34:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796145006;
-	bh=NFTACIpWfFG7yhHVgVJeoMy5dVp1Da3VGKgZ9W0aQN8=;
+	s=k20260515; t=1796146447;
+	bh=eZlFcTNq7+c5sZAjqYvHwj07394LVnhOmPOehluecgA=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=hGPyuFZv1BltdExJZaBX6jr21gAi8nhRPM1yBN243mileHrF+8/U/Ri8mBJbcNSb9
-	 jIsM0/rTus+bh7KBJLQfx7AmiUm1qYAWaPy1qhqpRSs1oSKaaWK8s8R6aGCLcCEvwE
-	 GNKzpsM52283gY5w7mTbHi0c05ozLAji0PXg7R9zZZkwPlMuo/simkdFLSj4NJHGq7
-	 fUVaBWg1wtz02diFUW2Ihrcpy0JqFX7yOaywYFBmxeRwYa268w3Sr3Cq9mgkG8hkW+
-	 6o56uAF5VXfxkS1aPlVk1f3kZ5VStO5PXCfp5S5CxY42o3yGr5Dv+EshTX0eMVyCA1
-	 0vtp7Cz8NXAgA==
+	b=hl7HVzo7VqNZ4RcUv7gDTqXQYwo4V2SAeIQzg0gO9fheGpBnQqleuvJ2Uy1OK+ZUa
+	 moaJoUHA2a2h8VFZRn3ay9984z63+sH0/G+62tX72z3JOtzlhV5E4hcqKQ0w8951m8
+	 MQo1zD/4DPJJpGdk3ypENxtsU798Z9PFNVE7uaUe7RBinntv6QF+LHQ2j6kDiVspBs
+	 e+enu3FssfMMSOXoM4smQAAYFAXX353AAuzGzxmGJkbxmKG7wm7OIaDVFBAiLNfvAv
+	 FTWzE7GMySaXY+wQhRGKXtpgHIC/LQgppNEIjFSpkrvMWMzCu9Ife4OVEy6TDcaWBW
+	 kDMKLrT+cQmuA==
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -51,78 +51,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH RFC v2] bus: mhi: host: pci_generic: Add MBIM-mode
- config for generic SDX65
+Subject: Re: [PATCH] bus: mhi: host: Only expose controller sysfs
+ attributes on the controller device
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: Haipeng Lin <jimmie.lin@gmail.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev, 
+To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+Cc: Slark Xiao <slark_xiao@163.com>, mani@kernel.org, mhi@lists.linux.dev, 
  linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- daleyo@gmail.com, Johan Hovold <johan@kernel.org>
-In-Reply-To: <20261110-mhi-sdx65-mbim-rfc-v2-1-f1d71a5ac9ab@gmail.com>
-References: <20261110-mhi-sdx65-mbim-rfc-v2-1-f1d71a5ac9ab@gmail.com>
-Date: Tue, 01 Dec 2026 22:39:59 +0530
-Message-Id: <179614499964.121678.13541281586934066290.b4-reply@b4>
+ stable@vger.kernel.org
+In-Reply-To: <ca6de262-80e3-4c38-8f3c-122712d3f54d@oss.qualcomm.com>
+References: <20261111115659.11943-1-slark_xiao@163.com>
+ <826c1746-137b-4a5a-968e-8e0449a25e78@oss.qualcomm.com>
+ <3cb75687.54e4.1a1ed794488.Coremail.slark_xiao@163.com>
+ <ca6de262-80e3-4c38-8f3c-122712d3f54d@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 23:04:01 +0530
+Message-Id: <179614644105.121678.8972170254912502442.b4-reply@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2200;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3810;
  i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=0Ob1qSbUBEPTnSWoMivCjZY6Ey3S3NKKQAhKTNNDN0g=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDv9qRE0Dklq5j8LlJGvUy+9Qe/y5uMdJbke5m
- vm5O5+mmCKJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaw7/agAKCRBVnxHm/pHO
- 9auTB/0QuiavrKPoQN+RpX/aGAuC7KCX+mgC9ZBk+3sFt5c9XRQ22TrY2Z/+rp+VRuGzpB3IXxX
- zh80pvmo+obTG2s2JHWRDE4wUN3WDClsgNEdNUFPvXeww7/8MhxcAKaG7gbn2eO0G2UNvENseb4
- BAz4TbtuFaaG39AaLzMG8UKis/86WofXfdEgDXIWyA41uLHZ6aqj7HWArVehmjiIlIMoal5zlkv
- xokZQgwG31nOdFX9vj//csch7RZ1izf1gAdM2+ypSOGJSGEa9aVWLADEupzF/+45al1teBgRQxY
- tnNLcR3M6oj/Lmbg+FNcsUGczj753n831kNcQGtYTWcLt1D1
+ bh=RvI9Blk4Ym9EOdh+RzZC5J9nWddG5yTx3NxASOUidL4=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDwULWaEZ9281CnGX6giSY+FhxUC8Ixy0jBBsT
+ Q3w/Ufh3XqJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaw8FCwAKCRBVnxHm/pHO
+ 9dmFB/sHfDAbISqyAWteVkC/tEAX1Muh69FZXG60u650Kqb2HYQovBg93aDZXSCLKgbZicEFjr/
+ FSaLYkF+j7yVgpDZoMcBcN5l81T5iY+xpfOoOC4DFdry/qAz8803frFUWuIO57VRJl6+tbeqtII
+ N6196JbncyCz3EWVoJCZcq3hq0taB6vG04EX8w4gdFQg6xZsWC95qr5c9W6nLTJltOIQbXUZZ93
+ G/xgWvrLlZTrvONeYXZwOiSqvcAI+vPeT905P4XygjHO4mdbmIaLZiocE2x6c0+hnfr5blbbVVM
+ 9JVm0wxjTBVifW52ElTrOcq+Qse/dwjzYWkORV4Ge61/dsIp
 X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
  fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On 2026-11-10 20:06 -0500, Haipeng Lin wrote:
-> The Surface Pro 11 5G carries an SDX65 that enumerates with Qualcomm's
-> generic IDs (17cb:0308, subsystem 17cb:0308) but runs the MBIM-mode
-> firmware it ships with for Windows.
+On 2026-11-20 09:45 -0700, Jeff Hugo wrote:
+> On 11/18/2026 12:05 AM, Slark Xiao wrote:
+> > 
+> > At 2026-11-14 02:42:46, "Jeff Hugo" <jeff.hugo@oss.qualcomm.com> wrote:
+> >> On 11/11/2026 4:56 AM, Slark Xiao wrote:
+> >>> The serial_number, oem_pk_hash and soc_reset attributes are registered
+> >>> through mhi_bus_type.dev_groups, so the driver core creates them for
+> >>> every device on the MHI bus.  MHI client devices (the per-channel
+> >>> devices such as mhi0_DUN or mhi0_MBIM) are also MHI bus devices, so
+> >>> each of them ends up with its own copies of these files even though
+> >>> they all operate on the same mhi_controller:
+> >>>
+> >>>     $ ls /sys/bus/mhi/devices/mhi0_DUN/
+> >>>     driver  oem_pk_hash  power  serial_number  soc_reset  subsystem  uevent
+> >>>
+> >>> This is wrong for several reasons:
+> >>>
+> >>>     - The attributes describe the controller, not the channel.  Their
+> >>>       callbacks all dereference mhi_dev->mhi_cntrl and read BHI registers
+> >>>       or issue a controller-wide SoC reset, so writing soc_reset through
+> >>>       mhi0_DUN resets the whole device while looking like a per-channel
+> >>>       operation.
+> >>>     - oem_pk_hash reports failures with dev_err(dev, ...), so a single
+> >>>       failing controller produces one log line per registered channel
+> >>>       device instead of one.
+> >>>     - Userspace has no way to tell which copy is authoritative.
+> >>>
+> >>> Move the attributes off the bus and attach them to the controller
+> >>> device only.  mhi_register_controller() now installs the group via
+> >>> mhi_dev->dev.groups before device_add(), while the channel devices
+> >>> created by mhi_create_devices() are left untouched.  No functional
+> >>> change for the controller device; the files stay at the paths listed
+> >>> in Documentation/ABI/stable/sysfs-bus-mhi.
+> >>>
+> >>> Note that trigger_edl was already handled this way, through an explicit
+> >>> sysfs_create_file() on the controller kobject, which is why it never
+> >>> appeared on the channel devices.
+> >> I agree with the rationale, but this does appear to change uAPI. Are you
+> >> sure no one is using these on the channel devices?
+> >>
+> >> -Jeff
+> > Hi Jeff,
+> > For oem_pk_hash and serial_number, all interface returns same value.
+> > I think there is no need to keep these interfaces under the channel
+> > devices.
+> > 
+> > For soc_reset, it write the register directly and it works for the entire
+> > device rather than a single channel.
+> > 
+> > So I think there is no problem to remove them.
 > 
-> Control is MBIM only (the QMI channel never answers), and data on
-> channels 100/101 is framed as MBIM NTBs: the modem reports a WDA data
-> format of raw IP with MBIM aggregation, up to 32 KiB downlink.
-> 
-> The generic qcom-sdx65m entry names channels 100/101 "IP_HW0", which
-> binds mhi_net. mhi_net expects raw IP, so no data session can work.
-> The MBIM-mode modules in this driver name them "IP_HW0_MBIM" instead
-> which binds mhi_wwan_mbim.
-> 
-> Boards with a Qualcomm-ID modem in MBIM mode have so far been told
-> apart by subsystem ID, like the SC8280XP CRD's SDX55 (17cb:010c).
-> This modem carries the generic subsystem ID, so select an MBIM
-> configuration by machine compatible instead.
-> 
-> Like the SC8280XP CRD entry, reuse the Foxconn SDX55 channel config
-> which works with this firmware. The MRU is 32 KiB to match the
-> modem's downlink aggregation size.
-> 
-> Tested on a Surface Pro 11 5G (Surface_Pro_with_5G_11th_Edition_2077,
-> modem firmware 251216-DE-dc49bb9-00197) on a v7.2.11-based kernel:
-> ModemManager registers the modem on wwan0mbim0, uses wwan0 for data and
-> wwan0at0 for AT commands, and connects over LTE and 5G NR.
-> 
-> Assisted-by: LLM
-> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
-> ---
-> Hi Mani and Jeff,
-> 
-> A follow-up to the RFC I sent last month (linked below). 
-> 
-> I tested the Foxconn SDX55 channel configuration on this modem and it
-> works, so v2 reuses it like the SC8280XP CRD entry does, and only the
-> selection is new. Hope this makes the patch clearer.
-> 
-> I would appreciate comments on whether matching the machine compatible
-> in probe is the acceptable approach, or if you would prefer a property
-> on the PCIe endpoint's DT node (although that would be a bigger patch)
+> These are uAPI. The golden rule of the kernel is that we do not break 
+> userspace. It does not matter that their existence is a "bug", if there 
+> is userspace using them, then we must keep them.
 > 
 
-Sorry for the delay. Got held up with business travel. I've just replied to your
-RFC: https://lore.kernel.org/mhi/179614425365.121678.10359650275079684909.b4-reply@b4/
+That's certainly true.
+
+> I could agree with you assessment that having these items on the channel 
+> device is a mistake (and I do), but that does not change the rule.
+> 
+> So far you have not provided any data to say that userspace is in fact 
+> not using these, and therefore removing them would have no impact.
+> 
+> Without that analysis, I am sorry to say I am uncomfortable proceeding 
+> with this change.  Mani is free to ignore my concerns and apply this 
+> patch at his own risk.
+> 
+
+No. I didn't suggest dropping the sysfs attributes from the channel devices
+altogether. Since these channel attributes are ABIs, they need to be documented
+in 'obsolete' directory in the ABI documentation first with a proposed removal
+version and then the existing entries in 'stable' needs to be tweaked to be
+controller specific. And then we can remove the channel specific attributes
+only after the proposed kernel version.
+
+But now I'm really thinking if it is worth doing or not.
 
 - Mani
 
