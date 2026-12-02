@@ -1,124 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796206561;
-	b=ocrAe/o0vxOWaU6shh8tJ1mYQrw54NLvUdomCZxDjHOqqD5y97HfmyRNSOE9cvijYlk9
-	 FGv96Bpc09Q3XdsgTdB6th1UZlPEKGKXeBv0UdOPn99qUSjqHqpnnBSCPooyTnUsgVRmm
-	 mm4+28WUZ5410M727Ark1+dSYmnEGa0YG8WlF2407ycPdG3nW2Tf1ACKag6Tq4KbMFz1E
-	 GTWox3wnhIsSgt3OUviN2txWlxlTWgLH9JAaQzMM5xGz5LCd7Z6SkHQ15aIRrZdSiYDx0
-	 vk7R7KTl7EZyzmVZrn4OMsEQE/BBoWs2849nqg08Zu22ks8wBuGimsGAs1W/uOWDSvA==
+	t=1796206804;
+	b=m0zKeizHsoK49tBpok8U8q5isT7GrFEGk+uUmnvQ77nPTSeyGy0B3AXDq9K4Bd/ihpOn
+	 S0vzN5X058oz+YHZIo7qCI/suChVGgwzafadlNsLbO6MrmHF0niCCkxGmC6Zt9nYmgXeo
+	 SaWmD5M4pColQ/YWlYULprn4Tc5g4dHYQbG2AwHS6ROvHgbEta0/iOdppaCx9ymRm9YUK
+	 ZGsRLy19ApQfSoCjODDH5jW9Yp4M1d/k7WdD1mX8eKw87IiZsmm1QW7bn9868VBz8LFf/
+	 Idxkg9qM9d70HRwPpOEOeQQ+zx5cJsUe+6Q6WrP6bvWiiIciVzc7HYxjMch7SSdSqPQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206804;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
 	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=1Dk+rxp5PjbYIIFd/7tMxRFQh0keMVzt/YNwwHTXxUc=;
-	b=EwzaCPSwdXCKnN1ngytoJ3eVGxvjr6M3+IB0K+kvAR19lz1UTaKze6MSG+DBPlgkLKKl
-	 HqUBYK6Q065Ny17XEF0cXw17g7RDuz0fRmQHiJrYaKXa9hZWwg85D31JDCQqMONNVo6XI
-	 43PhDNeRq/zxvapwgVOpBnQJdgvKc+kcs5oxnsCl16O5CUxPl/8yL3j6EyhakfNPj44sI
-	 mfOv3p2SwNW8+MdU9o/ygUhqmQWEc28vbg1l+m0ieLsCnn/6YFLdOSuZMTmON2zpNmrKp
-	 CfX5kwmYNHVzARsRugINFl7Fqi1enSCwlISk76MFVu0ztIcSEj0SXeyMIvOU/cBOU3g==
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=1XrYvQYnwq21KOunQlsJcwHLhFk+pNF7perVSREAFf8=;
+	b=0IjixrurSKK8MODjQJwSwSAtjtsx8+wim5Auf75dccFcvwKTied1mIX35IZrtMxv0zIm
+	 XjhtnXbvJI+9hUx1U8sNrUNQTMduI2Fp5vRGXiOfmoVUhz2LS7QQtgcmDv+vvF8o5PXkl
+	 RsTsykEm8oOPps3+s5y3443T87d3Wd7vKH6SYiea+YRF27JC+/Y2KAUq7QB5kl0TkT+Iw
+	 n4sXVTN482Fc6ee5PTRtgxkw5E0GibC2EUwgDVy5XPPU/VZaXuBR2CL1pFHj2V3C30tHT
+	 7RUJ62OQVYbag0u2VTOSWlT7vJ7JgfZ7eX8uC0AQrgkcIETR8V4JAfA0/VQ3Fc/cTOw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="aTDt9/PE";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QgqG9TPk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jYfW0aDT;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZpLABac7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF0E6606A31A
-	for <mhi@lists.linux.dev>; Wed,  2 Dec 2026 10:16:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF0E6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E00606A325
+	for <mhi@lists.linux.dev>; Wed,  2 Dec 2026 10:20:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2E00606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aTDt9/PE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QgqG9TPk
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26pRKx4111147
-	for <mhi@lists.linux.dev>; Wed, 2 Dec 2026 10:16:00 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jYfW0aDT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZpLABac7
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26qBIY1566313
+	for <mhi@lists.linux.dev>; Wed, 2 Dec 2026 10:20:02 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	1Dk+rxp5PjbYIIFd/7tMxRFQh0keMVzt/YNwwHTXxUc=; b=aTDt9/PEbA7goA89
-	KGyrk6woyhLmPSW3yZvcXtnnd1xCaONSR1MSmh1CcUuwHlWR6c0eccl6EKdmcD+5
-	yCUdUTmK2X4JWMcikdvDfFTdlh40qljZWs7Spoxzw19P7PsAhc1sQ3bJ/oEEwNXi
-	OJONIDnBgS2NGT4jVqXXKhqZITZLmJuu8VjfxdyL3UQu7geRalDaEuHDPl5rQQf+
-	NgNdFWZnRLud9mcATYsVeAPsfO0SMTpHWa07AVj7Kw9z1w5UsvUfR5kA4X0zcY0p
-	uuW5LvrrvowmomapVp3r8pWBI/xz2/lnA2oW/O4ZEpd+US5LhZ5bF/lsRIHFrKnz
-	RTFcjg==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja29vksjx-1
+	1XrYvQYnwq21KOunQlsJcwHLhFk+pNF7perVSREAFf8=; b=jYfW0aDTnxTmO7/9
+	dnMcrFN1tHL+6lkqqzWsSz6WbhSd/5X/cyGHVSHalmr6ivEUW3c2Ehgf3pmEN9nD
+	k2avWenwvZSWNWO/aC5O7PuI982Vo0Mf2UAAFXpZqj7+w2reKfSeDVI35smqeYH8
+	0xXkdD1A53gqQv2Iqdxp33aNhHdhyCMwEYkPXWglB0DacfWLz5/24rm83v5GaEZd
+	80npmVEz4+/7X/Ysm5tv9GOn1M+8cx0SCR/QNXTxHNaI7ioiSy8yJlpF3pbZoAnA
+	yJcSvxZDwqR6ZuplR9skWUJvbX2iiJQz7nezIiLocXT47ZbJef1NYBt+4l+DqDhn
+	iV8WOA==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m8b18t-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <mhi@lists.linux.dev>; Wed, 02 Dec 2026 10:16:00 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f32050e72so2824300585a.1
-        for <mhi@lists.linux.dev>; Wed, 02 Dec 2026 02:15:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796206559; cv=none;
+	for <mhi@lists.linux.dev>; Wed, 02 Dec 2026 10:20:02 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55dbf67a45dso109502621cf.2
+        for <mhi@lists.linux.dev>; Wed, 02 Dec 2026 02:20:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796206801; cv=none;
         d=google.com; s=arc-20260327;
-        b=RlcXwixqdwrQxVWf8iiLmsFnzDRjEC5cDQasaw00Ptbsi3Fc2Yt58OHbTHFRKkyKw/
-         TRwkBE4rsr8eZLmVM7b2bIYvUFrJ5mvA2w03liMXOWZV1A+obRKqPfLGuCummCciKyjz
-         Lq+/afz7gf8uGZ0kKJetOoJ+eDPkWp+78Ldc3KUj/cqpy9L7AiSqwPZcT6Hb+eTrMbEC
-         lefzDmyc1qNC39qVvLXkSAkIGYPHgGiiCCaiJdvECQZ+Ork61nQRs5JgoD8LZdW9EQjR
-         ZdCptJ9Xb+cQXBR55oqOEyM4a07KhwC0bDFFvFwTeBs5oippozXslbaOPntKb4SwhJRa
-         I5sg==
+        b=SD3+JZ1WsuR6L5OwzJpBhIXc9KKkhnFVAzKl/eX+Yi0aATaFhM95NVEjnl9pyDDfLe
+         vEtQ7Ux5tT9BQrtBMmnXDGfFYnZi8+HsJ3k4VeX/AOOzXHCf30DEoMZzbChFlMLnEqZ1
+         NS7r2R5+d7BiwhaXDMtGuz0CdCA2klbAKqrZ8WD8UMMzSv5IDUrxuG7+DWefEg+XSHFQ
+         tf0XQAZFdV6lNHW7a1J1X32U3Ip6wfIxgICYl94c8sacF1r9IO590iURqQ4ErSo+QbcD
+         An5XN089B0IlBLfug7y5bRdQ00DDnLmK/HIb+mk/CxesW3Txs24nJgB9zCwL+b1ruz4X
+         Iu5g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=1Dk+rxp5PjbYIIFd/7tMxRFQh0keMVzt/YNwwHTXxUc=;
-        fh=o0+nk5njHCibzZoHol8JgMwytVJ5c2Tb+3adMJh1bHM=;
-        b=SaCZkhvhc2pUiqY53jbc67UVqnmLjzrGx0IHX7u0MbQ7cpz6qi6OinE2gFlW5RLJ7f
-         mrisev+cku+llIS/EmEzGaCJ4V1b1yiZ0izuJTpLEhzC8OsPSYl5m14Dd+3XF3AcZuIQ
-         8DWb/m6i8+VlyuhQyXEttxLS3WHtNFdF2rEbmuq0ow0rWIlJDlS7ikJA7rwtHXuxCqV0
-         pqWw3ra+4zGYUiYoV0L8PHWRf63akblCSxmm3NruK86ddf0kS+WyuLhAd+nvm+STgOs/
-         DZeNYdFODIvlgEPIi3cxmCMiUAhrxJgZ3seoNjllHoot9I3G1jNzx0Ng44bbURvJaiaz
-         AMPQ==;
+        bh=1XrYvQYnwq21KOunQlsJcwHLhFk+pNF7perVSREAFf8=;
+        fh=G9XUlFosLzUJekGwgoiUVHF5HbmgR/qSOuLV1KjvvYw=;
+        b=HKsAZcWXf4AB/TSn8m+FXZViQPGcr059KgAvL/kCaBuCiPvTS8to5tjlwY+6tCzLvq
+         ycGf3/AtshEm/l53+Ljip/Oxqi27gNY3eh/Ias5fVY8zJKYBzuaKAAOPB6nJ+EfCVlIt
+         HL2uQB1HU7ffe36fUx7+n7lm568nXBzwohMI9a75YilYuFWilWeB77goJ5zDeUwXgQrf
+         xMhXEpPDJXVI9dKqdn529RUcQXWiwKhkjYXxLwSqy+//Xif7fZAj99ntMgBNuQQB3FkP
+         oTVyIf9el+WLDKbzZdcbXJ9nohPA8EZOqD76cBUuzkFqRrejwmkD7ymcZA/Ewm9rVU5d
+         o+iQ==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796206559; x=1796811359; darn=lists.linux.dev;
+        d=oss.qualcomm.com; s=google; t=1796206801; x=1796811601; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=1Dk+rxp5PjbYIIFd/7tMxRFQh0keMVzt/YNwwHTXxUc=;
-        b=QgqG9TPkkh/jgSIOxe08jx1tNZZeUa2BhNqrhYf1ETwRbyr+hzt8ixLPG4hkCxPdoU
-         r6RewIzOIOXfBb714im0P0VlvpKnCD6ucWURvGlHMj8rOdsU26AOdNXpxKWMHEOkLiWX
-         hZHGEs0U13Y4LOVk1pT93z++rK6rRygNtkyj0VrES2XfFpvrLvi6ZAFsli1xMkzXk4bR
-         8iV4iGYw1FREFiJAr/HBxLnhDVEAOsebrsEU5i1Tf84IrtsdyRf/ykdXkyI3JJ8CdMuP
-         kTDqY3RDR75bQi7lMKf1mc2sGwrppMN+i4Q5cNdjAO6iI6Yk/QICgb8788pzqik/AmAU
-         GKJg==
+        bh=1XrYvQYnwq21KOunQlsJcwHLhFk+pNF7perVSREAFf8=;
+        b=ZpLABac7xrP9sVCFPc1QwaT5+alB6cimTvsepmDDUK3my7GCpCaZFNva8uIqXoOT1j
+         Iy5PAxc3sU1i3KBa+v+1tobT5fECR9ALmwbg+qADRzTvvxYSQAFZXzKH5zukR19U2bhe
+         7BhvPk10QFclvR8tCLBGZqK2VYKv6ZrzVFc5snAJCS3MtJEXwycBIYu7u+eRmotf2zP8
+         CyTyhj/n9FfLE1761cpJno3WzmIkxfnYA07ujUzh3CmLqYHeFrqwvPEss+YfjvKU1QFJ
+         acm/jTlZto0NJpuk58fEdoVaYuXXz/y4niA+rVe/yAzYUL1H+GdJsf2JYfLdrHweRtiT
+         UZiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206559; x=1796811359;
+        d=1e100.net; s=20260707; t=1796206801; x=1796811601;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1Dk+rxp5PjbYIIFd/7tMxRFQh0keMVzt/YNwwHTXxUc=;
-        b=RRh97szVts9xg7oWuANSNjE8fBZUsg5WYqU2eMBsZHVPgW1XI30oNqIdoQ2mzHJvye
-         N6TYp2KWkVM7AouIvvmnDQdSv5hDhZL2jKUKq510vUwW952SUfA4qzX1ZTzlURORmW80
-         PIkxTyBUpBamoB+l5uppvz04V2DSqH5rxvror/ECkjzESOx59ImDfFrBH3CP/3L0S8L6
-         YoBVvwqRaeUVX3VLbtxH4dnhE7vS6bw42DMurC1244ZS1K/l8fPKEVIXtMu/bpNrRxEc
-         W5nH/3jAEH/Zb07R8IsYVFdNQHalhyxIwwTj+pl2aoL7XMXeRYf9Mh/5ZY+JTfhyW1wi
-         GF1A==
-X-Forwarded-Encrypted: i=1; AL+hErGuqVZhM7ojxYrVPiagBHR2NXd2N89fUSxJb3ctEsx7JgoOy3SuN4o7vvXbOfZhOUAfLg0=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+ZQQLZv2754n9JuVE1EcBBAQLkKXmjCPQJnatzw0DvTofo0UWT
-	B3uBb9zHIw/MTUIfA80QIljiYa6EDNiOh1X5917JQzs+3KvrvUK7ed9+Qs/YonrRD0KdgwwurjY
-	nOKcyYIbwUNzQt5BmiaS/t3hhZKuFZaM8gpAIP6bePjKm2kgK7+XwM0AK0vs6kwavYONczvdC5S
-	A6qryAoadYGsma4HNxtbIXECd6sUb2vQ==
-X-Gm-Gg: AZFdTZcQwxdB9jdJ2C6Y2lWIpbBkrRwcJ0HBxw8XkcPjMd2ml/ZwwBJKaMd5PUcU5SN
-	trFT8NFfyEt0AyLjrY8KzowaZJPnrqmibcVFs7qBox/koLC15wQ6KRtiio7t+sFS8ICR0+UnSTi
-	AqgktIEgwT6uMrYdvKB5R3+arPjojpUmVW5Ji0tjVxLir7cSl9GVXoPp0C1Eld6NUICDRhDWRae
-	xyqYeMNm7D3QnfCgzT7hVRVz9JwJZC1qWO8bR8Bwx2vdT7SlGXBFrI6UH9Bpd5KNuP5L+xFqlU=
-X-Received: by 2002:a05:620a:1725:b0:93e:f931:a886 with SMTP id af79cd13be357-949bab0ee9bmr7581146185a.57.1796206558897;
-        Wed, 02 Dec 2026 02:15:58 -0800 (PST)
-X-Received: by 2002:a05:620a:1725:b0:93e:f931:a886 with SMTP id
- af79cd13be357-949bab0ee9bmr7581143285a.57.1796206558379; Wed, 02 Dec 2026
- 02:15:58 -0800 (PST)
+        bh=1XrYvQYnwq21KOunQlsJcwHLhFk+pNF7perVSREAFf8=;
+        b=a98BP4pyZlHnmGCphmLwG6nn1Wm572Lzr1QvJ6YiXl8fhZKsINU2Wy5+Cn6vEGLMRs
+         uOkt0KwoINtDSj/33j98hUD7lOCmVZYKJy9yR5j48nwcU68sdLD8OxQ7XLvdIPOgjbdR
+         edw1qWXhdWaS3rzrNiAPw9EQxtFWe2Vhx53t6s8rzDeVbdtb/V/b17U09VQK3EUsDGvY
+         CM8JEPAlelw2+HP1OcQ7STyfqSgIINpg3LjMCypsyLJjrnn+RSWIu1XPh7QnI3SEZNK1
+         td42MjdVYuiKteT6mpl0bOw/iyzRHlSBB3taCqF4LPM0Mxv5DgS0W8dCoV4GPcIg6uB3
+         9W8w==
+X-Forwarded-Encrypted: i=1; AL+hErG6D+FUEqXCX/IZJJ/eKrKyCsTRZmRTRa2Dc4JtJQ3Npeo+OkKlqVnHg1zenqFKmWczSeI=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/UZ3/uEM84QXu2GjxDmM1ubN9kagjokpZ0dWAQZflsYAx32UOF
+	Y/hrZvXVa4JaAmN5ZRYHqRHt5qwqEy2gNDUUW9MvOVEL4D3PaoM6XiXVYC6L1Gm63HP09GY36Mg
+	n4A/3d0VkANVUC0W6RqAg6vk5TW1h6teDEs6zV9/d6jnAFTyy1UENLBP9UsgmAlbHI303FdUiM5
+	9GJ1Dco2p6XwAtRiCCkK8P8nuM/PrfKiwEg1lH00tI
+X-Gm-Gg: AZFdTZcT83p8g2qHvSyOawNoTqd9TS237Ol4Jzrp07c4pBnqOO2uPbXCwmDnjfZzVJH
+	ALisXXSWo+SD4qkxTAdJFIdlLxFREcHYIn6URQ/vzEZr8JfhzLbJrUUeARE9bpRsFA2/CSHYxtO
+	g4c+NnCbZ73YcyWpIwuOAClRcntLnNPgjMsBsVjPWh9Ukbhzdzg0RZyqvIwhLcpU1Sd7EZuRzMX
+	QW9zsauX970u0JyeI3XDLhPb4+rlTdVaIiNo+cxg3VM729Y9RUVKBqhV2zoUFQQUSworadL9j0=
+X-Received: by 2002:ac8:5a53:0:b0:55d:36ca:3d59 with SMTP id d75a77b69052e-55d769b8650mr794851051cf.12.1796206800558;
+        Wed, 02 Dec 2026 02:20:00 -0800 (PST)
+X-Received: by 2002:ac8:5a53:0:b0:55d:36ca:3d59 with SMTP id
+ d75a77b69052e-55d769b8650mr794850681cf.12.1796206800010; Wed, 02 Dec 2026
+ 02:20:00 -0800 (PST)
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -128,13 +128,14 @@ List-Unsubscribe: <mailto:mhi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mhi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com> <20261202-mhi-suspend-fix-v1-1-451bdce5733c@oss.qualcomm.com>
-In-Reply-To: <20261202-mhi-suspend-fix-v1-1-451bdce5733c@oss.qualcomm.com>
+References: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com> <20261202-mhi-suspend-fix-v1-2-451bdce5733c@oss.qualcomm.com>
+In-Reply-To: <20261202-mhi-suspend-fix-v1-2-451bdce5733c@oss.qualcomm.com>
 From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 11:15:47 +0100
-X-Gm-Features: Aa3M54ow0lTccGXG3wcPxKQrQeKYPmodzDOZ6lDkH8bfuLAaEE95zmgdpXRuxfU
-Message-ID: <CAFEp6-1xoB3j1QEXZJHe-1ektFxXdg=cr6=mwGbUuX0XB0dEvw@mail.gmail.com>
-Subject: Re: [PATCH 1/2] bus: mhi: host: Add mhi_pm_suspend_force() API
+Date: Wed, 2 Dec 2026 11:19:47 +0100
+X-Gm-Features: Aa3M54rrge6sHXbXAtYDSyDLxefi51TWj44aFNdphdi1HuPR57lIh19sdp5QBLk
+Message-ID: <CAFEp6-2_Zgnj72HgV4Wppe-at1_wK=SiJqeL24LE50AUhoFpBA@mail.gmail.com>
+Subject: Re: [PATCH 2/2] bus: mhi: host: pci_generic: Use mhi_pm_suspend_force()
+ for system suspend
 To: manivannan.sadhasivam@oss.qualcomm.com
 Cc: Manivannan Sadhasivam <mani@kernel.org>,
         Jeff Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev,
@@ -143,204 +144,140 @@ Cc: Manivannan Sadhasivam <mani@kernel.org>,
         Len Brown <len.brown@intel.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0MCBTYWx0ZWRfXxa0CPy1+lwq5
- +cqnUFPuupHSKbJALfYzXz+mqhCjiRMkJvUBKyR7utcfgH/CxP9eamegGrRTxZsnRHr27zauX/U
- 4FhROeMXtnctEJmNjpBhF40P1yYc6YsCawwcZL1AP+lRAxVCw9s2wbqGzQMv9wpZvmAh5YRub3I
- IZFWrhGbmpiKJydfS4MZFn//Au5XRm6XCgOuIHW/Op7YaqKDuqfAKgwjEMEobH+AljMn7bLFmij
- 46Qy43v7qle2uXTsgmFYZH+VmiTjUJ3Ww67Vl9CqXkwOLB+VRvW2AJuhGCVvZGOK6WE8fBHvKCJ
- ht+m1638Z/XoU46+Ho6q+LoPUAueUQeerpH075AnEnBwKMNqwejnDMGKmLQfSJ/0EpFqnwsORc3
- rXXBq4oPWNJOe6chtnIjWqQFO6Z/Qhla5GYXZ0g/XMcMTWzo4SfEDvl94vSHSu/jdM4GIh3nbMl
- vlMt5oe07ALZALAGp4g==
-X-Proofpoint-ORIG-GUID: ZQ9K7cq2guD-kQMn8NEJ8YQ1I8y1fK3k
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0MCBTYWx0ZWRfX1EfjNC1sYH99
- 4WgbHrzNXGzWxc9T2k76SsaWNX2FNFpt5XMH5xB2Z4y7asd6Fld51rF0UGpjAaHffGypgIbvvNp
- uZeOB6pEJ1VHqvGa8j3QLHnYk6IVNr0=
-X-Proofpoint-GUID: ZQ9K7cq2guD-kQMn8NEJ8YQ1I8y1fK3k
-X-Authority-Analysis: v=2.4 cv=JvFkP84C c=1 sm=1 tr=0 ts=6b0fefe0 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0MCBTYWx0ZWRfX99nZcDG9dW7m
+ 3Z1SPcWY4rRYzqs6RMevQpbW0EmArmnlAkX9ZluljtQFPzMjrbnkxIWu+lrALJF3zvfya4QPWl/
+ qQ4mEmZB46ewYolvltlj51lTep4CjFQ=
+X-Authority-Analysis: v=2.4 cv=P6CvFSAu c=1 sm=1 tr=0 ts=6b0ff0d2 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yOCtJkima9RkubShWh1s:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=DRiT3I104j46ApGga5cA:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+ a=3WHJM1ZQz_JShphwDgj5:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=QyXUC8HyAAAA:8
+ a=12edDtJj_M_IHYtpn3cA:9 a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-ORIG-GUID: 29YxCLvdRtg0qBTnyo94nS35EmOah1kz
+X-Proofpoint-GUID: 29YxCLvdRtg0qBTnyo94nS35EmOah1kz
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0MCBTYWx0ZWRfX5E0B7CDM5Rw7
+ wgF1VlQQ/OZHTOoirEwPMLElbN693lpXaMudt/QgoxONvyhi4MW4LFFSpGx7W/IGEvdgmYIf7ZG
+ N2jIKaWeq2W3LbXCgQLVioYScryyLVJlpqY0xP98y27yvFRFWgyd5Er1ogYcn1Y7pAjl7YdZfd+
+ QA0NBAWYhvxrGGP4LQiozaEFwyXJnPVnyvmESHvJSM26P+hM1rls+Tr+ym3h8gUGNoqWzQ3kuut
+ LkC3RTiiVSxUw7NpKzdh8eZPdyxrYj5xlD1ZHeSe3hhPK35SuLKkxbftUrDgdvkTj1o2tLOk9Ta
+ 1o9NzUxwiuXPfg6q2+9TSHG8VmDzLTvY7HoNY3bML7NRg5h8VbEFejm6nAiYrQLDqjTRlWeiDt6
+ OvsXQ3KlMedaaQ5W+7X7MhRsC8GxDgvs1PP7471YBnBZV/MzvVW3J85rr4BLA+n82sR7LRB04Zw
+ 0emKqIZBG6mY4sJV42A==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 adultscore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 malwarescore=0 phishscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020040
+ suspectscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015
+ priorityscore=1501 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020040
 
 On Wed, Dec 2, 2026 at 9:44=E2=80=AFAM Manivannan Sadhasivam via B4 Relay
 <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org> wrote:
 >
 > From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 >
-> Currently, mhi_pm_suspend() returns -EBUSY when suspend is not completed
-> due to device asserting WAKE or packets pending to be transferred to the
-> device. While this suspend abort works fine for runtime suspend, it is a
-> disaster for system suspend, because a single driver aborting suspend
-> aborts the entire suspend process.
+> System suspend reuses the runtime suspend callback, so it inherits the
+> -EBUSY abort of mhi_pm_suspend() when the device has asserted WAKE or has
+> packets pending to be transferred. While aborting works fine for runtime
+> suspend, it is a disaster for system suspend, because a single driver
+> aborting suspend aborts the entire suspend process. This is what happens =
+on
+> Qcom Glymur based laptops and Lenovo Thinkpad T16 laptops, where a failed
+> MHI modem suspend aborts the whole system suspend:
 >
-> So to fix this issue, introduce a new API mhi_pm_suspend_force(), which
-> forces the MHI stack to trigger suspend instead of bailing out. It does s=
-o
-> by waiting 100ms for the pending packets to be drained and ignoring devic=
-e
-> WAKE. Even if the device is wakeup capable, suspend can proceed and the
-> device can wakeup the system later.
-
-Why ignoring device wake? can we have more info on this.
-
+>   mhi-pci-generic 0006:01:00.0: failed to suspend device: -16
+>   mhi-pci-generic 0006:01:00.0: PM: failed to suspend async: error -16
 >
-> If the packets are not drained within the 100ms timeout, -EIO is returned
-> to the caller and the caller is expected to handle that failure
-> accordingly.
+> To fix this issue, make use of the new API mhi_pm_suspend_force() during
+> system suspend and continue using mhi_pm_suspend() during runtime suspend=
+.
+> To achieve this, split the common part of the suspend code into
+> __mhi_pci_suspend() helper with the 'force' argument. And set this argume=
+nt
+> to true during system suspend and false during runtime suspend.
 >
+> If the mhi_pm_suspend_force() API returns an error for any reason, contin=
+ue
+> the system suspend as there is nothing more the driver can do. Later duri=
+ng
+> resume, the device will be recovered if needed.
+>
+> Reported-by: Len Brown <len.brown@intel.com>
+> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=3D220020
+> Reported-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+> Fixes: d3800c1dce24 ("bus: mhi: pci_generic: Add support for runtime PM")
 > Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.=
 com>
 > Cc: stable@vger.kernel.org
+
+Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+
 > ---
->  drivers/bus/mhi/host/internal.h |  3 +++
->  drivers/bus/mhi/host/pm.c       | 38 ++++++++++++++++++++++++++++++++---=
----
->  include/linux/mhi.h             | 14 ++++++++++++++
->  3 files changed, 49 insertions(+), 6 deletions(-)
+>  drivers/bus/mhi/host/pci_generic.c | 18 +++++++++++++-----
+>  1 file changed, 13 insertions(+), 5 deletions(-)
 >
-> diff --git a/drivers/bus/mhi/host/internal.h b/drivers/bus/mhi/host/inter=
-nal.h
-> index 7b0ee5e3a12d..a11a00b2eda5 100644
-> --- a/drivers/bus/mhi/host/internal.h
-> +++ b/drivers/bus/mhi/host/internal.h
-> @@ -292,6 +292,9 @@ struct mhi_chan {
->  /* Default MHI timeout */
->  #define MHI_TIMEOUT_MS (1000)
+> diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pc=
+i_generic.c
+> index b1938c55ffda..9eb7dbb68d2e 100644
+> --- a/drivers/bus/mhi/host/pci_generic.c
+> +++ b/drivers/bus/mhi/host/pci_generic.c
+> @@ -1694,7 +1694,7 @@ static const struct pci_error_handlers mhi_pci_err_=
+handler =3D {
+>         .reset_done =3D mhi_pci_reset_done,
+>  };
 >
-> +#define MHI_PKT_DRAIN_POLL_US (1 * USEC_PER_MSEC)
-> +#define MHI_PKT_DRAIN_TIMEOUT_US (100 * USEC_PER_MSEC)
-> +
->  /* debugfs related functions */
->  #ifdef CONFIG_MHI_BUS_DEBUG
->  void mhi_create_debugfs(struct mhi_controller *mhi_cntrl);
-> diff --git a/drivers/bus/mhi/host/pm.c b/drivers/bus/mhi/host/pm.c
-> index ced83fbb1a51..847774f19161 100644
-> --- a/drivers/bus/mhi/host/pm.c
-> +++ b/drivers/bus/mhi/host/pm.c
-> @@ -9,6 +9,7 @@
->  #include <linux/dma-direction.h>
->  #include <linux/dma-mapping.h>
->  #include <linux/interrupt.h>
-> +#include <linux/iopoll.h>
->  #include <linux/list.h>
->  #include <linux/mhi.h>
->  #include <linux/module.h>
-> @@ -856,7 +857,7 @@ void mhi_pm_st_worker(struct work_struct *work)
->         }
->  }
->
-> -int mhi_pm_suspend(struct mhi_controller *mhi_cntrl)
-> +static int __mhi_pm_suspend(struct mhi_controller *mhi_cntrl, bool force=
-)
+> -static int  __maybe_unused mhi_pci_runtime_suspend(struct device *dev)
+> +static int __mhi_pci_suspend(struct device *dev, bool force)
 >  {
->         struct mhi_chan *itr, *tmp;
->         struct device *dev =3D &mhi_cntrl->mhi_dev->dev;
-> @@ -869,10 +870,24 @@ int mhi_pm_suspend(struct mhi_controller *mhi_cntrl=
-)
->         if (MHI_PM_IN_ERROR_STATE(mhi_cntrl->pm_state))
->                 return -EIO;
+>         struct pci_dev *pdev =3D to_pci_dev(dev);
+>         struct mhi_pci_device *mhi_pdev =3D dev_get_drvdata(dev);
+> @@ -1714,11 +1714,14 @@ static int  __maybe_unused mhi_pci_runtime_suspen=
+d(struct device *dev)
+>                 goto pci_suspend; /* Nothing to do at MHI level */
 >
-> -       /* Return busy if there are any pending resources */
-> -       if (atomic_read(&mhi_cntrl->dev_wake) ||
-> -           atomic_read(&mhi_cntrl->pending_pkts))
+>         /* Transition to M3 state */
+> -       err =3D mhi_pm_suspend(mhi_cntrl);
+> +       err =3D force ? mhi_pm_suspend_force(mhi_cntrl) : mhi_pm_suspend(=
+mhi_cntrl);
+>         if (err) {
+>                 dev_err(&pdev->dev, "failed to suspend device: %d\n", err=
+);
+> -               clear_bit(MHI_PCI_DEV_SUSPENDED, &mhi_pdev->status);
 > -               return -EBUSY;
-> +       if (force) {
-> +               int pkts;
-> +
-> +               ret =3D readx_poll_timeout(atomic_read, &mhi_cntrl->pendi=
-ng_pkts, pkts,
-> +                                        !pkts || MHI_PM_IN_ERROR_STATE(m=
-hi_cntrl->pm_state),
-> +                                        MHI_PKT_DRAIN_POLL_US, MHI_PKT_D=
-RAIN_TIMEOUT_US);
-> +
-> +               if (ret || MHI_PM_IN_ERROR_STATE(mhi_cntrl->pm_state)) {
-> +                       dev_err(dev, "Could not drain pending packets, PM=
- state: %s\n",
-> +                               to_mhi_pm_state_str(mhi_cntrl->pm_state))=
-;
-> +                       return -EIO;
-
-That would probably deserve a dedicated flush/drain helper, but
-otherwise looks good.
-
-> +               }
-> +       } else {
-> +               /* Return busy if there are any pending resources */
-> +               if (atomic_read(&mhi_cntrl->dev_wake) ||
-> +                   atomic_read(&mhi_cntrl->pending_pkts))
+> +               /* For system suspend, sleep anyway and recover on resume=
+ */
+> +               if (!force) {
+> +                       clear_bit(MHI_PCI_DEV_SUSPENDED, &mhi_pdev->statu=
+s);
 > +                       return -EBUSY;
-> +       }
+> +               }
+>         }
 >
->         /* Take MHI out of M2 state */
->         read_lock_bh(&mhi_cntrl->pm_lock);
-> @@ -897,7 +912,7 @@ int mhi_pm_suspend(struct mhi_controller *mhi_cntrl)
->
->         write_lock_irq(&mhi_cntrl->pm_lock);
->
-> -       if (atomic_read(&mhi_cntrl->dev_wake) ||
-> +       if ((!force && atomic_read(&mhi_cntrl->dev_wake)) ||
->             atomic_read(&mhi_cntrl->pending_pkts)) {
->                 write_unlock_irq(&mhi_cntrl->pm_lock);
->                 return -EBUSY;
-> @@ -959,8 +974,19 @@ int mhi_pm_suspend(struct mhi_controller *mhi_cntrl)
->
+>  pci_suspend:
+> @@ -1728,6 +1731,11 @@ static int  __maybe_unused mhi_pci_runtime_suspend=
+(struct device *dev)
 >         return 0;
 >  }
-> +
-> +int mhi_pm_suspend(struct mhi_controller *mhi_cntrl)
-> +{
-> +       return __mhi_pm_suspend(mhi_cntrl, false);
-> +}
->  EXPORT_SYMBOL_GPL(mhi_pm_suspend);
 >
-> +int mhi_pm_suspend_force(struct mhi_controller *mhi_cntrl)
+> +static int __maybe_unused mhi_pci_runtime_suspend(struct device *dev)
 > +{
-> +       return __mhi_pm_suspend(mhi_cntrl, true);
+> +       return __mhi_pci_suspend(dev, false);
 > +}
-> +EXPORT_SYMBOL_GPL(mhi_pm_suspend_force);
 > +
->  static int __mhi_pm_resume(struct mhi_controller *mhi_cntrl, bool force)
+>  static int __maybe_unused mhi_pci_runtime_resume(struct device *dev)
 >  {
->         struct mhi_chan *itr, *tmp;
-> diff --git a/include/linux/mhi.h b/include/linux/mhi.h
-> index 65e8a397cc50..63823214f3fb 100644
-> --- a/include/linux/mhi.h
-> +++ b/include/linux/mhi.h
-> @@ -674,6 +674,20 @@ void mhi_unprepare_after_power_down(struct mhi_contr=
-oller *mhi_cntrl);
->   */
->  int mhi_pm_suspend(struct mhi_controller *mhi_cntrl);
+>         struct pci_dev *pdev =3D to_pci_dev(dev);
+> @@ -1780,7 +1788,7 @@ static int __maybe_unused mhi_pci_runtime_resume(st=
+ruct device *dev)
+>  static int  __maybe_unused mhi_pci_suspend(struct device *dev)
+>  {
+>         pm_runtime_disable(dev);
+> -       return mhi_pci_runtime_suspend(dev);
+> +       return __mhi_pci_suspend(dev, true);
+>  }
 >
-> +/**
-> + * mhi_pm_suspend_force - Force MHI into a suspended state
-> + * @mhi_cntrl: MHI controller
-> + *
-> + * Like mhi_pm_suspend(), but instead of returning busy as soon as the d=
-evice
-> + * has pending work, it waits a bounded time for the uplink transfers to=
- drain
-> + * and ignores the device WAKE vote. A wakeup capable device can still w=
-ake the
-> + * system up later. This API is intended for system suspend, where one d=
-river
-> + * refusing to suspend aborts the whole transition.
-> + *
-> + * Return: 0 if the suspend succeeds, a negative error code otherwise
-> + */
-> +int mhi_pm_suspend_force(struct mhi_controller *mhi_cntrl);
-> +
->  /**
->   * mhi_pm_resume - Resume MHI from suspended state
->   * @mhi_cntrl: MHI controller
+>  static int __maybe_unused mhi_pci_resume(struct device *dev)
 >
 > --
 > 2.43.0
