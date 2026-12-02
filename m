@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796186632;
-	b=h7Vq9abxQF/mOeuWi0e9W3vUzKaxg2Rw5VrrBtNZ4nJc0o0y7IMVJH5uvgpAjgEkqg+a
-	 J3lHbhSpNyXyyLGOKpGpJ5dAw3FyfT6oaunAQ3Qxku+iLQmpWFkUgZx2ghc5GwfiAwlyY
-	 3mTwDWVQ3UvjulM3sdvFMquhDt3VdsV2sQ/g6WoqKHQ6zUHbNi195+ZyGkJcwOU08Hql8
-	 0rYL5PBI2DxktJxaJouO0xY2RABaTi6jfiO45diTYJ5dTabPcY8nc5eNqjHqwan8wlpvl
-	 ZF741jVPqZYRr8Ip1rukFHFtDOmHoPS4snBu5YEFffZ2WxCij88dyf47aChVIdVfwvA==
+	t=1796186639;
+	b=alGtJK20+LQrmHQLrustLDFQnojrD+KzSQ1Sd/fe0cB7FLzubkl9pnJWfkVFdfKmI6nL
+	 KASTd5sbgGT/uEyiwbgxmz/aVsmKGpKfQCJ8dZq5sDxc1XB/LVGt0HwywB7Xb9C2PqyC+
+	 R9JjegTY5EKTJx4vWILvlCr5ar/ljsnKLXTd2XTdJepgKOZhYlI3mimUr0VwVl/aEAaDs
+	 +ZSpdO2UcddmXHJeTq3FDNiSZgBOsE8xLREiNy1IeN4F582C5stna3DrFOtFrNi6lMoHR
+	 zbUmXYmKFnwoCkBZtqpmeT7VxLLozaOm6WILjuIKlpSii7yP7KCn7yP0PTk2ql2NW8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796186632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796186639;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=Rg8T65aaWKME1yj4rO7MmnN4zSEH3x2O8V4bY4Z+emw=;
-	b=lDYnentlJLOtLmiOgrrKqhxfQODidJY3xifTKOaJ10gs0PsMd/2noQTw3t1YdWseeyij
-	 mfsLY7CLiR0zeiIOuRVdgRiFnPAq9i8VUTnrZM4Eo9kbHswyPyc388gSAsa7LrR4mRV56
-	 HcaKb9ohfxCZEkMlwtUXtb99UUr87RI286JHBZLwQCIpDRHNh/5bhELVlZjXfIGpMpDY3
-	 NUrW3bkH9gz2W+w9c5R0hKnOLGNp8RO3cB/tHpEc8Zm29oKP0IQgG1su8VYH57LjdvLAp
-	 Cln0zYbVA2dcMjoUmqy7UvZyBXIDMW+saT/3GnryrUK/YE8Q0JlQjgXdqcKctcMp1QA==
+	bh=oUKZCtQp30X5jtsvd6NO8EWX9//6jrzr9jT1V0/2+5o=;
+	b=w/QpZ6tP/ruP22uDnSIBAWJbgwx7A+UZ8nbc2lVJZUaEga/ALqmC1S85OOq6NUTkED7t
+	 Z9AiQIw0VVB4Xa/uT5aXs0ocyDMmgnYsl5il9cC9WDzoNuVbhX6V9zxp4NQ6mRm5gZtzd
+	 VnsQ9Azoh/xOZV7diuVV5EYS2QFISPzpqepxamKEsWBAB5ZoMpLKWHgzvJ46MlA6F2dBj
+	 CWjMBQ7jqs1d1GYYJbzTy1sQ51U6FnZ7Go29s27oSTNkfE1o7Y3emhTzz4tPMLXEMWgSa
+	 UFHHhH8Kj4zXEJnpr77fXRcRu475cLYDYopC2CytLlO57/9c94+8u+LBz8IGpgbhiDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faGVrUWL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzzBTuud;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3443C606A31A;
-	Wed,  2 Dec 2026 04:43:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B233606A31A;
+	Wed,  2 Dec 2026 04:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faGVrUWL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B45101F00893;
-	Wed,  2 Dec 2026 04:43:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzzBTuud
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A4F1F00896;
+	Wed,  2 Dec 2026 04:43:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796186631;
-	bh=Rg8T65aaWKME1yj4rO7MmnN4zSEH3x2O8V4bY4Z+emw=;
+	s=k20260515; t=1796186639;
+	bh=oUKZCtQp30X5jtsvd6NO8EWX9//6jrzr9jT1V0/2+5o=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=faGVrUWLoyLImYSRLAfAvdD1GYxQVvm+qoS0M10pWAqcgIFgFSu+3JJ1r/D7HLUSP
-	 idjVjvGIQ184Us92iYsw6L+8pffRK/wFKrX4TTeIjpmOsU54C1E2kqw8cVjdvdl7Wv
-	 QoanlKDpxDGt32H67Vg7Tnsv6UH07WpMy+EPfThU9Yf94De6ckq08L7GqNTgtjzP01
-	 iJgbozYmDxhye2HNd606doVw/xiO/degchr4jnyVASip+HU5lzPx96/YGMvczTua0J
-	 P6CMEILupHN/Y1xX7HL2L3PBXe5WCnnsLPr3hKSOjz18ibuPxdfum2GcaAjvGxj7Pm
-	 /5FFZgc+XSwgA==
+	b=XzzBTuudvHwp/RbZ6YjS9jeX2BLE3vGhAhbhktrmsGxE7qOTPcmJwAsSS/itkF5TO
+	 WasQP8Pd7w6sihMcurq3Jzd1GMvT/aY5Ryh9QalqJfj6XLUY8+pmU/UqK1C5OkjAgv
+	 ClDPT/SJQbe1xKDG+9M3EvLzXi7GN2QMxoCBnjEfQis0GAjx2X7TZ+h2iJVfoI7zLh
+	 IQAtNJ2f/lE55/AKicUM30VMS2vJwJVmlNxPkdZd03kqysKEo6oalkWNAxifzlkqQj
+	 ZXzDRAmBk+NRnCFSAKTJourxDfxZHfghtJchQa0M9t7ie208vj3XkafTkwRmFTlog9
+	 3ZnmGNkYT1Xmw==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev, 
+To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, Alex Elder <elder@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, mhi@lists.linux.dev, 
  linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>
-In-Reply-To: <20261119170424.1512172-1-irogers@google.com>
-References: <20261119170424.1512172-1-irogers@google.com>
-Subject: Re: [PATCH] bus: mhi: host: Fix uninitialized status handling on
- BHI/BHIe read errors
-Message-Id: <179618662832.208030.12486153881998037604.b4-ty@b4>
-Date: Wed, 02 Dec 2026 10:13:48 +0530
+ Jiale Yao <yaojiale02@163.com>
+Cc: stable@vger.kernel.org
+In-Reply-To: <20261021110428.4143200-1-yaojiale02@163.com>
+References: <20261021110428.4143200-1-yaojiale02@163.com>
+Subject: Re: [PATCH v2] bus: mhi: ep: cancel reset work during controller
+ teardown
+Message-Id: <179618663653.208077.4443006983641733008.b4-ty@b4>
+Date: Wed, 02 Dec 2026 10:13:56 +0530
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -65,22 +66,22 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Thu, 19 Nov 2026 09:04:24 -0800, Ian Rogers wrote:
-> mhi_download_rddm_image(), mhi_fw_load_bhie(), and mhi_fw_load_bhi()
-> poll BHI/BHIe status registers inside wait_event_timeout() using:
+On Wed, 21 Oct 2026 19:04:28 +0800, Jiale Yao wrote:
+> The doorbell IRQ schedules reset_work on the system workqueue when the
+> host requests an MHI reset. The controller teardown only drains the
+> private MHI workqueue before releasing the controller state, so
+> reset_work can still run after that state has been freed.
 > 
->   mhi_read_reg_field(..., &status) || status
-> 
-> When mhi_read_reg_field() returns a non-zero error code before ever
-> writing *out, the short-circuit OR wakes wait_event_timeout() with a
-> positive return value while leaving status uninitialized on the stack:
+> Cancel reset_work before destroying the private workqueue and releasing
+> the controller resources. The caller is required to power down the
+> controller first, so the IRQ can no longer queue the work at this point.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] bus: mhi: host: Fix uninitialized status handling on BHI/BHIe read errors
-      commit: ca50a63977d2f3441ed6d759e2730be5b9c30857
+[1/1] bus: mhi: ep: cancel reset work during controller teardown
+      commit: bb2628beff30da28c3c3d59f68c0f0013d21b97d
 
 Best regards,
 -- 
