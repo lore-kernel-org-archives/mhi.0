@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796186648;
-	b=R5mzfVy1OtonLxYcBVQamKRp+y5X+ZIHiHD33g+GFmYtdayuGZJQ9B6phl+sHPzmqEF6
-	 oaHTo6BI6fIDPlDXvmmRksdbRFAfC8eC69amFBfivawbvvIZ5ecDzvcy43BkVkT+7FthS
-	 TDBd/WIC5rgah/+uUVVHy8R/WPEw1pgecDzPVQqCW92FSybjIOOWYTkWS+CXeLn+gttVM
-	 bFMiVXjeW/l3O2eAJ8D6DzgHKNdOaNAblHzrw7pjli5yCBo2kwgl1GQySf1MyqlGOFxmU
-	 LhITv3RtPbPwRDYjceR28rdzeXzNNe90BjxDk1AjR0xOvNbhXFyR75IpvODhuFDX01Q==
+	t=1796186656;
+	b=N+5ag6mSnCr2o/bpp526X6MdBKwq+FPCah7rZ2+FTsHWuuppK3D5d81tvpE0s0ga2KD0
+	 sg5LX9ywH3F4AiNVwfL2lNHWqdiWF2sYgB8eRgj5VBcfo7hL2+sM7owMZiDKi9ogVP5Td
+	 VLdKl3B04PJcohL1RytQyXK8URGjkUDd/KqxNGAge3+mcotnxb4OtKOmb1gaZmVuoq4O2
+	 Mt0x8zIiRtE1HlpUOZT7njmIC95Xnkgn3R+goPHW+45gcWaxl1DGsgJxomOATcfsbvqtt
+	 eaEXTLOKx5ZIOAUsHN1crIB6F00rcSBOTT1sp83Ngim8JxgNGId3+gY7O/kW1X4S3Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796186648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796186656;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=kBPe6Q/6APlQ7zzRz3BY4ib9xsCRJxK++RgMG3Fbh0k=;
-	b=m8+KHf13IulNt8mSNW6+Gzs51RFTZbmjuWNXbghtNpuOcojjCg4p0YXgCLyzGM8bTfKN
-	 O4pMXzBM59X+mAkIiGW9JbgZZG/tA8BEOnQXua2ph0krCH299PB+rmk0veNOcQmEOLp6j
-	 ltpeXjHcki6VhQtROMOTd4beEWNhgC+3uiMl5Ah87NCsB/LAuVhZB+j8UXf5kCCnnv5Dd
-	 n/UhvScXPGd5XSI6jmdCa5tnLlXknEP5Mbx1a+upoz7S+594SDSzdssGinmPyG81nQcHa
-	 DcCL0vbmed1vm1c2oEqejfv5V8S0I4whlKHzw8BldrqMqmCKRIvNgAUswQepFEeSBqw==
+	bh=apY02KDO0PLmbNfz5OWYhCfIcOh9v0yewzZnDQuHacU=;
+	b=gtHSyzbk+FMorJHWwPLk17gM0vq2g26Ztl1wxggC/Ea4W0tGJ27O1T/960oDplpB4NUH
+	 X3xrcTASazNjRVYjruyt+BUgFuFfNcP6vjXDwsxav7PV14TDNDxa50psKQmqAO+UzjhHd
+	 YAbqwBMXOhJ7JPY2KkgjrEG7HCsqhis3vw/zxtEePtuZONMsRw3twdP5x31aKVsF5+/rx
+	 RDpj/Dw2r9LAyhHJSD0HS2NMAJTlS0wljGz52RHFJ3a20WpJEA1sJceJL3UPox9gWmVQ1
+	 e3YQ7343YiPoQtHkYVSAn9KSsxBz/ZkRrjiE+cAmOefOPyZ/kKxv0PhYdaxdLKo9wzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5PTycn9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRN0KXxA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345D4606A31A;
-	Wed,  2 Dec 2026 04:44:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F798606A31A;
+	Wed,  2 Dec 2026 04:44:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5PTycn9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FD4B1F00897;
-	Wed,  2 Dec 2026 04:44:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRN0KXxA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC2421F0089F;
+	Wed,  2 Dec 2026 04:44:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796186648;
-	bh=kBPe6Q/6APlQ7zzRz3BY4ib9xsCRJxK++RgMG3Fbh0k=;
+	s=k20260515; t=1796186656;
+	bh=apY02KDO0PLmbNfz5OWYhCfIcOh9v0yewzZnDQuHacU=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=T5PTycn97PIm8VprOtDhHk7WgI+24h43fEOh89fpaVoqCi2HdIPJ/oGrxCmNx5IdD
-	 +d8jzFOHL/cS/pNEBIEK/KF5KKy594ka5TK/i5WkTEXAJosu1kW7AMYTcMPWqgYkBc
-	 dwEM3oZHpaqEQFtftpvrqj2Acl+yhNVCNQkEWp/6KIDovvT3u9iqrD00hU7pbN2put
-	 tR5rwMoSaLlfXqTaU/b+Ad4MClC3VPXfTf5KS9XWNa46U24XIci4Wxl9NTOG3EbvbY
-	 ufEH11hK20YmTl8KqU0O+lY+eEcn80XEZXrDxdJb+KwKiZQccLW3FAaa9tdi3w2ihv
-	 yCNFOe/3WUIyg==
+	b=GRN0KXxAF6Xp3MoSTUK6Q/rJheCHgcvl+QhJTvh4oy7SUvWIThlYX+vjKHhlvKXio
+	 h9vGnWoh74BcLJTuB6kJcn5rdnU0aZLkL0f/VeNLDmWh97EEWEqP5bLB2e+NBQvxm6
+	 Nn2vCiy1tt4gT2aZuFsaVgtX7I+nIm3gzcTLMbZMmTUfzaD48svL70F45CZ937Bcuh
+	 a6qNKlRttqKTOEY4gxX/FzRrhp5Ga+Ufvy9L8aO5ORcFjeZICgMDzbMJ2sYJVdEnZB
+	 WAIqYUR5IKHFyF2l1DO6B6tYKxMb7jmPAHwMiDAzICELmZ53lIMbF3hc9yZE5UdIFP
+	 jqlIlOlRWOImg==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: jeff.hugo@oss.qualcomm.com, krishna.chundru@oss.qualcomm.com, 
- Slark Xiao <slark_xiao@163.com>
-Cc: loic.poulain@oss.qualcomm.com, val@packett.cool, mhi@lists.linux.dev, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261021105434.29897-1-slark_xiao@163.com>
-References: <20261021105434.29897-1-slark_xiao@163.com>
-Subject: Re: [PATCH v3] bus: mhi: host: pci_generic: Update the default
- autosuspend_delay_ms as 5000ms
-Message-Id: <179618664473.208125.12997051171977261303.b4-ty@b4>
-Date: Wed, 02 Dec 2026 10:14:04 +0530
+To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
+ Steve Meek <stevemeek82@gmail.com>
+Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261013-rm500q-db-burst-v1-1-bb850d54e2c4@gmail.com>
+References: <20261013-rm500q-db-burst-v1-1-bb850d54e2c4@gmail.com>
+Subject: Re: [PATCH] bus: mhi: host: pci_generic: Disable doorbell burst
+ mode for Quectel RM500Q-AE
+Message-Id: <179618665327.208173.15702555725129508455.b4-ty@b4>
+Date: Wed, 02 Dec 2026 10:14:13 +0530
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -66,25 +66,26 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Wed, 21 Oct 2026 18:54:34 +0800, Slark Xiao wrote:
-> For some MHI devices in some specific scenarios, the default value
-> of autosuspend_delay_ms may not be enough to handle the last wake
-> event, potentially leading to device timeout or link drop issues.
-> This can lead to a runtime resume failure and a subsequent system
-> error:
+On Tue, 13 Oct 2026 15:14:34 +0100, Steve Meek wrote:
+> With burst mode enabled on the IP_HW0_MBIM hardware channels, the
+> RM500Q-AE downlink stops under sustained multi-stream load. The MHI
+> state stays M0 and uplink keeps working, but the downlink event ring
+> stops interrupting, and after a while the MBIM control channel times
+> out as well. Only a reboot recovers it.
 > 
->   [ 8749.089545] mhi mhi0: Resuming from non M3 state (SYS ERROR)
->   [ 8749.089573] mhi-pci-generic 0000:73:00.0: failed to resume device: -22
->   [ 8749.090218] mhi-pci-generic 0000:73:00.0: device recovery started
->   ...
->   [ 8752.940324] mhi-pci-generic 0000:73:00.0: reset failed
+> At the stall, the last doorbell the host rang on channel 101 covered a
+> single buffer. The host then refilled the ring without ringing again,
+> as db_mode had been cleared, and the device never signalled doorbell
+> mode again, so it never saw the new buffers. Writing the channel 101
+> doorbell by hand with the current ring write pointer restores the
+> downlink immediately.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] bus: mhi: host: pci_generic: Update the default autosuspend_delay_ms as 5000ms
-      commit: 75ff80b389e37c0fc777f174852a9e51106a588a
+[1/1] bus: mhi: host: pci_generic: Disable doorbell burst mode for Quectel RM500Q-AE
+      commit: c466430c21f8f51adabd30c00963226dc094db3f
 
 Best regards,
 -- 
