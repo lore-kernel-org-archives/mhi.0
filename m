@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214903;
-	b=smZUOoyfVCVl40cwLqGBoNNAocB0yrtLB1+o2xsgFFZkiRWPIwUuEL2zdZngIi0feZzV
-	 taWe3N05Es6UoTkb06ge7IgnszEVEMM6FFRzUdpkYNTQ6w3uWKlJUmaHTdWSohGHsI8mw
-	 NDA1ZCl7GSB7nm8MrTH+c4M2HbjnHVBQps36BjOqA1+QmeRShsd5AoFY776YdMHpwfWm6
-	 o/TBn1MCMN3OMko8b2CC9ITtFTs5+eTgWqDpD6pjd3oL36978jC86VipbxzAizspB4pEh
-	 lGP0DAnjHjodVwjikVZAsyknw8pPyHlJB+hP7O+y5JIDE5WE4YTWIn3snXrT4cnJqzw==
+	t=1796217594;
+	b=WNG91qWx9OmdLJsGVOf6CvPUT2tvNAHE/f2mSDM4S+QRVH73jyok/66CqAZ/2voUC1RB
+	 4n+eCNcQgVFEQw0P7pzst2V+2YQeMSJ7ss7ReF0u7GF5ai65IyTCgfsi+4GCUyTTtl5ZN
+	 9tNzCidxwM3sKXDbql8AKqBgZjmMBk/+dgo4tj6h8Qs0Tl2vPpl6jO+udHRyuHBJgstM7
+	 dh972A3XQMjA0iC1uqHvG3Ksh7/mrgtBB1q6kLKJMyKSJohoZVg+mAh58tp0yN5rsOOfM
+	 GCWmoxCm8ONJuieGH6hic0ihKgivH+iRWXQ055B1THMbUYGlT4AmSToH3A73/LVanPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214903;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217594;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Ft25AYQEaK5phSXpvI75wxZQessZYrHapNveXjnRekI=;
-	b=1NES4O93BwyvWhchKgXc7RW0igFH9mxw1uz122KrpqtG82qRm4wVUUStC/3FioV/O3kc
-	 lOCJkn0QPMic+eX5XPfPcJbfYg9p+SbMx2EDmpNLQUY+SR7SoW8N2pGClRBEq0VE8SsZN
-	 2TH1um6J+rBcPq1KjkJ6zWYDEUuc00uVd1jMNMQwX4VP3GyrA69RID5MUvuFqkT0X3vLc
-	 sh9VTrg3X1cACYuTyS/Im8OdL+6f33G90VlVjdSodydhakf0nNua2YJsuntgfMOMXbxlT
-	 r2eUQtPdebfLAcBpECiFzMVgo0YgUO6YOoNJ4ic9PRf0dgTns2gGbtzfHzhsA6/hZfg==
+	bh=xY7c0XE5kZG9IGAlM6BPqBG8zOCR/MTak8EC6oMrC4U=;
+	b=shfAh1IRMOSYemGzD6dvWzx9j0RGJ594IeLVO4tbprrZDeNLpuTmOI5xeeuEOvQDVPlv
+	 SmnqiIcB6VANLotBmeXxRExIOzex8EuQj781Q6B3Njxgp1VbRFXhONz0lrVf4fumdcvRg
+	 xp6jMkaqmlZ2f9V8Wr5CrpxCS2uKaW80QcbH0LTnXe50kwV/tkAJhUdOAjr4SxVua3zY2
+	 4BM5cXIWMo4Ek6wJgLFYsoprSkI/Qub+e8xC080UiMc1+lhSH+AR45Tz1BlZ4WXJpNHjA
+	 x46OxDl/5AEz9mZLOgFm7abKFyEPZebTW8DiB75BSafo3CHXMG3viEXvYRo1HYActlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jyI5mM/h";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GarB4f2Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F865606A31A;
-	Wed,  2 Dec 2026 12:35:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6A6606A329;
+	Wed,  2 Dec 2026 13:19:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyI5mM/h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4FBA1F000C1;
-	Wed,  2 Dec 2026 12:35:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GarB4f2Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98AA01F00893;
+	Wed,  2 Dec 2026 13:19:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214903;
-	bh=Ft25AYQEaK5phSXpvI75wxZQessZYrHapNveXjnRekI=;
+	s=k20260515; t=1796217593;
+	bh=xY7c0XE5kZG9IGAlM6BPqBG8zOCR/MTak8EC6oMrC4U=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=jyI5mM/hApQfvxYekB/0VqKPGwLwBLV3ivezKNVXkaCtMYCllOUfMxvVtZTsawAaN
-	 33Bgc3Cv08Jg7ctIiL/2jhtLpSCmfVQ0oifhe/PkGjsjD3DkdjHpOCFiQkANz/xHSI
-	 wv0z3xcP4jq/M/Aer6gqXcItHbNlArIIwU0mxOpr6+zfkvUkOHLKhfywzHnZt+IdYZ
-	 6qcV/KKVANPD6vqwvoJIyS9NGkTFzphcjKk9CCEtsCUv0uYvqxHsTJ9axFPV4DoxNj
-	 t3yPSQgHzjjfNQyfZvgAbKMuSh5f7/TPwZ/VhzomdceTgiZxalp2C/TGbSUI5OFGZy
-	 dhYtaQ1EbtkCw==
+	b=GarB4f2YOHQyx0tSkIjk1/UfBKeaSrDFupjnD5k+buF2yHPot6fm4nmh5XNlT4xSd
+	 OildKvgjfrIA+fcZWldl0QZ2fPZqe0/X+6oILI4M9MM3nicTxNya68ZIUjbkxhUoei
+	 E2WBzeMKN69K+s8xEd4W6hOveP66GTPuvoH95OIeo530l/Ep7i3ZtT7a+UUTmlHIIy
+	 XRQg5yv6JAU8V0w+54WL9lvhRGVDOB9NXFi3/d/ujxTWVt/OROXW4h+SiXG53paDIH
+	 XXgUUw6L6FATW+N/zVIKBAJjrgjuMFMSAMTAZQg8j3OsRfugjLuFv9iwYDHZ69TKmJ
+	 jf+iystjO8pBA==
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -50,84 +50,67 @@ List-Owner: <mailto:mhi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/2] bus: mhi: host: Add debug port personality
- switching
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH 1/2] bus: mhi: host: Add mhi_pm_suspend_force() API
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: Hongxing Xu <xing1989093@163.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, 
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: manivannan.sadhasivam@oss.qualcomm.com, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
  Jeff Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261113122302.2174-1-xing1989093@163.com>
-References: <20261113122302.2174-1-xing1989093@163.com>
-Date: Wed, 02 Dec 2026 18:04:57 +0530
-Message-Id: <179621489715.121678.14518375286007654310.b4-reply@b4>
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Abel Vesa <abel.vesa@oss.qualcomm.com>, Len Brown <len.brown@intel.com>, 
+ stable@vger.kernel.org
+In-Reply-To: <CAFEp6-1xoB3j1QEXZJHe-1ektFxXdg=cr6=mwGbUuX0XB0dEvw@mail.gmail.com>
+References: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
+ <20261202-mhi-suspend-fix-v1-1-451bdce5733c@oss.qualcomm.com>
+ <CAFEp6-1xoB3j1QEXZJHe-1ektFxXdg=cr6=mwGbUuX0XB0dEvw@mail.gmail.com>
+Date: Wed, 02 Dec 2026 18:49:46 +0530
+Message-Id: <179621758635.121678.9242560214471179720.b4-reply@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3058;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1743;
  i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=cBurJ5GmtxYJpmc/uRy3WndZZo4ZknUTapA6fcgk4F4=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrEBBzr8mVmWvmlERwtnonxWMvWzGGAi/P18yWI
- 0wDXPURGwWJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxAQcwAKCRBVnxHm/pHO
- 9W4JB/kBSo6HMYucuq33pVx4GQq4ItoKR4YNveKTuaqoxdMXv+MyAeEjl5bNuuIO1Bildajg8H8
- eQhb/23J2wzZ1HHfbXEztSot1LKRqW6iDQTtWpqRGHDwWM6A7J2SqJRsz97J5/BpevbfiENEMJ1
- TNBpDSG0l0jhs518Otx6jUbqF5MpdtQixNS0BHlAOU9jkDQjXkJ5HojqSYzMfgSOVVJowaywPjE
- GHA7EZfvCK9TFcJoIMT1Ived61TRqehK50InY77+oxoT6j+8imK4kAeeIzHSvgRYQUcmcw6+leG
- aZf+ReCmqxnpZzM/MMYorhUkiw5iQoCKMtg2LFrkXeucNp6h
+ bh=Y1Fm/ns8KhhyKsXPMxEe1peeRsyddCejO9/IzWXLUZM=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrEBr1npDG8Q96ho0qsJ3kOj0Ut4oEcESAaTM90
+ DGWmSBd4waJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxAa9QAKCRBVnxHm/pHO
+ 9fY0CACM8ecbNEs0e34PBOe3H0xMWjbrE5pdy3tetCr2sQb2XGdswJnEJ/MWAKLgXGfajF+ZkUp
+ HFaJvMpZ8rr1zHeU8PvXEWw/LxeNfecHC+Z8RCNZZc2FB4y850uRgHakEeRKkTLjywzWhcPewNg
+ PeUKX0DI67qUpPINevDBQF2DSX0D1+xb8zfu/2wtW6iR75nxf/Zq4CKajdJFlTEKPD199qBrhjb
+ Ygb3j5106gGoXmRCanaNtV7B54UNSF+28HMjz+PHDqZic+lkVkiS5Z9Srg+ro3cJsY2ErC92kCQ
+ AokIL3NWJ3gU0mvUnr98D0fJutLVnl7Ihp7pxyjWZLfxbxKY
 X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
  fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On 2026-11-13 20:23 +0800, Hongxing Xu wrote:
-> Modems expose two different sets of MHI channels depending on the product
-> configuration they are running. In the commercial personality only the
-> channels that carry user traffic are usable, so the host must not create
-> WWAN ports for the diagnostic and debugger channels. In the debug
-> personality those channels are active as well and userspace needs a
-> device node for each of them, e.g. one for the diagnostic interface on
-> top of the MBIM and AT ports.
+On 2026-12-02 11:15 +0100, Loic Poulain wrote:
+> On Wed, Dec 2, 2026 at 9:44 AM Manivannan Sadhasivam via B4 Relay
+> <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org> wrote:
+> >
+> > From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+> >
+> > Currently, mhi_pm_suspend() returns -EBUSY when suspend is not completed
+> > due to device asserting WAKE or packets pending to be transferred to the
+> > device. While this suspend abort works fine for runtime suspend, it is a
+> > disaster for system suspend, because a single driver aborting suspend
+> > aborts the entire suspend process.
+> >
+> > So to fix this issue, introduce a new API mhi_pm_suspend_force(), which
+> > forces the MHI stack to trigger suspend instead of bailing out. It does so
+> > by waiting 100ms for the pending packets to be drained and ignoring device
+> > WAKE. Even if the device is wakeup capable, suspend can proceed and the
+> > device can wakeup the system later.
 > 
-> Which channels are usable is a property of the firmware that is running,
-> so the host cannot know it at probe time. It has to be told at runtime,
-> after the device has booted into mission mode. There was no way to do
-> that: mhi_create_devices() unconditionally created a device for every
-> configured channel whose EE mask matched, so the debug channels either
-> always appeared or never did, depending on whether the controller driver
-> declared them.
+> Why ignoring device wake? can we have more info on this.
 > 
-> Add a per-channel debug_only flag and a debug_ports attribute that lets
-> userspace switch the personality. Channels carrying the flag are skipped
-> by mhi_create_devices() unless the debug personality is active, and are
-> created or destroyed when it changes. The flag defaults to false, so
-> existing controllers keep behaving exactly as before and the attribute
-> describes itself as having no effect on a controller that does not
-> declare any debug-only channel.
-> 
-> The attribute is part of the bus-wide attribute group, like the
-> existing controller attributes. That group is applied to every MHI
-> device, including the channel devices created here, so debug_ports_store()
-> accepts a write only from the controller device. A write from a channel
-> device would otherwise tear down the device that is executing the store.
-> 
-> Device creation and destruction cannot be done from the sysfs store
-> directly. The state transitions create and destroy devices on
-> hiprio_wq, and pm_mutex does not exclude them: they drop it before
-> calling mhi_destroy_device() through device_for_each_child(). The
-> request is therefore queued on that same ordered workqueue, which
-> serialises it against the transitions. The store flushes the work before
-> it returns, so the ports are in place when userspace regains control.
-> 
-> mhi_create_devices() is split so that the bidirectional pairing logic
-> has a single instance. mhi_create_device() takes the channel index by
-> reference and advances it past a UL/DL pair, which is what lets
-> mhi_update_debug_devices() walk the channel array without revisiting the
-> second half of a pair.
-> 
-> Signed-off-by: Hongxing Xu <xing1989093@163.com>
 
-NACK to both patches as they are fundamentally wrong. I don't see any sane
-reason to guard any of the currently exposed channels to userspace, certainly
-not DIAG, which you are guarding in patch 2. And the reasoning you gave to Jeff
-were not at all justifying (atleast on why these properties were exposed as
-sysfs attributes).
+My wording was slightly off in the above paragraph. I wrote it in such a way to
+sound like the API deals with device's wakeup capability, but it is just the
+wakeup count of the device enforced by the MHI host.
+
+To your question, we should not see any driver holding dev_wake during system
+suspend as all of them just do mhi_device_get_sync() to access the device and
+make sure it stays in M0 and call mhi_device_put() to allow it to enter M3.
+But userspace can hold the device_wake through debugfs. So if device_wake is set
+during system suspend, most likely it would come from userspace vote and the MHI
+stack can do nothing about it, other than forcing system suspend.
 
 - Mani
 
