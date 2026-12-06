@@ -1,94 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796513567;
-	b=bcMhHzB0aEPR/EQ/ohiLLrUWnA3Ncr7oLcnOREBtjIFuE47KuATc8UpVnH/1PglPizcE
-	 WcnVtBFML2hlxY2KfkO6zHpDi/qzFjgg3C7T8NsuhzBkUxpxYu+efzF8www5x9Ago/mAD
-	 FOV/SmtunrVfRNidwE63PgPIBKlV68E1U7Im9WIgoD07Tkx9cFdzg6Eue10/qOCFBUiYG
-	 97fLUTmK1lUOkk6W5dbYsQCO4M1FfN5ZMqAZcOtcCKe/Zuw2hWSAHwdu0HyHxCe/9vI/f
-	 W2QVlfwCiDAinndjXMYfmlQjfoAxWcqdKY9dxxOmmrEAQjJKfhbJuSotzdB4wJMlh7A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796513567;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796558813;
+	b=IMxuCfsFKhs2jh4WoMRB3DDIlNgM+1bDZcpo+1sUZBmE37vj+CA7aMZT6aWQBBee+jUA
+	 8/rysjpo+Rc2bTHUCGJqqR1DCaXerR8SGOyg4odWp9C6hyOKv3upkz/lJ6qNRTNw99pL+
+	 d1j4nlt/Wp+ot0t/+mSw1HbpMkHOaSlFBufhHZD8ejVMiwF0yHafR2v+IjF2OzFHpuNzW
+	 rO6157EXRGSZIQ0K7OVctLSDjvvd/Shn3qn5KB2Y3V8XuGkcvOsSb2Maqab54Dhj0peT/
+	 LewvS4tfY6ovYHGuzX5C88hYFlZXk1ML6kITQRUTQTBdQMbDw79bmMPVh6qwm3xVkbw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796558813;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:User-Agent;
-	bh=CvP0iPN7rDcOOKP954kyoU09rGgalw+Qi4KZZoxmxiA=;
-	b=bPpgWtY8N7BYrDayG79LCC/Vs2KRyFkKm+HlvSXDrmb6z2PrZ7u61t4dTHIw8yb+A/MS
-	 6AKFLzEX3a1DFMS9Zn17RWbBQ7BQg+pRIWU3+V1nYpN+QvxjIiR/xqFvDTRYzOtCA3FXQ
-	 SyPpEzrH4VGyzgKNG0RgRMFX94amBero+GiU7zWGwv8Xu2Mua6rQLp+h1yp/HOSEjehk0
-	 rAs/z9eT1jVW6Y4vc1NfzWYCv4zx+VECHfOpzwb5E/3J6+1/wxE3MC6inlBe8xM5Mhq+H
-	 ggePKXrGEMNWhd5RB69OMeEeJ2YMyO3Qv3tFeJTs6O8VSAZr3Z2qzkl0GsiEBd5u8nQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=aKcYDtE5rs+TaCF6P6vF2h1y4VQO812WK+p2mYmHfNM=;
+	b=rE02MWRBwH+Ensoiq5POCELFfeW5fv5bT9DMv07wl51inAHV1Usfx/KShtzNTpTcbUFZ
+	 K8azi94QW355/I8V1WdvWr4tCPNW96xFYezA7ZPwxDwPzrXLpF3oWFBcW/X7u4OkptgOZ
+	 aeNIU7s99nrjPtI5A8PvQRw78cO1yz5EHic3uUFT4bG70zyjouZIiEnZbTybKc+aNaxr7
+	 Doq+7yFQigJiVuFE/OmZF+m2rAZ1nOzZNxoXQBKlK7/yEix55ymfx2B1oxx/AwngmxOdX
+	 fyFK/PRX820W3w5sECqY+sKA7kObJ6+tiYx8b8r5o/gCjz6HD+dPLC+prPBOhP4YqHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W9SLxmd7;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uApLYz2E;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3133B606A32F
-	for <mhi@lists.linux.dev>; Sat,  5 Dec 2026 23:32:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3133B606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9685A606A322
+	for <mhi@lists.linux.dev>; Sun,  6 Dec 2026 12:06:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9685A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W9SLxmd7
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so1488308a91.1
-        for <mhi@lists.linux.dev>; Sat, 05 Dec 2026 15:32:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uApLYz2E
+Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67db6d4054eso2234069d50.1
+        for <mhi@lists.linux.dev>; Sun, 06 Dec 2026 04:06:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796558812; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rbNCsw2Jq3gVbL6Qoa9x7YBE6cmCdDvi/RwgB9OnBOmkuylThiFOTUaPSsJLcEJRmY
+         5H84l0+Kcqov095zYgYR/rPUAXm+2XO2nMx4U7UaU6Hl/A9ylqETsgyYhKUSvuHGurL9
+         1cpfnDN/Zl0u2BHvn3nxGpEiZhZcTwP0hNeiYfKeRwE/991ZcN/z4nSueu0rsicEtAbJ
+         o30poBTY7uqFKfD772s6G/qTeHxunUibzoIojN52EtdOSloeeFuiAi8DpSZ/+LCFhagf
+         lxIihh/bYosbJj1Up42VTsd/bD4PzkE6RUvPvMnchqoMegYiBtt4VIXpBpYs8SYOagw1
+         yq/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=aKcYDtE5rs+TaCF6P6vF2h1y4VQO812WK+p2mYmHfNM=;
+        fh=YFR2yZszAZCr1k912/oLEh5B1auBoGjDhVHkfMKJRWM=;
+        b=C2LeWGrptrA5P+x2EvxijmwvUdM8DsY+sXYZokN9kt0uan2cLiUXkNM/QaMmxySrAi
+         ZM5It6xLLfNYGc6BiQRcrfjwo5o8PvV+guVJTCA8DKa1XufMGxd9TnXgtYeWS1yDHr5G
+         KIXuoWLmDHOZ04p0Ibw4O2I8yMKYB4oLZ0KrrQX2o6Vjh4k2/hlKj0sc9NeyI8/gIf3P
+         YQEoDT8cUVDr4bI3IMGEhvi38Np2VmUylqcJPs6Not3UnP9gCaV8xo/aklt/VeHbewnF
+         cUgEW3U/k5nSh891bT7eD9Rn1wl5AP46EnKaAuoo0hz4UqfiN8SyoLktrJYuZpKBfId1
+         mdgA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796513566; x=1797118366; darn=lists.linux.dev;
-        h=user-agent:references:in-reply-to:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CvP0iPN7rDcOOKP954kyoU09rGgalw+Qi4KZZoxmxiA=;
-        b=W9SLxmd7pF4+iYiGqHbiBtka9Dqxmy6LSMlWvCUrhsd9aezUjAMOvdWOX4u/J5Cssq
-         FlwqMFOkBU6x7HN5r3quKyKewKVoMpuu9Stm2f0EW+8hL9My//roWCFScbdUIVdW7Cwk
-         aQD/Jx1kLbjWVQ/ymTWSZ8rLd6IXyTMNgvWfobRDPNMhPzNbQIb1hvE/kwSw8DX9GoWq
-         7rveuHCZej/0YB4YkAFafHOLNGnnIltPbozU5vLFshji1tGqD1PuOcPatwxFoA3Ox8b4
-         rAJFOppDcR14Be9vj2c7xx20es3XUlDBkBBbsfNYn5/EToyGNXfXLTu4KFzDvYAXLTOy
-         F2XA==
+        d=gmail.com; s=20260707; t=1796558812; x=1797163612; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aKcYDtE5rs+TaCF6P6vF2h1y4VQO812WK+p2mYmHfNM=;
+        b=uApLYz2E6jPSeJoD+dNidOxzBoSdhMTYPIkkDKxapCuUpXYbV7e/VhiDdYRVDXaclp
+         stuAWthQ5nSF26Zxqwoj7yIcz9Bhn9CkTJr0uy1Q5Wq5FTUyLhFc+dKX0iBcCbPYWBwU
+         HGHxjePeeWpjhWef3FJhRnpnWV5Ilw3FKTZfWxOQeC2CSC2QNSmPzQBfswuXLwV2bV5l
+         eVrNjaw8sv56BNhnmvTkXPwUy037FBlBvPgkikKt3yhW3GhlrJ1yQ6hiAUnf3sJnUwmh
+         +SOnwQOD8DOtd/4EBEJmCnt/4PQnX5DYriaoqpDHjkKGChY7kkS3MM+wPUAyVdUjdR+b
+         R6BQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796513566; x=1797118366;
-        h=user-agent:references:in-reply-to:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=CvP0iPN7rDcOOKP954kyoU09rGgalw+Qi4KZZoxmxiA=;
-        b=za1OkwN0DzZQDibj3ITFTGtdbXECd3OJAP3xlqhX+XJ9ypads5m7A9jJNH3wOguDAQ
-         4zW7uCgO9cjU0P6WDISd7aancSQSZ9uiX3Vg1XkMoPe9/z9/by425ZeD9MQ6UaabolAY
-         UFnW+N1UgjjiHuJeDBLl+BSXTpstIJgl78z0sLDlqXMveVUS+LL06wfizsRCFZETwVkX
-         FlY1PpNvTsgBi/EtldYATIaEKrDOhq5yySN+6xvc4Wzh8JDg/but+2krn/kVL/qXRqKR
-         tQXqnDYW06mjav3E6b3GgMMcvu/vDy4f7BwKVjpnVsZwuEfts1AifavYkttjdItt67po
-         rvlw==
-X-Forwarded-Encrypted: i=1; AL+hErEwwighYR3AYB+3kRjNxGS3DiNMLJqcQxgldO9ytAbu7tVMGDWagtxxf1P/xupsBaNQrSY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHtnIKqoL19t/sjCyXgmz20MqaXQcFembsNb1/zyqq9MQ+7YSQf
-	P4+5kBERYdATD7xWwbesnzsitibHlzG9zEwkvNvKbelZ5piU/RcMz9pB
-X-Gm-Gg: AZFdTZeP0KXudicvjY1hFztrzRg9Fo6xYJW2v/DNNFoMdrADKuF+2fA4vKalTuFfqRx
-	SzXAa7oQEDKoTS3fCfk3R3iErnBaWpSzJHJRZmcEQu7naxth32pq2PHGlaQyJWDeji+b/KyRVxM
-	/EECmrgUNCqC+5KbuqdgcCkAwZCDiT9or8feeaGmCjfuCLeArj+cIVfW7IDvHzffWpfU8NWiZVN
-	Gbg0ZjUyPVRCqlwfIKW9BD6+c+s91Hl5k3h3tOr21yMcNo+6ymahg89UZCswtU5SoGz/JA+zL1+
-	qOlG9Fw2uY9a5iKJawBPiugxS7cHxPE3umR+kQk9nZADvCX0DtgFIT167FzRYH2/KRkG4ar+Zgw
-	W3x42jOeTjhL93msIlGwvq79Ufsb2lxY4Z/Nx7/V6aFFwvKCmzEJLrT+ZBkFjHLO4Pdhkyc7EGw
-	D7dBPsN+pM+Mmhlt7ZIECoVglY0ux48wHBqHLA5/2LRIgVr0bBhh+56Pf+wTAxQo1x+1fNCx7+B
-	pz0WSWbpwoNNHP8brE5n6BDhSgt8qsUzqe0xH4uwMhgpWAAZiEoVtSq/700tJZcrGx3N33cucob
-	NDlv2/LeQbg98lXIVC7jrXcsuF/HC0AQ3Bg8HXxk12NrRhSZ+LTdRcqQ5BQL7/s69C/KV2robWu
-	vNcEmA/vXI/C5ZSpapQ==
-X-Received: by 2002:a17:90b:33c4:b0:3b4:a6ab:b841 with SMTP id 98e67ed59e1d1-3b5e0672658mr6075044a91.32.1796513566520;
-        Sat, 05 Dec 2026 15:32:46 -0800 (PST)
-Received: from asus-ux3405ca ([2400:9800:1b2:7178:4a34:8170:1f5d:d8ac])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b616632796sm3124422a91.1.2026.12.05.15.32.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 15:32:46 -0800 (PST)
-Date: Sun, 06 Dec 2026 06:32:40 +0700
-From: Muhammad Huda Nugroho <mhudan21@gmail.com>
-To: Steve Meek <stevemeek82@gmail.com>
-Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
- Jeffrey Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] bus: mhi: host: pci_generic: Disable doorbell burst
- mode for Quectel RM500Q-AE
-Message-ID: <20261205233240.sk88R%mhudan21@gmail.com>
-In-Reply-To: <20261013-rm500q-db-burst-v1-1-bb850d54e2c4@gmail.com>
-References: <20261013-rm500q-db-burst-v1-1-bb850d54e2c4@gmail.com>
-User-Agent: mail v14.9.25
+        d=1e100.net; s=20260707; t=1796558812; x=1797163612;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aKcYDtE5rs+TaCF6P6vF2h1y4VQO812WK+p2mYmHfNM=;
+        b=yEdymc79KyxD/KVXhfwd8kF7O6YGX3ST2HYCXTYTYUW5M0WnL3Svei3RldgtA9iLwJ
+         b7qXqhmeaZuo8Nhdlr2An8fDOND9s8tA1wj7uBa1amGP0DZnhjqqrTuHjec9xCwY2hgZ
+         beTJF8YkIh4sVcgS8kB7FTa33OrhoEI5NNGc5z0hVVOdgLx1Cf4z/qTjv52w/dkD0/8w
+         EETS9Mre4f8MlfXlPtOhwLK6v+vrrlisMyQOZbp8gZcChgC5EMsY6nb4v2mjZhnu0JoH
+         Kz3oUjx2scgMnPKgSbDp40RHQbRA0CDI5eX/VSsdleWvR+p5uNYX4cw1CG/RKkp/hO5B
+         +Cjw==
+X-Forwarded-Encrypted: i=1; AL+hErFAGQqVa5hyXvd5LBLHdTGg2gzp9+jXMKXWAZ31q6aD3lLLHdJZe1HweehEVv2zjljqzSs=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGY7LVMCxSZ9PSQ5sIq7N9kAE+clSVbJgsGfCzNYDnZkpFgXfZJ
+	/gkG5Pq+E8HdTtqC1+VxnQ7J3aaTDoIVND+IyyRfIyWKM2D7m36lSQJZJdo3rnNCKTFx826fpoK
+	EcHYpY8lGsIFpTzzP6v5E2c1ffmLrfuTjWQ==
+X-Gm-Gg: AZFdTZejLIfISwfidc+p1RJVUrG9L8/scPAYHl4u+Eg1Md94YJ1BKNV+yBM1GOW0JlO
+	LiruZRtAQn27PSBlRXEcFdn6lC2fe+bLZ7I5LDKZmqtiY95EMDn7DVz0gt6w6QifcJxH69yHAfa
+	x++g5Hvn2dWL+0vc2LSLHrfyjQQUE82PzxqGJGa99EpmbyyVfocKMTGTBtAWfMBVc6T089mEMtG
+	pLXSNDwDLwiXvQewoJfwUz0Up7KXEDgfTV8FdjYU4wgIMlhTcOWSVy9fF7g619rSMALsNkGf7iU
+	WmzHoLOPvIrZkF0FClJnLVa4gqz4hE1DruM85JeT1bc/O47r58HiIO3Z1z5zXmWem8829gtYHVu
+	BZigzHvqVtukypPvhm08t5+fVOP5VxBfvsfIp
+X-Received: by 2002:a05:690e:128e:b0:677:d419:3a54 with SMTP id
+ 956f58d0204a3-67f6ec4c6f1mr3843517d50.28.1796558812486; Sun, 06 Dec 2026
+ 04:06:52 -0800 (PST)
+Received: from 16659893159 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 6 Dec 2026 04:06:52 -0800
+From: Steve Meek <stevemeek82@gmail.com>
+In-Reply-To: <20261205232510.MxJpT%mhudan21@gmail.com>
+References: <20261013-rm500q-db-burst-v1-1-bb850d54e2c4@gmail.com> <20261205232510.MxJpT%mhudan21@gmail.com>
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -97,24 +107,33 @@ List-Subscribe: <mailto:mhi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mhi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mhi+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Date: Sun, 6 Dec 2026 04:06:52 -0800
+X-Gm-Features: Aa3M54qjirUvF0ykJPfUlXy9dHr3bEoeby3e1VqxGAmJhgeiU5GOtQYYstr9jjs
+Message-ID: <CAPzME4Zj56cuGER2qzN=qaP7x1swVX9NaCBVLUD=YVBUZj3ExA@mail.gmail.com>
+Subject: Re: [PATCH] bus: mhi: host: pci_generic: Disable doorbell burst mode
+ for Quectel RM500Q-AE
+To: Muhammad Huda Nugroho <mhudan21@gmail.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, manivannan.sadhasivam@oss.qualcomm.com, 
+	jeff.hugo@oss.qualcomm.com, mhi@lists.linux.dev, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-A reply I sent a couple of hours ago left my mailer without In-Reply-To,
-so it reached the list outside this thread. For the archive, it is at:
+Hi Muhammad,
 
-  Message-ID: <20261205232510.MxJpT%mhudan21@gmail.com>
-  https://lore.kernel.org/mhi/20261205232510.MxJpT%25mhudan21@gmail.com/
+Thanks for the data, that's really useful. Mani applied this one on
+2 Dec.
 
-In short: the same downlink stall signature on a second IPQ5018 board, an
-RG520N-EB on the generic modem_qcom_v1 table, where enlarging the IP_HW0
-rings to 512 removed it with burst mode left enabled - and where debugfs
-at the stall showed the doorbell had been rung and did cover the queued
-buffers (wp ahead of rp, db >= wp), which does not match a cleared
-db_mode. I could not reproduce the stall with the deeper ring either way,
-so that board cannot separate the two mechanisms, and its link only ever
-reached 25-35 Mbps. The untried combination, if you want it run, is a
-128-entry ring with burst mode disabled.
+The combination you didn't try is actually what I've been running: the
+RM500Q-AE keeps the 128-entry ring and only has burst mode off. That ran
+about 200 seconds of multi-stream downloads at up to 135 Mbps with no
+stall, where it stalled in the first 25 seconds with burst on. So on
+this modem burst off alone was enough, at a rate well above what your
+cell gives you. It's a different modem and a different channel table
+though, so I wouldn't read too much into it for modem_qcom_v1.
 
-Sorry for the stray mail.
+I didn't try the 512 ring on the RM500Q-AE, so I can't say if that would
+have fixed it on its own as well.
 
 Thanks,
-Muhammad Huda Nugroho
+Steve
