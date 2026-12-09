@@ -1,93 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809731;
-	b=2m4AFcf0JWRxQym5ZLn/YRGD0yh8Hh/OhXjcOLoO+WNSRkQB3ssu8qvVAo+lwnTf17c7
-	 6iFI+mgnGYcCJTGPyZ5AQDGbLHGW34K3dWYFE51cghD34jxrSxG8T29XU3xguQpoczzK6
-	 Gj0GM2oFCfnCmKNTNdsOGIBAA96K3ihFvR4RArPIHXng5f7pfE+NIskbxTk6rgGjyf5XH
-	 PnNIDzvGGqFk7ibVpbvqOSgb/NqsTidzeWMKY5J0gHb7rym/RdNhgjTIS54NPfEgLct8m
-	 WLxGvUEwDGL5vHzxl5AIthYuu89NBDqVniIHhBJANdupjiqI49QflmWb33spxFrv2eQ==
+	t=1796814906;
+	b=JJVGdOyl9yc4wpvwOLRIifBu6/MTC5CeTM+fAltCojkdVgWQIGzKF69dC1Ek6jcp8O2D
+	 LyNtogkSIQcurb5Qcz1L+scexNbz06xifcfPG0ewj97zXoYO54XNEvzdQNyP9F249X/Re
+	 CmfeIzKsoAD5bXDqrsnBzG6M6wDCbzxiYJlBb60xwjumoiT7BGKfyewv3K8WQSBr25Awi
+	 Xw9jP2uR3X//2acPcn2Z6OC39c8CCCyBENekX7Q3GmjSe78X0gnlXZkYujwXCFX+rIG3D
+	 JeDzSN2ojXw66n9JljotGYFyAp2tYQ1weXbVQudI3qAh+w1V4tptjCQp3XhtLqc6KUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809731;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=G7Y41ptXeiriDhOyDDLfGeimqJLn2dfKFXMwomlZcrI=;
-	b=fkwcGPr+TgSLPbrBAB+/XViBlNbtkJ2YCokavGXiOSr5py6JUganjHCQMK89l8YEE1e3
-	 4H/YZwMJ8XpfvEsdOMTaCMTK1YhlLPBinAdp99ju7mbhLYs8X7M9uLS9tV2urNgZy4Xrb
-	 TkwEjT9qrGHSzHr8REb2Hq4jhZ6tFNgs+wTYqJsO4XzdB41H2y64JZo8+u03AEnuu45fZ
-	 AeuWCgfpVeLjtI2XBYbXC2FuHCZAqFFmIZrYjIAI/M0czx8ReZZGqr/gOnMMyzx0Np0rj
-	 lOxez+CD0tGu57+kL9W1xfF3ZtKa81UxKJhWBTVf9oPeCkpat2InRDnfcit6TKm1+lA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814906;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=DZmCVb2couPvoVdBcAATUSjq6cvkNEdBnyiiV5P/8jc=;
+	b=uRoHan8V3r1j+zZhuz4L+jU/5YUEPBHmYvcwI/AFZPSsWlsSzYWAFBqtXrTWcTAO9Rbj
+	 aWPpZwv65KDyEVWPHE2+71f64EEtuzSkQIpueDz1UD8U1PXlYZm2QsVw5weymVIEstb4t
+	 fPfkZglhegCtJEYgxYkJoiJCXe/KnKvelGD7WQyfKs8P3gYNxY3hW1MoTQsW3YdyxToGF
+	 BSxChdFa4chCkEr6Kw428F0oBiUzdDLHWUFcpneaEiDx61YDJ6IkewoRyETtcFC/iP160
+	 smTj14HMxBSQ7fkQx0Y6YBHxlj1KlpfEV0fHADMt4rtScQnCKdgTC16zUmxXjWEWYAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DV5724Rr;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gb+zG8Uf;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927CD606A31D
-	for <mhi@lists.linux.dev>; Wed,  9 Dec 2026 09:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 927CD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23FE8606A335
+	for <mhi@lists.linux.dev>; Wed,  9 Dec 2026 11:15:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23FE8606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DV5724Rr
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a56e05568aso1663955e9.1
-        for <mhi@lists.linux.dev>; Wed, 09 Dec 2026 01:48:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796809729; x=1797414529; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G7Y41ptXeiriDhOyDDLfGeimqJLn2dfKFXMwomlZcrI=;
-        b=DV5724RrZqDiG4ou2BlUOEg1bXp/3pewJPjqu6EUdWJPzLczQqd2Vpm/86PuRy9wGE
-         b3WcIFxnzljcC330yz6EEgQra/gS6farvwv9zOFtWX57irOnrRgFRzez2LcBvc5QORZp
-         cdnAuYJMLeukVIy3Ls99hem32BK65ZWZtzmyUXlQMfOVuzG6qfL+afFo98cWRJWraPwq
-         g66iKvN8p4UlnCC+AzN1HcXpOewvnoX1RVPU8DIzy1NmkqKOq9LhRYRbJZ9NNTVBePts
-         LC41HFaRnp3zix2C69vzyvgIumL4UaMR3ThyPyrTSIdvaCKPf/B8q3Z+UGlNDtgE+YMa
-         lbRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796809729; x=1797414529;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G7Y41ptXeiriDhOyDDLfGeimqJLn2dfKFXMwomlZcrI=;
-        b=HOYIo6pFMXTAlxR9o7Dk6n2kmlaV+ahlllRDNH5bgoAc3gpD9fMu/hZXpq06rUGHJs
-         av2fSL2/mWiVi5NJ+NWIYDYKMy6Xi6gq+fpzpZU3W7ddV+eEHW7TUZGH2ZHBVx3UcYES
-         BvCWfWx8qODI2T+pUlSzS1hwa/e91K/O1EbVbVQIkrQDWx+ScJ1lbE8VFBakMoDYdbVN
-         el5hffMDspAwLFgw7tGX2m2DFRFcMNkJ1qkxHUvpSMdgY94Vo1z0RwXfNddffDL0P1AM
-         79X4eaY+jaovmv6ui4zshG/RuwPB9IpaNc0nFPdHJYFE1/PvqAlpqaG5QkIG2kHuj8ea
-         IgkA==
-X-Forwarded-Encrypted: i=1; AL+hErF3ogxvu4G+ienb3X+6JWNNFJIcJ99Zk95JaJktzyjzSjxCrXzDfFlD8hvWt2UNnvflx3k=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8zmgDDej1REjU9oFZbUGdH9W2p4wuYK/sQIm9x6EoO/Su+abvv
-	gq3esD3qFWJgbPCkJxQO3wth/TzL5VsulRaVDGAtdvcmW7O9u54SE6LX
-X-Gm-Gg: AZFdTZckUKT1FPJgDdNo3Qm/MtS8AcllC0ef34wuX4aMkYqvB1JUbNO/7+l/q3ir7ld
-	MG7Fny2RoukGlF1sODPabrheSsjntfcsZ8prFY19pjztW6eXpfKrzwv3nLDLPVzPS1aLRvOqUL9
-	MFdTK20VvAXksKK/Z/6itmbv/yjXD17e6LL0e7iNetDaHxkL4mnfUs/kvAvjJUD97m+ji16NmDW
-	yk4u0hnLi/QhFhm8dpapyxbJa6uqZV1292hS/SZAWoo96jwaHAs/kPoMwwcABsnfOxlDA/4OZJk
-	3DqUsr/FxiXCVOpAqRaUyaJiIRrXNZ9aMyW9X5ggt8N/b1fyxCLLo3zhY3GjY0mfLdFtXVFbupZ
-	HIffMQwcUk+b2UfOYAlFiskw89G5vstEkgwsvc+ldlIqdbU2eTk5my/HpXLQCfkI6W0Iqv4JGdu
-	5xp/J6wvzJTTS12QOBRsBF7zKeScuhypmCpeBy8xc+6eAuI1GZr3QSDbR/QQlqr37grVosUDNrE
-	mSoVNdR3HYrYWPTO3omH5lzJDb3dUF0vcCFjmjIw+NBp//FafmHazK6FbBO27UikbZ/++ufEa5V
-	qqyE4NokHcdIUb9NISYr6oZuoIjp6xYmS5VJALz3
-X-Received: by 2002:a05:600c:620f:b0:4bb:7ad9:2f22 with SMTP id 5b1f17b1804b1-4bc11e2c97cmr12707865e9.0.1796809728740;
-        Wed, 09 Dec 2026 01:48:48 -0800 (PST)
-Received: from dkdwn.home ([2a01:e0a:1084:71f0:11d4:e079:1531:50f5])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d8ffd9sm23115675e9.3.2026.12.09.01.48.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:48:48 -0800 (PST)
-From: Lucas Poupeau <dankdown10256.dev@gmail.com>
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-	Sumit Kumar <sumit.kumar@oss.qualcomm.com>,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gb+zG8Uf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=DZ
+	mCVb2couPvoVdBcAATUSjq6cvkNEdBnyiiV5P/8jc=; b=gb+zG8UfWuJ7YZQ6oB
+	cTq5z+L8MdPOKNpFs1/pVWOA6W6AWAXpBQfXir7/s/LfYqOAe/cChWCoAOiLB3Pl
+	0geK/ltNjZAV4aE7VMy49tcAea8EsWbJVeRxK++jGMTfLna9VGYf72xDR8+++VtP
+	hrdY3Rc0NVHAKpVcTMrRiolQY=
+Received: from GHT-5854251031.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDXP0kiOBlrJ5jVNg--.4755S3;
+	Wed, 09 Dec 2026 19:14:44 +0800 (CST)
+From: Wanquan Zhong <zwq2226404116@163.com>
+To: mhi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
+	netdev@vger.kernel.org
+Cc: Wanquan Zhong <zwq2226404116@163.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
 	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-	mhi@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org
-Subject: [PATCH v2] bus: mhi: ep: clients: loopback: fix double free on multi-TRE DL buffers
-Date: Wed,  9 Dec 2026 10:48:27 +0100
-Message-ID: <20261209094827.54446-1-dankdown10256.dev@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH v8 1/2] bus: mhi: pci_generic: add Rolling Wireless RW135R-GL and RW151 support
+Date: Wed,  9 Dec 2026 19:14:39 +0800
+Message-ID: <94f44f8e72db6dd8dd9167e2aecd8309706e1ecc.1796814618.git.zwq2226404116@163.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1796814618.git.zwq2226404116@163.com>
+References: <cover.1796814618.git.zwq2226404116@163.com>
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -98,157 +73,211 @@ List-Owner: <mailto:mhi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXP0kiOBlrJ5jVNg--.4755S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtr45ZFy3KryUCF43ZF1DKFg_yoW3Kr4kpF
+	WfArZ5tr4kJw15WFW8A34kGF9Yvan8GryUKrsrKw1Ig3WFya18XFWkK347tFyYvw4vgr1F
+	qrnIkryxuanrJrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRq9aPUUUUU=
+X-CM-SenderInfo: h2ztjjaswuikqrrwqiywtou0bp/xtbC9AQ4j2sZOCSWzwAA3w
 
-mhi_ep_queue_buf() splits a buffer across several host DL TREs when it
-does not fit in one, and the DL transfer callback then fires once per
-TRE, each time with the same buf_addr. This is documented in
-include/linux/mhi_ep.h.
+Add MHI PCIe device configuration for Rolling Wireless modules:
 
-The loopback driver frees buf_addr in every DL callback. When the host
-provides DL TREs smaller than the received UL data, the buffer is freed
-after the first chunk, the next chunk is then copied from freed memory,
-and the buffer is freed again. With the iATU path of pci-epf-mhi this
-happens synchronously and deterministically.
+- RW135R-GL (Qualcomm sdx35): SAHARA, DIAG, MBIM, DUN, FIREHOSE, ADB,
+  NMEA and IP_HW0
+- RW151 (Qualcomm sdx75): MBIM-based config for most SKUs
+- RW151 SP (2099:1502): QMI on channels 14/15 instead of MBIM
 
-The same double free happens when mhi_ep_queue_buf() fails after some
-chunks were already sent: the completed chunks free the buffer from the
-callback and the work handler frees it again on the error path.
+Share one channel and event table for RW135R-GL and RW151 MBIM SKUs.
+Keep a separate channel and event config for the SP variant so future
+SP-only tuning does not affect other Rolling modules.
 
-Track the number of bytes not yet completed in a small header placed in
-front of the data, and only free the buffer once all of them have been
-reported by the DL callback. Also ignore the disconnect notification,
-which carries no buffer.
+Register PCI_DEVICE_SUB entries on QCOM 0x011a (sdx35) and 0x0309 (sdx75):
+Rolling sub-vendor 0x2099 with PCI_ANY_ID sub-device where MHI layout is
+shared; explicit 1502 before the wildcard; HP OEM via PCI_VENDOR_ID_HP
+and PCI_ANY_ID.
 
-This issue was found and the fix drafted by an AI assistant
-(Claude Opus 5.5). I reviewed the analysis and the changes.
+Add PCI_VENDOR_ID_ROLLING_WIRELESS to pci_ids.h for the official PCI
+subsystem vendor ID; pci_generic uses numeric 0x2099 in the ID table.
 
-Fixes: 0b1883ca75c0 ("bus: mhi: ep: clients: Add loopback driver for data path testing")
-Signed-off-by: Lucas Poupeau <dankdown10256.dev@gmail.com>
+Use Rolling-specific EDL firmware paths under qcom/sdx35/rolling/ and
+qcom/sdx75/rolling/.
+
+Tested-on: Rolling RW135R-GL hardware (MHI probe, MBIM, DIAG, ADB,
+suspend-to-RAM)
+Tested-on: Rolling RW151 hardware (MHI probe, MBIM, DIAG, ADB,
+suspend-to-RAM)
+
+Signed-off-by: Wanquan Zhong <zwq2226404116@163.com>
 ---
-Changes in v2:
-- Drop duplicated Signed-off-by
-- Link to v1: https://lore.kernel.org/r/20261209093116.39035-1-dankdown10256.dev@gmail.com
+ drivers/bus/mhi/host/pci_generic.c | 127 +++++++++++++++++++++++++++++
+ include/linux/pci_ids.h            |   2 +
+ 2 files changed, 129 insertions(+)
 
-Not tested on hardware: no MHI endpoint setup was available.
-Build-tested only.
-
-A remaining issue is outside this driver: with the eDMA path, if
-mhi_ep_queue() fails after queueing some chunks, completions still in
-flight may run after the caller freed the buffer (see the "Handle
-partially formed TDs" TODO in drivers/bus/mhi/ep/main.c).
-
- drivers/bus/mhi/ep/clients/loopback.c | 46 ++++++++++++++++++++-------
- 1 file changed, 34 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/bus/mhi/ep/clients/loopback.c b/drivers/bus/mhi/ep/clients/loopback.c
-index e45e498b7764..9bf5ece0c99e 100644
---- a/drivers/bus/mhi/ep/clients/loopback.c
-+++ b/drivers/bus/mhi/ep/clients/loopback.c
-@@ -3,6 +3,7 @@
-  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-  */
- 
-+#include <linux/atomic.h>
- #include <linux/mhi_ep.h>
- #include <linux/module.h>
- #include <linux/string.h>
-@@ -12,24 +13,34 @@ struct mhi_ep_loopback {
- 	struct mhi_ep_device *mdev;
+diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
+index b636e2c23b4d..7444b314d635 100644
+--- a/drivers/bus/mhi/host/pci_generic.c
++++ b/drivers/bus/mhi/host/pci_generic.c
+@@ -948,6 +948,121 @@ static const struct mhi_pci_dev_info mhi_netprisma_fcun69_info = {
+ 	.sideband_wake = true,
  };
  
-+/*
-+ * The DL transfer callback fires once per host TRE used by a buffer, so a
-+ * buffer larger than a host DL TRE completes in several steps. @pending
-+ * counts the bytes not yet completed; the buffer is freed when it reaches 0.
-+ */
-+struct mhi_ep_loopback_buf {
-+	atomic_t pending;
-+	size_t len;
-+	u8 data[] __counted_by(len);
++static const struct mhi_channel_config mhi_rolling_generic_channels[] = {
++	MHI_CHANNEL_CONFIG_UL_SBL(2, "SAHARA", 32, 0),
++	MHI_CHANNEL_CONFIG_DL_SBL(3, "SAHARA", 32, 0),
++	MHI_CHANNEL_CONFIG_UL(4, "DIAG", 64, 1),
++	MHI_CHANNEL_CONFIG_DL(5, "DIAG", 64, 1),
++	MHI_CHANNEL_CONFIG_UL(12, "MBIM", 32, 0),
++	MHI_CHANNEL_CONFIG_DL(13, "MBIM", 32, 0),
++	MHI_CHANNEL_CONFIG_UL(32, "DUN", 32, 0),
++	MHI_CHANNEL_CONFIG_DL(33, "DUN", 32, 0),
++	MHI_CHANNEL_CONFIG_UL_FP(34, "FIREHOSE", 32, 0),
++	MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
++	MHI_CHANNEL_CONFIG_UL(36, "ADB", 32, 0),
++	MHI_CHANNEL_CONFIG_DL(37, "ADB", 32, 0),
++	MHI_CHANNEL_CONFIG_UL(60, "NMEA", 32, 0),
++	MHI_CHANNEL_CONFIG_DL(61, "NMEA", 32, 0),
++	MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 128, 2),
++	MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 128, 3),
 +};
 +
- struct mhi_ep_loopback_work {
- 	struct mhi_ep_device *mdev;
- 	struct work_struct work;
--	void *buf;
--	size_t len;
-+	struct mhi_ep_loopback_buf *lb_buf;
- };
- 
- static void mhi_ep_loopback_work_handler(struct work_struct *work)
- {
- 	struct mhi_ep_loopback_work *mhi_ep_lb_work = container_of(work,
- 								struct mhi_ep_loopback_work, work);
-+	struct mhi_ep_loopback_buf *lb_buf = mhi_ep_lb_work->lb_buf;
- 	int ret;
- 
--	ret = mhi_ep_queue_buf(mhi_ep_lb_work->mdev, mhi_ep_lb_work->buf,
--			       mhi_ep_lb_work->len);
-+	ret = mhi_ep_queue_buf(mhi_ep_lb_work->mdev, lb_buf->data, lb_buf->len);
- 	if (ret) {
- 		dev_err(&mhi_ep_lb_work->mdev->dev, "Failed to queue buffer: %d\n", ret);
--		kfree(mhi_ep_lb_work->buf);
-+		kfree(lb_buf);
- 	}
- 
- 	kfree(mhi_ep_lb_work);
-@@ -40,7 +51,7 @@ static void mhi_ep_loopback_ul_callback(struct mhi_ep_device *mhi_dev,
- {
- 	struct mhi_ep_loopback *mhi_ep_lb = dev_get_drvdata(&mhi_dev->dev);
- 	struct mhi_ep_loopback_work *mhi_ep_lb_work;
--	void *buf;
-+	struct mhi_ep_loopback_buf *lb_buf;
- 
- 	if (!mhi_ep_lb)
- 		return;
-@@ -49,20 +60,23 @@ static void mhi_ep_loopback_ul_callback(struct mhi_ep_device *mhi_dev,
- 		if (!mhi_res->bytes_xferd)
- 			return;
- 
--		buf = kmemdup(mhi_res->buf_addr, mhi_res->bytes_xferd, GFP_KERNEL);
--		if (!buf)
-+		lb_buf = kmalloc_flex(*lb_buf, data, mhi_res->bytes_xferd);
-+		if (!lb_buf)
- 			return;
- 
-+		lb_buf->len = mhi_res->bytes_xferd;
-+		atomic_set(&lb_buf->pending, lb_buf->len);
-+		memcpy(lb_buf->data, mhi_res->buf_addr, lb_buf->len);
++static struct mhi_event_config mhi_rolling_generic_events[] = {
++	MHI_EVENT_CONFIG_CTRL(0, 128),
++	MHI_EVENT_CONFIG_DATA(1, 128),
++	MHI_EVENT_CONFIG_HW_DATA(2, 1024, 100),
++	MHI_EVENT_CONFIG_HW_DATA(3, 2048, 101),
++};
 +
- 		mhi_ep_lb_work = kmalloc_obj(*mhi_ep_lb_work);
- 		if (!mhi_ep_lb_work) {
--			kfree(buf);
-+			kfree(lb_buf);
- 			return;
- 		}
- 
- 		INIT_WORK(&mhi_ep_lb_work->work, mhi_ep_loopback_work_handler);
- 		mhi_ep_lb_work->mdev = mhi_dev;
--		mhi_ep_lb_work->buf = buf;
--		mhi_ep_lb_work->len = mhi_res->bytes_xferd;
-+		mhi_ep_lb_work->lb_buf = lb_buf;
- 
- 		queue_work(mhi_ep_lb->wq, &mhi_ep_lb_work->work);
- 	}
-@@ -71,7 +85,15 @@ static void mhi_ep_loopback_ul_callback(struct mhi_ep_device *mhi_dev,
- static void mhi_ep_loopback_dl_callback(struct mhi_ep_device *mhi_dev,
- 					struct mhi_result *mhi_res)
- {
--	kfree(mhi_res->buf_addr);
-+	struct mhi_ep_loopback_buf *lb_buf;
++static const struct mhi_controller_config modem_rolling_rw135r_config = {
++	.max_channels = 128,
++	.timeout_ms = 8000,
++	.num_channels = ARRAY_SIZE(mhi_rolling_generic_channels),
++	.ch_cfg = mhi_rolling_generic_channels,
++	.num_events = ARRAY_SIZE(mhi_rolling_generic_events),
++	.event_cfg = mhi_rolling_generic_events,
++};
 +
-+	/* Channel disconnect notification, no buffer attached */
-+	if (!mhi_res->buf_addr)
-+		return;
++static const struct mhi_pci_dev_info mhi_rolling_rw135r_info = {
++	.name = "rolling-rw135r",
++	.edl = "qcom/sdx35/rolling/prog_firehose_ddr.elf",
++	.config = &modem_rolling_rw135r_config,
++	.bar_num = MHI_PCI_DEFAULT_BAR_NUM,
++	.dma_data_width = 32,
++	.mru_default = 32768,
++	.sideband_wake = false,
++	.edl_trigger = true,
++};
 +
-+	lb_buf = container_of(mhi_res->buf_addr, struct mhi_ep_loopback_buf, data);
-+	if (atomic_sub_and_test(mhi_res->bytes_xferd, &lb_buf->pending))
-+		kfree(lb_buf);
- }
++static const struct mhi_controller_config modem_rolling_rw151_config = {
++	.max_channels = 128,
++	.timeout_ms = 8000,
++	.num_channels = ARRAY_SIZE(mhi_rolling_generic_channels),
++	.ch_cfg = mhi_rolling_generic_channels,
++	.num_events = ARRAY_SIZE(mhi_rolling_generic_events),
++	.event_cfg = mhi_rolling_generic_events,
++};
++
++static const struct mhi_pci_dev_info mhi_rolling_rw151_info = {
++	.name = "rolling-rw151",
++	.edl = "qcom/sdx75/rolling/prog_firehose_lite.elf",
++	.config = &modem_rolling_rw151_config,
++	.bar_num = MHI_PCI_DEFAULT_BAR_NUM,
++	.dma_data_width = 32,
++	.mru_default = 32768,
++	.sideband_wake = false,
++	.edl_trigger = true,
++};
++
++static const struct mhi_channel_config mhi_rolling_rw151_sp_channels[] = {
++	MHI_CHANNEL_CONFIG_UL_SBL(2, "SAHARA", 32, 0),
++	MHI_CHANNEL_CONFIG_DL_SBL(3, "SAHARA", 32, 0),
++	MHI_CHANNEL_CONFIG_UL(4, "DIAG", 64, 1),
++	MHI_CHANNEL_CONFIG_DL(5, "DIAG", 64, 1),
++	MHI_CHANNEL_CONFIG_UL(14, "QMI", 32, 0),
++	MHI_CHANNEL_CONFIG_DL(15, "QMI", 32, 0),
++	MHI_CHANNEL_CONFIG_UL(32, "DUN", 32, 0),
++	MHI_CHANNEL_CONFIG_DL(33, "DUN", 32, 0),
++	MHI_CHANNEL_CONFIG_UL_FP(34, "FIREHOSE", 32, 0),
++	MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
++	MHI_CHANNEL_CONFIG_UL(36, "ADB", 32, 0),
++	MHI_CHANNEL_CONFIG_DL(37, "ADB", 32, 0),
++	MHI_CHANNEL_CONFIG_UL(60, "NMEA", 32, 0),
++	MHI_CHANNEL_CONFIG_DL(61, "NMEA", 32, 0),
++	MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 128, 2),
++	MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 128, 3),
++};
++
++/* SP (2099:1502): same as generic today; kept separate so SP-only tuning
++ * does not affect MBIM SKUs sharing mhi_rolling_generic_events.
++ */
++static struct mhi_event_config mhi_rolling_rw151_sp_events[] = {
++	MHI_EVENT_CONFIG_CTRL(0, 128),
++	MHI_EVENT_CONFIG_DATA(1, 128),
++	MHI_EVENT_CONFIG_HW_DATA(2, 1024, 100),
++	MHI_EVENT_CONFIG_HW_DATA(3, 2048, 101),
++};
++
++static const struct mhi_controller_config modem_rolling_rw151_sp_config = {
++	.max_channels = 128,
++	.timeout_ms = 8000,
++	.num_channels = ARRAY_SIZE(mhi_rolling_rw151_sp_channels),
++	.ch_cfg = mhi_rolling_rw151_sp_channels,
++	.num_events = ARRAY_SIZE(mhi_rolling_rw151_sp_events),
++	.event_cfg = mhi_rolling_rw151_sp_events,
++};
++
++static const struct mhi_pci_dev_info mhi_rolling_rw151_sp_info = {
++	.name = "rolling-rw151",
++	.edl = "qcom/sdx75/rolling/prog_firehose_lite.elf",
++	.config = &modem_rolling_rw151_sp_config,
++	.bar_num = MHI_PCI_DEFAULT_BAR_NUM,
++	.dma_data_width = 32,
++	.mru_default = 32768,
++	.sideband_wake = false,
++	.edl_trigger = true,
++};
++
+ /* Keep the list sorted based on the PID. New VID should be added as the last entry */
+ static const struct pci_device_id mhi_pci_id_table[] = {
+ 	{PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x0116),
+@@ -961,6 +1076,9 @@ static const struct pci_device_id mhi_pci_id_table[] = {
+ 	/* Telit FE912C04 (sdx35) */
+ 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x011a, 0x1c5d, 0x2045),
+ 		.driver_data = (kernel_ulong_t) &mhi_telit_fe912c04_info },
++	/* Rolling RW135R-GL (sdx35) */
++	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x011a, 0x2099, PCI_ANY_ID),
++		.driver_data = (kernel_ulong_t) &mhi_rolling_rw135r_info },
+ 	{ PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x011a),
+ 		.driver_data = (kernel_ulong_t) &mhi_qcom_sdx35_info },
+ 	{ PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x0304),
+@@ -995,6 +1113,15 @@ static const struct pci_device_id mhi_pci_id_table[] = {
+ 	/* Telit FE990B40 (sdx72) */
+ 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, 0x1c5d, 0x2025),
+ 		.driver_data = (kernel_ulong_t) &mhi_telit_fe990b40_info },
++	/* Rolling RW151 (sdx75), SP variant */
++	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, 0x2099, 0x1502),
++		.driver_data = (kernel_ulong_t) &mhi_rolling_rw151_sp_info },
++	/* Rolling RW151 (sdx75), Generic variant */
++	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, 0x2099, PCI_ANY_ID),
++		.driver_data = (kernel_ulong_t) &mhi_rolling_rw151_info },
++	/* Rolling RW151 (sdx75), HP variant */
++	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, PCI_VENDOR_ID_HP, PCI_ANY_ID),
++		.driver_data = (kernel_ulong_t) &mhi_rolling_rw151_info },
+ 	{ PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x0309),
+ 		.driver_data = (kernel_ulong_t) &mhi_qcom_sdx75_info },
+ 	/* QDU100, x100-DU */
+diff --git a/include/linux/pci_ids.h b/include/linux/pci_ids.h
+index 63774ae2bf71..e4c5eb9fa3a1 100644
+--- a/include/linux/pci_ids.h
++++ b/include/linux/pci_ids.h
+@@ -2644,6 +2644,8 @@
+ #define PCI_DEVICE_ID_SPACEMIT_K1	0x0001
+ #define PCI_DEVICE_ID_SPACEMIT_K3	0x0002
  
- static int mhi_ep_loopback_probe(struct mhi_ep_device *mhi_dev, const struct mhi_device_id *id)
-
-base-commit: a881f0a88e12fc971c84ea699875540ecc3681e0
++#define PCI_VENDOR_ID_ROLLING_WIRELESS	0x2099
++
+ #define PCI_VENDOR_ID_PICOHEART		0x20fa
+ 
+ #define PCI_VENDOR_ID_HINT             0x3388
 -- 
-2.56.1
+2.53.0
 
