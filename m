@@ -1,144 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733252;
-	b=vL6cVuM/URtQZQzdfrEKvghTLVdvQnUMK/Iq1GOaXWR2SLe2r4zWt5ezhY2EkUtg/oJI
-	 hJKQcW+S44m+wWkhoveTYjgDJrP+sDl4nsWX2sA4fIMXBlSRyS2Z+iVN4LeSoFw/CB3Ov
-	 ZA5mZOkdJjEFg86XyaBIbDzCMtssNtsjviwgHoHvOVNq/BW3mwRpTZCWG/r8YXaMhWsa9
-	 60QVGz9BNUSaW3qEA31F7KO4w51q+e39nXsboXSUTQbabeZCojyvBl5sUGVbX1bG+dOL7
-	 53JhQfJzesr/OyHLYHg5QWFxdrYiYLF/YH2teuf1wY5YuTASzJgXb4t3wjWIDMksn1w==
+	t=1796808766;
+	b=fDJNUw9Ndzq848DX4++a/+4DMdh2iqkkcKZegpXBbKM8GqdmrMKYYlSrRqy4nexLyQu6
+	 tdaLmW7/HZNSHRytyndKQGxGPjdWq6rfbgJ/wc1ARcTDMxZC4kC6q24fkDK6QNq5ZoUH+
+	 e93y2RbC7A2QAmURlqfTALdrp8qYTOYCBOaYUT+UFkBY5MU26NUqVFdOR3vh5ih1v37aH
+	 FTCM/hul0EpyqHh8L5LI3Hk6BaHF5MP5Z54yn2AD54L5ecmgHBEvKgvberQFlfZXp0x7S
+	 XMewqrhIVdGAouELEsEUhiGVleqJPASIXgzwUthe10u92wWi83HoLtUh0Dqa86fuVcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733252;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:In-Reply-To:References:Date:Message-ID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=M89cKpCfx7fJeTK1ZJeF7Kou54q/agSh1dh2SFenpnE=;
-	b=tnhtVF5PJIgKZDfEvkxuOFMPCowbxiGIUkcD2be2dDy778t2NwPKkNeCtre4JGuTHBVs
-	 PBy9JUQE/T3NZnWMYlgsOD7rNx8XMpNeuUq0LyaW+ajb1Ctvc+ETqK7xoRu4A98BXxlCO
-	 UoNcqi/g32/JbzZ5STOQe/YN+gJDhIaddNjm69hqvv0VGVISz2Y7gho0zc8ZezXZw/yjL
-	 nlY5KAG+38S+S4xZOQNiueD35x4Pf2eZilsboH2C8q58yMUoOG6NVHZhk7jdHp47BwMoP
-	 Hd3D57Ee2KoAClItDD3YpFNa+jd05FOkNb5AiA50fuEZnyRclJhGGgO5YSB+S8WUkoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808766;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=opcdLXBv/6uez1PG+3rbnMHyUeybrO7S3vH9t3T8jgQ=;
+	b=hBQ7hGjsI+GnmVTu61l8ugc7IZkjqHsKNTOVyHLUrnWy0I4UNM4n3N/+MQqzvVsxKrQM
+	 roru5zSXy9WO0kiXJKF03Pv3Evlz4OnuzypjjXnHFmyzJ8xNNzysQVP87czQDOiZIL/Iy
+	 Ryl/VtbLpPuchPNzksPYkpLOExyiYeC7b4JslnjGk8UtAafPye+ODWDwzWLgydjoA8qJH
+	 sQO/NYqxZ6cylOlxIAFsBmtYx9uTiXzWGOgVEivaiqxwiejyBVZeB2hzQWyQJWckSVlSw
+	 PaZiDtzFoP6cJN+XMl4DI6Mcr61iTSnXDPqvJOqhpG/Sx6t5AlMkOc+Pf+v3FQ2Qbrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NZXHToMF;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g1n8EeIF;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hoZdPiFs;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0708606A31D
-	for <mhi@lists.linux.dev>; Tue,  8 Dec 2026 12:34:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0708606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED28606A31D
+	for <mhi@lists.linux.dev>; Wed,  9 Dec 2026 09:32:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED28606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NZXHToMF;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g1n8EeIF
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CQiWs128457
-	for <mhi@lists.linux.dev>; Tue, 8 Dec 2026 12:34:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:date:from:in-reply-to:message-id:references:subject:to; s=
-	qcppdkim1; bh=M89cKpCfx7fJeTK1ZJeF7Kou54q/agSh1dh2SFenpnE=; b=NZ
-	XHToMFpb2SixlnLdhvQIsXeQ/tjJj9VklcOpKnI6yyXWxgzSCPKzWIVXxWXHxR/O
-	SYLtpYEpXPDVlEEYsaWTuCS3upYx0NGZ/UPaeEsjHv8u9X0R2BHWhyioQu29JppV
-	uxydGzoM8GyQebaRyikQ5jMcqu35/hv0FTd7f0YDmbk4qmGL50BNqSxe6+Mh/WNz
-	eOOMT8cx05g9AJ8oqvLu5dM38bw9gF15caaW13W1/Q3QR2WDaKYvdLZNzLOZjM6x
-	B3yUX6KVTY7mJJReYeDiTKltXa8oEpMkEr8ptHQ+1Bik2qAJSzCnvH36zV/kQ3Za
-	KIurrRvmy+S5gv+bc7zA==
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je2j3bk2u-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <mhi@lists.linux.dev>; Tue, 08 Dec 2026 12:34:10 +0000 (GMT)
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-139b62317d0so14572296c88.0
-        for <mhi@lists.linux.dev>; Tue, 08 Dec 2026 04:34:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hoZdPiFs
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4af52002471so346575e9.1
+        for <mhi@lists.linux.dev>; Wed, 09 Dec 2026 01:32:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796733248; x=1797338048; darn=lists.linux.dev;
-        h=message-id:date:references:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=M89cKpCfx7fJeTK1ZJeF7Kou54q/agSh1dh2SFenpnE=;
-        b=g1n8EeIFcPVMGOmadyfu4O1cb7UwltquGKmPZrlLMR7j7fg1xeczF3OhLKeZ8KKW1V
-         Q48SnK322ijRYmJoM1EN/QVSyEggwte5SHxgDwlaNb/defkWspxaJ9PXYDdYUZfae23Z
-         Y7Fi4UvAwE8xtdnYanG3QiMkYYwoCFcIBi9vv7QivIFyaUnDVGRhH5mQwXufZqmWK3RP
-         Vo8t0gFIfvfecxLt61ectfND9VSfUX8NuHHpS5SRO/AHtiizwjy2Occqeb8K9vNiQtZN
-         uGjCmscfb7g8CE4DSTxUslXS9GYJ54rlJb0AypHzI9LNl93OcV/3uLLepjZCZ6yfSUlb
-         BCXg==
+        d=gmail.com; s=20260707; t=1796808764; x=1797413564; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=opcdLXBv/6uez1PG+3rbnMHyUeybrO7S3vH9t3T8jgQ=;
+        b=hoZdPiFsjzAIRtbL63/c7b7RyIr9sZxw7zcNdVGnH3y5SUjlbUZKWmIkiU79YjVQog
+         dihwp6MP3myc8D92LFLtuXcVWt97KPL5iMu+xOuciR+M8S4Ax3NFSYgTmdhuXWVE1CFo
+         AZ97sdfE8lMS2za4ov1NurPl5DP4IsZ1ynYc/4cTmkPaxIVYwVnLIpAELaPfrPxgF0Dm
+         ru0fdKntWL8fIEPoCY8py4tLYiom2cKp/5DosQkFJ2mBlKxxU6908lIMGzKxNkOD6bjd
+         uMDsTeJRlqFbCEXLEMcgrY09xTYfjAM3+9diFxwaOX78OHILiKLj/O9F3F77bvunFUnO
+         l4Lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796733248; x=1797338048;
-        h=message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M89cKpCfx7fJeTK1ZJeF7Kou54q/agSh1dh2SFenpnE=;
-        b=L0aJOPO8rEwYa9kTQgy6zGjFPQo2X0W6zwyyK42KIlRm7ZHoLULttiJ1pf6wSyURAm
-         3wdeizXTnA7Y6vujdhi99wle3cidx1sDceonbss5AxXy0TfpuPHGAhqCOLPmBBj+zmMN
-         GskTlPM0xZzDzW7jRO7wfr8O4ighHYDqFeZpAMsQGpfOUrZL3fMbz28MSP2TbQ5zKlMY
-         95luSbVwIVhVXGKCv899ZZruCjh7co4FGfOY3i6J0SR3VPrJoXFXcquKZrNyh+UJaQGE
-         ITGvf7dyeL/1QtzT9noYoRGOv4Nq2XF1S1FVfHHBtdq1MWBg98KueNTo0rl5nobCXaB2
-         X0Pw==
-X-Forwarded-Encrypted: i=1; AL+hErHg6YeiMlESkUmTwajsYWer2fggUfwNdxqLKV7poZuG1690DaF3VEY2HrIXKom0TKDpKpY=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/pmB0kAEh8487uvFjkZt+UPDA3JdM7UguGpWsn08/9haqBHRMh
-	C3Z9GpZ1OeskeEb13k2EvoDIHS/6qkDD/aDgVNzdvLUeFN+6BJYK66JFirXF8y0Y/WjM8QZxCMB
-	B4HNaiePykC5xeH1Vb94hX709pJa0VzYQ7lK1CFpG/pkd0+Xo5+I9c2E=
-X-Gm-Gg: AZFdTZc21BHnuXmiItjusEEMpeG3CWOpMdJJmjU4c8bBnslQkJ28Meip+VC3/5ciTpF
-	1yf02I6bFri/JidTL+wkQQfU5cnXo4roygJ/u0WpkkpjC1NZ0Q9GXYmaCeBqgK+qO9BKZoevwPH
-	dozsdoMEG8IlCx/v2upu5jVX9861ummusFOR9JhM8fRF2YpK+Jk4kjZ7WIVXD90M6WoWkJgNbky
-	HVbdUgXgRMGMhHVdyXsm9HwjFwlVcOsQyQ8uTE9t6P4Mz+ku8D5P4Gc4cPeUQvsSO1L58mvYcT4
-	DA79z/9nifOfh07Q0P1oh9EQ3qim2JYk2X3wcPVhNzZ2r8+K/FlNL3z3DflU4FTj1AETGxKwoZc
-	ctDOECxy/X9KS99ZaLlS5Y9L+d4C6cMOcvSf9PZ0xjscPMznCUeNeJgaWRO4RLCNmR6mu928ROL
-	TmbyWGqXRPNCzCzw==
-X-Received: by 2002:a05:701a:845e:10b0:154:e9d2:d741 with SMTP id a92af1059eb24-1b5d70ccb32mr15377578c88.8.1796733248538;
-        Tue, 08 Dec 2026 04:34:08 -0800 (PST)
-X-Received: by 2002:a05:701a:845e:10b0:154:e9d2:d741 with SMTP id a92af1059eb24-1b5d70ccb32mr15377544c88.8.1796733247892;
-        Tue, 08 Dec 2026 04:34:07 -0800 (PST)
-Received: from hu-hsreedha-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646217esm39737844c88.11.2026.12.08.04.34.04
+        d=1e100.net; s=20260707; t=1796808764; x=1797413564;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=opcdLXBv/6uez1PG+3rbnMHyUeybrO7S3vH9t3T8jgQ=;
+        b=iH5DlFN3RwxXzvl3oxQAMrXvVo/msHQNpgb3IaLghHztH0uv345qX/y2yxE7gjz/Te
+         fQJgPbin8B0xHYFKKh8LGF5gSTM5QrK3DL8+/Km6XGutjkpVgBTXbp/znct8Rxf/9Sm9
+         OQe7QLdQ82tBiT7jq8J3g4y4rNIw7e8OcUvJjc+8oFrE17ACrcfGRtb7CLyJPahxeH5R
+         RYJOOF5H0sF0bzVuaeEZMPmmm5U5UCnGRO+86qDUAYOFp8SxogBepdQoenii0AMuhW+o
+         jGsb6FxnGQnZKfi1M8ajbIlt3CZnMQJzssMTld5i7gXKanSqSPfNKIrHW+dzTzVFcUch
+         gtcw==
+X-Forwarded-Encrypted: i=1; AL+hErHcWjucgkyiNs5TZaR8NnL4aGIvQIq+be5NaJZe0h93UrjSRZ5dcslEUYM9sNQL/npx8z0=@lists.linux.dev
+X-Gm-Message-State: AB4q+uF6Fok/KCRw6gxqSMNg0oJ0r9v527E4Q4ZJWSFntrUobWWSoqVf
+	5ACyBJat4jBq5IFTb810Xhjk5XpsXlJMw4eqUoEuE1rbYGqV50MYqw6v
+X-Gm-Gg: AZFdTZfftW+QudCxHu/C+8NEstJB0AYRF1fYfX0ej1d6p3NNuGp9odcUexEMuRPnqNi
+	ARfFMdqt1jcxL4pPYzfRMuhJJgy7mhe8fPnZZ2kpHG25koCJDRuY32wl715sQSdhpHfUXV1UsmQ
+	JwwcGFEBNgKcnGdyhTwrUKYt9W14hSFRu++V7Jp9R7ELUJQ0AtLyIXuy9KJtR2p4EOjRrAHi8rd
+	Mk/QxNRmwp9hCsEi3B91jQF1NSFCn7clrUZA9kXCpufvI/f83R20Vj0rV/yYZtCdPG6kpKCSW9o
+	VudUn+xfIJsABWYYjBtvYuF+ZQHWBb2gRbvqTOgLhdA1xVQn+uqCpEm5n1eTJfXDQ3P3iD4lk2i
+	rBVuVCsWz6DvEBqvLlyxuhYGH41/yxCcH35PFXBoiEGv5I3mW/1NtAms8SjOrB3PDBTWzx6tsdc
+	+rQgVA6tdVnbveeviBVp8zjna6Q/UZZaoxjmi0BZ8NkMhgxPlQXgde4L4N9YjuXGiIiS3OM0CNX
+	bJm4epE1qsAyonAEw/6yy+o9mQK2Y/jTY/vy7Bn6q8VRVszn/TtDnKmQd1IHcB8wvINLISLwYZn
+	ZWMT1gi5aQ/AG4Tu6NudTv2YwXBxjaijIsBMHkYL
+X-Received: by 2002:a05:6000:2c07:b0:48f:bb47:3d68 with SMTP id ffacd0b85a97d-4e0422f642dmr4593759f8f.1.1796808763993;
+        Wed, 09 Dec 2026 01:32:43 -0800 (PST)
+Received: from dkdwn.home ([2a01:e0a:1084:71f0:11d4:e079:1531:50f5])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c80c54sm5506220f8f.46.2026.12.09.01.32.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 04:34:07 -0800 (PST)
-From: Hariharan Sreedhar <hariharan.sreedhar@oss.qualcomm.com>
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-        Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>, mhi@lists.linux.dev,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Len Brown <len.brown@intel.com>, stable@vger.kernel.org
-Subject: Re: [PATCH 0/2] bus: mhi: host: Do not abort system suspend when the
- MHI device is busy
-In-Reply-To: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
-References: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
-Date: Tue, 08 Dec 2026 18:03:32 +0530
-Message-ID: <179673321262.3664265.778272182013958146@oss.qualcomm.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0MiBTYWx0ZWRfX8oMnpsSn7Iei
- JXkwF1R55JBVtaj2MzT1EWOS+HzpHYU861+OIRDDjZ/dNuCOpr4Ut2ognincreFG6nCUkNqpvSY
- EXKg3DIgulRGQPofKPHshJYAeLTRCcLS8GY7dFr1nbyx7lxcVEmv5kUAZMHfst96OUifr7B9zSo
- fZGVZEQZOvCLXuJYSKT/jIw9qJYUpE4vR7gxMw5rWnQtNa4/qKY4847+24nirulkqYMM76pTSni
- YGnSGKaIfzKFM9hs5sYUpY3cbyPKOj5BYIEZywGo3REiDtz/G6KagTjP09xXDgfbkE9IkT4rmCX
- 9SPueqi8vItOnq9sGfzpkgQGWVnu/LCPOkeDaTDo6LTLbT8gYBTyC2lJ1sA4RsTrUcJtk51Y/Af
- twN5X7vxxYSoCWP5f1W2ykSuAFamqgr5zMVhFuaTGItcyV7qcj6dM/5rU9ne5p2H192F50Q7sTj
- bGXn0m7sXVseLanoLVA==
-X-Authority-Analysis: v=2.4 cv=JdspPkKV c=1 sm=1 tr=0 ts=6b17f942 cx=c_pps
- a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=RVTm2-ItYQUtVzha:21 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=clapZQLdMtV72h6GJrYA:9 a=vBUdepa8ALXHeOFLBtFW:22
-X-Proofpoint-ORIG-GUID: T1MB0TmStOMEJzj8IwjlvpPvsOSzKRVX
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0MiBTYWx0ZWRfXwBLWtxBvsTkG
- l2m0E3fvRNEDEke46S+YyzuhT4N3OnB09VYtUvbjI6oMhCU+084rJZR9ioC5yP09UOCaxgJhfkD
- xlCNpvJP7eTgHP8g7IqyH3ZW7P8LxtI=
-X-Proofpoint-GUID: T1MB0TmStOMEJzj8IwjlvpPvsOSzKRVX
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 suspectscore=0 adultscore=0 malwarescore=0 impostorscore=0
- priorityscore=1501 spamscore=0 bulkscore=0 phishscore=0 clxscore=1011
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080042
+        Wed, 09 Dec 2026 01:32:43 -0800 (PST)
+From: dankdown10256.dev@gmail.com
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	Sumit Kumar <sumit.kumar@oss.qualcomm.com>,
+	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+	mhi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
+	Lucas Poupeau <dankdown10256.dev@gmail.com>
+Subject: [PATCH] bus: mhi: ep: clients: loopback: fix double free on multi-TRE DL buffers
+Date: Wed,  9 Dec 2026 10:31:16 +0100
+Message-ID: <20261209093116.39035-1-dankdown10256.dev@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -147,9 +97,158 @@ List-Subscribe: <mailto:mhi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mhi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mhi+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi,
+From: Lucas Poupeau <dankdown10256.dev@gmail.com>
 
-I tested this series on the Glymur CRD device.
+mhi_ep_queue_buf() splits a buffer across several host DL TREs when it
+does not fit in one, and the DL transfer callback then fires once per
+TRE, each time with the same buf_addr. This is documented in
+include/linux/mhi_ep.h.
 
-Tested-by: Hariharan Sreedhar <hariharan.sreedhar@oss.qualcomm.com> # Glymur CRD
+The loopback driver frees buf_addr in every DL callback. When the host
+provides DL TREs smaller than the received UL data, the buffer is freed
+after the first chunk, the next chunk is then copied from freed memory,
+and the buffer is freed again. With the iATU path of pci-epf-mhi this
+happens synchronously and deterministically.
+
+The same double free happens when mhi_ep_queue_buf() fails after some
+chunks were already sent: the completed chunks free the buffer from the
+callback and the work handler frees it again on the error path.
+
+Track the number of bytes not yet completed in a small header placed in
+front of the data, and only free the buffer once all of them have been
+reported by the DL callback. Also ignore the disconnect notification,
+which carries no buffer.
+
+This issue was found and the fix drafted by an AI assistant
+(Claude Opus 5.5). I reviewed the analysis and the changes.
+
+Fixes: 0b1883ca75c0 ("bus: mhi: ep: clients: Add loopback driver for data path testing")
+Signed-off-by: Lucas <dankdown10256.dev@gmail.com>
+Signed-off-by: Lucas Poupeau <dankdown10256.dev@gmail.com>
+---
+Not tested on hardware: no MHI endpoint setup was available.
+Build-tested only.
+
+A remaining issue is outside this driver: with the eDMA path, if
+mhi_ep_queue() fails after queueing some chunks, completions still in
+flight may run after the caller freed the buffer (see the "Handle
+partially formed TDs" TODO in drivers/bus/mhi/ep/main.c).
+
+ drivers/bus/mhi/ep/clients/loopback.c | 46 ++++++++++++++++++++-------
+ 1 file changed, 34 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/bus/mhi/ep/clients/loopback.c b/drivers/bus/mhi/ep/clients/loopback.c
+index e45e498b7764..9bf5ece0c99e 100644
+--- a/drivers/bus/mhi/ep/clients/loopback.c
++++ b/drivers/bus/mhi/ep/clients/loopback.c
+@@ -3,6 +3,7 @@
+  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+  */
+ 
++#include <linux/atomic.h>
+ #include <linux/mhi_ep.h>
+ #include <linux/module.h>
+ #include <linux/string.h>
+@@ -12,24 +13,34 @@ struct mhi_ep_loopback {
+ 	struct mhi_ep_device *mdev;
+ };
+ 
++/*
++ * The DL transfer callback fires once per host TRE used by a buffer, so a
++ * buffer larger than a host DL TRE completes in several steps. @pending
++ * counts the bytes not yet completed; the buffer is freed when it reaches 0.
++ */
++struct mhi_ep_loopback_buf {
++	atomic_t pending;
++	size_t len;
++	u8 data[] __counted_by(len);
++};
++
+ struct mhi_ep_loopback_work {
+ 	struct mhi_ep_device *mdev;
+ 	struct work_struct work;
+-	void *buf;
+-	size_t len;
++	struct mhi_ep_loopback_buf *lb_buf;
+ };
+ 
+ static void mhi_ep_loopback_work_handler(struct work_struct *work)
+ {
+ 	struct mhi_ep_loopback_work *mhi_ep_lb_work = container_of(work,
+ 								struct mhi_ep_loopback_work, work);
++	struct mhi_ep_loopback_buf *lb_buf = mhi_ep_lb_work->lb_buf;
+ 	int ret;
+ 
+-	ret = mhi_ep_queue_buf(mhi_ep_lb_work->mdev, mhi_ep_lb_work->buf,
+-			       mhi_ep_lb_work->len);
++	ret = mhi_ep_queue_buf(mhi_ep_lb_work->mdev, lb_buf->data, lb_buf->len);
+ 	if (ret) {
+ 		dev_err(&mhi_ep_lb_work->mdev->dev, "Failed to queue buffer: %d\n", ret);
+-		kfree(mhi_ep_lb_work->buf);
++		kfree(lb_buf);
+ 	}
+ 
+ 	kfree(mhi_ep_lb_work);
+@@ -40,7 +51,7 @@ static void mhi_ep_loopback_ul_callback(struct mhi_ep_device *mhi_dev,
+ {
+ 	struct mhi_ep_loopback *mhi_ep_lb = dev_get_drvdata(&mhi_dev->dev);
+ 	struct mhi_ep_loopback_work *mhi_ep_lb_work;
+-	void *buf;
++	struct mhi_ep_loopback_buf *lb_buf;
+ 
+ 	if (!mhi_ep_lb)
+ 		return;
+@@ -49,20 +60,23 @@ static void mhi_ep_loopback_ul_callback(struct mhi_ep_device *mhi_dev,
+ 		if (!mhi_res->bytes_xferd)
+ 			return;
+ 
+-		buf = kmemdup(mhi_res->buf_addr, mhi_res->bytes_xferd, GFP_KERNEL);
+-		if (!buf)
++		lb_buf = kmalloc_flex(*lb_buf, data, mhi_res->bytes_xferd);
++		if (!lb_buf)
+ 			return;
+ 
++		lb_buf->len = mhi_res->bytes_xferd;
++		atomic_set(&lb_buf->pending, lb_buf->len);
++		memcpy(lb_buf->data, mhi_res->buf_addr, lb_buf->len);
++
+ 		mhi_ep_lb_work = kmalloc_obj(*mhi_ep_lb_work);
+ 		if (!mhi_ep_lb_work) {
+-			kfree(buf);
++			kfree(lb_buf);
+ 			return;
+ 		}
+ 
+ 		INIT_WORK(&mhi_ep_lb_work->work, mhi_ep_loopback_work_handler);
+ 		mhi_ep_lb_work->mdev = mhi_dev;
+-		mhi_ep_lb_work->buf = buf;
+-		mhi_ep_lb_work->len = mhi_res->bytes_xferd;
++		mhi_ep_lb_work->lb_buf = lb_buf;
+ 
+ 		queue_work(mhi_ep_lb->wq, &mhi_ep_lb_work->work);
+ 	}
+@@ -71,7 +85,15 @@ static void mhi_ep_loopback_ul_callback(struct mhi_ep_device *mhi_dev,
+ static void mhi_ep_loopback_dl_callback(struct mhi_ep_device *mhi_dev,
+ 					struct mhi_result *mhi_res)
+ {
+-	kfree(mhi_res->buf_addr);
++	struct mhi_ep_loopback_buf *lb_buf;
++
++	/* Channel disconnect notification, no buffer attached */
++	if (!mhi_res->buf_addr)
++		return;
++
++	lb_buf = container_of(mhi_res->buf_addr, struct mhi_ep_loopback_buf, data);
++	if (atomic_sub_and_test(mhi_res->bytes_xferd, &lb_buf->pending))
++		kfree(lb_buf);
+ }
+ 
+ static int mhi_ep_loopback_probe(struct mhi_ep_device *mhi_dev, const struct mhi_device_id *id)
+
+base-commit: a881f0a88e12fc971c84ea699875540ecc3681e0
+-- 
+2.56.1
+
