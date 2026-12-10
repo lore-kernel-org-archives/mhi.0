@@ -1,48 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868237;
-	b=dDZ2eUNt2ezdqZ+I8hmxuyrNl1WosJJPsbDh3w1XC0iE+NOT/j5KBX0NCBz3DU5zNWOc
-	 9te9omu89koJG02Qfil8jakstlnyEgTvzUTE9xjFLrthFxnWeWBoR7UhcK6CePeLFF9SH
-	 5ukNkE4O+A1dgZZ1iSfpyN/Q+GxWCzCHw35j+b831Bq8qQVWl/kTNh7ZrXpJd5m5cj3mm
-	 tQrd8RHIJGT3NwQ5FJfz7G7ToGvURVoTEsVG3L04OMWcGvztMlLqi0x671BOEYnc4Bh1x
-	 n9j5dD2Cl8SO+3q44yCVQ+FSca8iq5nev6GfQIZpIzufJpk4TVDEGKbEAj1f7Q413Fg==
+	t=1796868241;
+	b=qTSRi60x5Kc3Pd5JnKOnu4yiX6ki99tCRkZ59ptvo4R6AQa6h9SJMo2PlB2Cmr5cOG2G
+	 lDVdZscHpcWNKaW++Urg/GFvrE0gR8FNY+VNY5V+bWMnvBED/eoEwFVZBt8fDa6BfuEPC
+	 2xBQft3iQNmj77I2WPajtclEunCAfs3fJsAKhs6m9VF4YPsRJ7O5AXUcwgjlba0xEUR4t
+	 ky5KVbln+6eY9tbvp2D1qFyxMgOgebXDLH+T/izLoXgVDEPGq94rgDaDxGutJNQqJPfGs
+	 XC2psOt31qN5TzcFszgS8MsOyjifFvv92kfQDCl058cAG2MnEKEo0ojArQRFw2B3d8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868241;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=CB1NBqF2KAYQLD9Sao+b7u77uRI24LO4wRGD7t+wtG8=;
-	b=Ix0QPgCz9uk2SQur995A9tYy7PEz59YyiUy9wunvksFHxokri3mxQI5pS4/lClSe5Up1
-	 vKFAPOzsONJIMzPP0c6gsdRMDAjEGuEgwAlD7u0KXf999IeA7WKL47FUOc/3AyK1cXu4Z
-	 t10Jybf/z7pjPZVd6JYCSGd/eJFXvlvLreGroVM2vU6msd+b67GTl8Jb3DWToEZBCqq1D
-	 qoU1YWrklxKZ1QPMpIEBBqhHsGpTntyclBDjNqgXe7LF1VxKhpoSmIfO/hrzK+nmgDoSs
-	 BoV39vTEzbiPWvKWnhcIgNtQdsIPRYdmey0jt+pdhuAFDrm+nAykoCW6/hSdUewyB3Q==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=VpIIiYIk2wj7CaTMq02FnJahkxUuZpSY5+ZFA7MYihU=;
+	b=Wkph39bgBhXhbO/AAMqjpkB0FEwVNPZR0gS3cP/8CcssoEFfZlZ5JtMctsswHxFDMFhd
+	 9zcbTErqBzlJGyAGN10PWt6zeYPFEDgkHT5H1K1+qgmL+b4P+xkNu//i5hLuul5v2urb1
+	 WInK0BRUXn8G4f9kjGcHlkcsxShj7Os5BCr6gvdzVFvDFQrV8I+ZPT37PvENbbBPNQNP0
+	 17pN8T+HIFK3KDBaaPvcDIpfJrRFTZkcFkN/DqbLJTkCpWSFf2gPYdq3UJ5QO+TOAZPLx
+	 kWXsTC0lYsSjKQHvlVcdR+pch3vHiv9IdLF/oUX3BtSNYwjcG3Y9gAbIV/wAIq0/Krg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FYUXpmkf;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=o+eAZTH+;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C5CD606A323
-	for <mhi@lists.linux.dev>; Thu, 10 Dec 2026 02:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C5CD606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5DD9606A31A
+	for <mhi@lists.linux.dev>; Thu, 10 Dec 2026 02:04:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5DD9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FYUXpmkf
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=o+eAZTH+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=CB
-	1NBqF2KAYQLD9Sao+b7u77uRI24LO4wRGD7t+wtG8=; b=FYUXpmkfgZ7xy7cSwU
-	MsPE1SVgnGVI5soHE6Q8PcYVOeO3BgmPcomeCIRm8hMNWeU+Jad7tto4g+1l5A6I
-	sZb8yBk40pJiJmtM4ZLcoBJLb9PlWbGJUGDpV3s/HxOt9SCrDHdzhet2EAqnR5qC
-	aFtgYZLyud4kgPg/z2M3pvaCE=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Vp
+	IIiYIk2wj7CaTMq02FnJahkxUuZpSY5+ZFA7MYihU=; b=o+eAZTH+tFsMRsvYc5
+	4mqNPn6VuQbAq0Bq5gRijJ9bug3FziKWKfS2IXUdJ/BUEzVQ2ST8ggDeGFFgK2rz
+	oJlTDreZnHIdSqMAJsLDzHvIpW4fuJPkBfx7ZSbf1/9yCSP3D5WlsJgDOnM+bLeE
+	Sp03FNUmfiWBd9aLk944377ZQ=
 Received: from GHT-5854251031.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3H+53CBprjvK+Og--.49129S4;
-	Thu, 10 Dec 2026 10:03:41 +0800 (CST)
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3H+53CBprjvK+Og--.49129S2;
+	Thu, 10 Dec 2026 10:03:37 +0800 (CST)
 From: Wanquan Zhong <zwq2226404116@163.com>
 To: mhi@lists.linux.dev,
 	linux-arm-msm@vger.kernel.org,
@@ -57,12 +56,10 @@ Cc: Wanquan Zhong <zwq2226404116@163.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S . Miller" <davem@davemloft.net>,
 	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH v9 2/2] net: wwan: mhi_wwan_ctrl: add ADB channel support
-Date: Thu, 10 Dec 2026 10:03:34 +0800
-Message-ID: <e314218dd6adc78440267847ca3e65e440b8157e.1796868087.git.zwq2226404116@163.com>
+Subject: [PATCH v9 0/2] add Rolling Wireless RW135R-GL and RW151 MHI support
+Date: Thu, 10 Dec 2026 10:03:32 +0800
+Message-ID: <cover.1796868087.git.zwq2226404116@163.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796868087.git.zwq2226404116@163.com>
-References: <cover.1796868087.git.zwq2226404116@163.com>
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -73,35 +70,44 @@ List-Owner: <mailto:mhi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H+53CBprjvK+Og--.49129S4
-X-Coremail-Antispam: 1Uf129KBjvdXoW7JFWkXF4fur1xKr4kCw45KFg_yoWfCFbEg3
-	4kXF9rJrW3Ja40kr42gF43uryftw10qF4kXFn3trZavry7XFy7W3WkZr4Dtr90yrnruF9r
-	WrnrWa4Fyw1fJjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sR_2Nt7UUUUU==
-X-CM-SenderInfo: h2ztjjaswuikqrrwqiywtou0bp/xtbC0R2C2WsaCH16KgAA3D
+X-CM-TRANSID:_____wD3H+53CBprjvK+Og--.49129S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWrtFWUur1Utw4DuFW5Gry7GFg_yoW8Jr47pF
+	y2k395Zr4vvry7JFs3Cw17AFWrXan3GFyqqryagw1IgFZ8Jw1UArWj9r1Ygr12gF4IvF1U
+	tanayFZFga4UZa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pREoGPUUUUU=
+X-CM-SenderInfo: h2ztjjaswuikqrrwqiywtou0bp/xtbC8xqB2GsaCHpI+gAA3B
 
-Bind the MHI "ADB" channel to WWAN_PORT_ADB so userspace can access the
-ADB port through the wwan subsystem.
+Follow-up to v8. Same as v8 except HP OEM PCI IDs: list only tested
+sub-vendor 0x103c sub-devices 0x8fb8 and 0x8fb4 (not PCI_ANY_ID).
 
 Signed-off-by: Wanquan Zhong <zwq2226404116@163.com>
+
 ---
-Unchanged from v7 2/2 (Reviewed-by: Loic Poulain).
+Changes in v9:
+- HP RW151: explicit 0x103c:8fb8/8fb4 instead of HP + PCI_ANY_ID (v8)
 
- drivers/net/wwan/mhi_wwan_ctrl.c | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v8:
+- Share mhi_rolling_generic_{channels,events} for RW135R-GL and RW151 MBIM
+- PCI: 0x2099 + PCI_ANY_ID; 1502 before wildcard; HP + PCI_ANY_ID (reverted in v9)
+- SP (1502): separate channel/event tables for future SKU-specific tuning
+- pci_ids.h: PCI_VENDOR_ID_ROLLING_WIRELESS (0x2099); pci_generic uses 0x2099
 
-diff --git a/drivers/net/wwan/mhi_wwan_ctrl.c b/drivers/net/wwan/mhi_wwan_ctrl.c
-index a31d8540fbb8..50a3a940357b 100644
---- a/drivers/net/wwan/mhi_wwan_ctrl.c
-+++ b/drivers/net/wwan/mhi_wwan_ctrl.c
-@@ -263,6 +263,7 @@ static const struct mhi_device_id mhi_wwan_ctrl_match_table[] = {
- 	{ .chan = "DIAG", .driver_data = WWAN_PORT_QCDM },
- 	{ .chan = "FIREHOSE", .driver_data = WWAN_PORT_FIREHOSE },
- 	{ .chan = "NMEA", .driver_data = WWAN_PORT_NMEA },
-+	{ .chan = "ADB", .driver_data = WWAN_PORT_ADB },
- 	{},
- };
- MODULE_DEVICE_TABLE(mhi, mhi_wwan_ctrl_match_table);
+Changes in v7:
+- RW151 SP 2099:1502 QMI 14/15; standalone 2-patch series
+
+v8: https://lore.kernel.org/mhi/cover.1796814618.git.zwq2226404116@163.com/
+v7: https://lore.kernel.org/mhi/cover.1794905977.git.zwq2226404116@163.com/
+
+Wanquan Zhong (2):
+  bus: mhi: pci_generic: add Rolling Wireless RW135R-GL and RW151
+    support
+  net: wwan: mhi_wwan_ctrl: add ADB channel support
+
+ drivers/bus/mhi/host/pci_generic.c | 129 +++++++++++++++++++++++++++++
+ drivers/net/wwan/mhi_wwan_ctrl.c   |   1 +
+ include/linux/pci_ids.h            |   2 +
+ 3 files changed, 132 insertions(+)
+
 -- 
 2.53.0
 
