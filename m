@@ -1,65 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868241;
-	b=qTSRi60x5Kc3Pd5JnKOnu4yiX6ki99tCRkZ59ptvo4R6AQa6h9SJMo2PlB2Cmr5cOG2G
-	 lDVdZscHpcWNKaW++Urg/GFvrE0gR8FNY+VNY5V+bWMnvBED/eoEwFVZBt8fDa6BfuEPC
-	 2xBQft3iQNmj77I2WPajtclEunCAfs3fJsAKhs6m9VF4YPsRJ7O5AXUcwgjlba0xEUR4t
-	 ky5KVbln+6eY9tbvp2D1qFyxMgOgebXDLH+T/izLoXgVDEPGq94rgDaDxGutJNQqJPfGs
-	 XC2psOt31qN5TzcFszgS8MsOyjifFvv92kfQDCl058cAG2MnEKEo0ojArQRFw2B3d8A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868241;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=VpIIiYIk2wj7CaTMq02FnJahkxUuZpSY5+ZFA7MYihU=;
-	b=Wkph39bgBhXhbO/AAMqjpkB0FEwVNPZR0gS3cP/8CcssoEFfZlZ5JtMctsswHxFDMFhd
-	 9zcbTErqBzlJGyAGN10PWt6zeYPFEDgkHT5H1K1+qgmL+b4P+xkNu//i5hLuul5v2urb1
-	 WInK0BRUXn8G4f9kjGcHlkcsxShj7Os5BCr6gvdzVFvDFQrV8I+ZPT37PvENbbBPNQNP0
-	 17pN8T+HIFK3KDBaaPvcDIpfJrRFTZkcFkN/DqbLJTkCpWSFf2gPYdq3UJ5QO+TOAZPLx
-	 kWXsTC0lYsSjKQHvlVcdR+pch3vHiv9IdLF/oUX3BtSNYwjcG3Y9gAbIV/wAIq0/Krg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=o+eAZTH+;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796953881;
+	b=txqmxIABTemQ8I9rT9rvPSm966o2yPkabWkkZWi17eyOQbiw+bnGh2FWfkYVffDS5aaa
+	 1EEpaT1Too08Co4SonZ4S7p2bBKTOcgVaD9w7ujDMQ57xNb08Fpj6io/dF9UCTHT2ua8u
+	 UgV31g9sR5X4sruAHwSiuEyY/vRqqIEwyXDP7Sv4Lx0rgjJgjXMP4cYLRTYeeh8s9JlFg
+	 fcDUOgGDcM3/KUbJ4NycFNaC88liX8BGbRjfZ2MTkJdESL9XiQweu7BxKXjBf316cId6g
+	 cvI0etwi44JjIXL6j1i5I/2Rcsrqz4HfqQv7WXNF3U8/JfwfqPtx6FourKG28B2Itew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953881;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AoSvaf3yA+X+lrxvstf6gPdpvMULiz8HW0SFNWuT1q8=;
+	b=PJM35Fkymp5Mz2RN5KVPYeoQbpk7b87afukGZ7O4NhaMUmWdwN+FWw8iSSopP6uGtAfK
+	 652bm2u0wkwc/lbgXkpBDygtMdTyOYovo28sw5xu9z58mXh8IBwmV+5FGr15Pdt4ZZ0X4
+	 tvM357vfQ1/o2tPVUIghEReMmPMunM4oaXBKpZD8g90ELg27V7Q7EQKHwNPsBCqHGhGgW
+	 jXuxzjUnb5tMBtbZpIemA95koN1wkFgPbOLAnIUWygBTsKCl62G1dVidQpgdmbQgqwY9h
+	 joQdMjKjpXswGz8u1CSKQiL47WYH9wsaJS0gr5EdguWmhI2UtyPG/tORh8oEe10g5HA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jt/9LWrs";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78057606A325;
+	Fri, 11 Dec 2026 01:51:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jt/9LWrs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796953881;
+	b=IQAUODNBOImpSSZhMHIWFYWhABhoAffeX0CvAjWro+YJTCoNVRAe6kO1jxV39PwuIzWZ
+	 zKEkSNiAhmCtFFTXaIM8L3BQw5Z6Yq99fdVoPgCe9t+1LLXVJwQPLIuFsSl4aFlLhaiml
+	 GWwffTedHjnXHHOCoLF55sa6Ky6yxt1VKAZeuc5V64B7O0NVHGS353xZxqT19CUjHrEOc
+	 QYqnAJQlbZzgdiL1DsHnOomN4RyxTHCbDWPp/wUi0PrpjcWjYHxLiV/NNK45Fon0ikj5s
+	 FxWmfwIUQkoFnkghkJCT7B0QMce07QQSz/2pzdOt3luQFC9nAj4U9FbxwrZJkWPp88Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796953881;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AoSvaf3yA+X+lrxvstf6gPdpvMULiz8HW0SFNWuT1q8=;
+	b=nXcKh9hNVM6Rp1fF6stXyiXwR7sno2eEop8amc5CuEeZ3QyFldECS/fWsBTT4Jm+6roc
+	 TPooz1IrMh/JXYK7mEkay5+ntY7dpEvDtE+/gBfN1JczelVBXcn3AvKevtCealqHldoYd
+	 ldwdaK+Mu270lVDttuZlpjPeW3qsH6Vi1BDAhnEcX8fkuXddxvTEZ1cmhikoh1qqppFvj
+	 CFoJCim/zyZ2W8yyNnajXms/8zgB1MMV5Lxl8SY48+BqTbx3yB7REYR6fw8bZLVHadGik
+	 nDYSeTBpCJmDFeCMZwhiwLXrba77+tl6MTkj3RMYrvcPGJZZOxlSzW0CJVV3NoOAzbA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5DD9606A31A
-	for <mhi@lists.linux.dev>; Thu, 10 Dec 2026 02:04:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5DD9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=o+eAZTH+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Vp
-	IIiYIk2wj7CaTMq02FnJahkxUuZpSY5+ZFA7MYihU=; b=o+eAZTH+tFsMRsvYc5
-	4mqNPn6VuQbAq0Bq5gRijJ9bug3FziKWKfS2IXUdJ/BUEzVQ2ST8ggDeGFFgK2rz
-	oJlTDreZnHIdSqMAJsLDzHvIpW4fuJPkBfx7ZSbf1/9yCSP3D5WlsJgDOnM+bLeE
-	Sp03FNUmfiWBd9aLk944377ZQ=
-Received: from GHT-5854251031.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3H+53CBprjvK+Og--.49129S2;
-	Thu, 10 Dec 2026 10:03:37 +0800 (CST)
-From: Wanquan Zhong <zwq2226404116@163.com>
-To: mhi@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org,
-	netdev@vger.kernel.org
-Cc: Wanquan Zhong <zwq2226404116@163.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH v9 0/2] add Rolling Wireless RW135R-GL and RW151 MHI support
-Date: Thu, 10 Dec 2026 10:03:32 +0800
-Message-ID: <cover.1796868087.git.zwq2226404116@163.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 7D3E71F00A06;
+	Fri, 11 Dec 2026 01:51:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796953881;
+	bh=AoSvaf3yA+X+lrxvstf6gPdpvMULiz8HW0SFNWuT1q8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Jt/9LWrsROsAxN4pX0JV7rdLgbM6iUl64O77KxknndY4hsE7P3N/esWcAxjGNohuH
+	 QyawD+dfS0IYgrxMgJgjl+sXnTIAF5zEYk2kS2rn9JSGZH0FMZeZPHQWlGnNgR2lMt
+	 GGd2NeyhBSJOGzqaG1sJUhut4dDYhTs7qWrXq40qiKhth0NI9U1sdam3T2oQ02abdz
+	 Pw4txZFDzNwPhCyazjydtlPwQUQ4Bsgls+joRMl4woQNUqWOTlnlbjVo+vtI9kHsgR
+	 tkYClznNvCjrBs3YaUHkY+fP0gzJccivoVSVUGNrglAZjMoGa0gjujC9PPCtljLiL6
+	 +x8/38tMDJ//w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 03EF75240A;
+	Fri, 11 Dec 2026 01:51:20 +0000 (UTC)
+From: =?utf-8?q?Dawid_Wr=C3=B3bel_via_B4_Relay?= <devnull+me.dawidwrobel.com@kernel.org>
+Date: Fri, 11 Dec 2026 02:51:12 +0100
+Subject: [PATCH RFC 1/7] dt-bindings: net: wwan: add Qualcomm SDX55M
+ flashless modem
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -69,45 +83,126 @@ List-Unsubscribe: <mailto:mhi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mhi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-work-sdx55m-rfc-b4-v1-1-760486466777@dawidwrobel.com>
+References: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com>
+In-Reply-To: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com>
+To: Manivannan Sadhasivam <mani@kernel.org>, 
+ Jeff Hugo <jeff.hugo@oss.qualcomm.com>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Abel Vesa <abelvesa@kernel.org>, 
+ =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
+ Kishore Batta <kishore.batta@oss.qualcomm.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Johan Hovold <johan@kernel.org>, 
+ Chris Lew <christopher.lew@oss.qualcomm.com>, 
+ Daniel J Blueman <daniel@quora.org>, 
+ Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, mhi@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, 
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2065; i=me@dawidwrobel.com;
+ h=from:subject:message-id;
+ bh=kIJCkODyQJ/Xqp22G1Bn0a4xijj1OPYXhoq0+l+J81k=;
+ b=owGbwMvMwCV2qrTGfeXVd28ZT6slMWRLh4veK04yOmLdtnDlWraDm13mxcv+0u8qv7dm96rTc
+ U9zjWP3dZSyMIhxMciKKbLopQXtsQp++f3di9/hMHNYmUCGMHBxCsBEpgUz/C/dbbq1yejmgsdX
+ fafKsc/V1uK94Tu5n/3upd6u15Yv7A8xMvx0lylgFnJdts3O/uf6uwf0MzOehFY23Vy0ZeqiU7O
+ qLrEBAA==
+X-Developer-Key: i=me@dawidwrobel.com; a=openpgp;
+ fpr=B64A778E0E64049A70C831C8B7B81FA12B282A92
+X-Endpoint-Received: by B4 Relay for me@dawidwrobel.com/default with
+ auth_id=901
+X-Original-From: =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
+Reply-To: me@dawidwrobel.com
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H+53CBprjvK+Og--.49129S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWrtFWUur1Utw4DuFW5Gry7GFg_yoW8Jr47pF
-	y2k395Zr4vvry7JFs3Cw17AFWrXan3GFyqqryagw1IgFZ8Jw1UArWj9r1Ygr12gF4IvF1U
-	tanayFZFga4UZa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pREoGPUUUUU=
-X-CM-SenderInfo: h2ztjjaswuikqrrwqiywtou0bp/xtbC8xqB2GsaCHpI+gAA3B
 
-Follow-up to v8. Same as v8 except HP OEM PCI IDs: list only tested
-sub-vendor 0x103c sub-devices 0x8fb8 and 0x8fb4 (not PCI_ANY_ID).
+From: Dawid Wróbel <me@dawidwrobel.com>
 
-Signed-off-by: Wanquan Zhong <zwq2226404116@163.com>
+The PCI IDs of an SDX55M modem do not tell whether it has flash of its
+own, so they cannot select how the host must drive it.
 
+Document the PCIe endpoint node, with a "qcom,flashless" property for a
+modem without flash.
+
+Signed-off-by: Dawid Wróbel <me@dawidwrobel.com>
 ---
-Changes in v9:
-- HP RW151: explicit 0x103c:8fb8/8fb4 instead of HP + PCI_ANY_ID (v8)
+ .../devicetree/bindings/net/wwan/qcom,sdx55m.yaml  | 56 ++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
 
-Changes in v8:
-- Share mhi_rolling_generic_{channels,events} for RW135R-GL and RW151 MBIM
-- PCI: 0x2099 + PCI_ANY_ID; 1502 before wildcard; HP + PCI_ANY_ID (reverted in v9)
-- SP (1502): separate channel/event tables for future SKU-specific tuning
-- pci_ids.h: PCI_VENDOR_ID_ROLLING_WIRELESS (0x2099); pci_generic uses 0x2099
-
-Changes in v7:
-- RW151 SP 2099:1502 QMI 14/15; standalone 2-patch series
-
-v8: https://lore.kernel.org/mhi/cover.1796814618.git.zwq2226404116@163.com/
-v7: https://lore.kernel.org/mhi/cover.1794905977.git.zwq2226404116@163.com/
-
-Wanquan Zhong (2):
-  bus: mhi: pci_generic: add Rolling Wireless RW135R-GL and RW151
-    support
-  net: wwan: mhi_wwan_ctrl: add ADB channel support
-
- drivers/bus/mhi/host/pci_generic.c | 129 +++++++++++++++++++++++++++++
- drivers/net/wwan/mhi_wwan_ctrl.c   |   1 +
- include/linux/pci_ids.h            |   2 +
- 3 files changed, 132 insertions(+)
+diff --git a/Documentation/devicetree/bindings/net/wwan/qcom,sdx55m.yaml b/Documentation/devicetree/bindings/net/wwan/qcom,sdx55m.yaml
+new file mode 100644
+index 000000000000..baf0b7342260
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/wwan/qcom,sdx55m.yaml
+@@ -0,0 +1,56 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/wwan/qcom,sdx55m.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm SDX55M modem (PCIe)
++
++maintainers:
++  - Dawid Wróbel <me@dawidwrobel.com>
++
++description:
++  SDX55M modem attached over PCIe. Its PCI IDs do not tell whether it has
++  flash of its own, so the qcom,flashless property marks a modem without
++  flash.
++
++properties:
++  compatible:
++    const: pci17cb,0306
++
++  reg:
++    maxItems: 1
++
++  qcom,flashless:
++    type: boolean
++    description:
++      The modem has no flash attached. The host loads its images over MHI
++      and the Sahara protocol and serves its EFS.
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    pcie {
++        #address-cells = <3>;
++        #size-cells = <2>;
++
++        pcie@0 {
++            device_type = "pci";
++            reg = <0x0 0x0 0x0 0x0 0x0>;
++            #address-cells = <3>;
++            #size-cells = <2>;
++            ranges;
++            bus-range = <0x01 0xff>;
++
++            wwan@0 {
++                compatible = "pci17cb,0306";
++                reg = <0x10000 0x0 0x0 0x0 0x0>;
++                qcom,flashless;
++            };
++        };
++    };
 
 -- 
-2.53.0
+2.56.1
+
 
