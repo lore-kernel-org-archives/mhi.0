@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992280;
-	b=05b4cTOPiamD4/GCYYRL5mcTlMZVfo/3TCEn3L6dKfps4hKVxiZ647NH3m1eOZ+Mx9ac
-	 tvtuun6Pq0DLVwtSWbURHr9slQZd0Ih56/rvJGX0HhDgjk2e7bFtXNgZ2oKcBl5xIZdbH
-	 s6SNNjRMxbq/5T7RrEy2HFAn25dVsvOMNfWni3TD7Z3IwLNXGgIP/Hewx06dDxVpn9P2M
-	 QjCYI2AeIXgGJp/arDPGujzoY0kXgr9Yq2dMZ8aQozVmseCJwmhZfQ+2d3vc0G33QrjSP
-	 CTraCIYgy1Z2/tr8Ki3JUqSx3PvtYIvWq+YoGyoup7dqPFALzfPEpzqqOydcvy7iGpQ==
+	t=1797046684;
+	b=bMk1+hvn0v5YoNwPxdPdnRuxyu+F3tBY0UgOwyEOd2E6MrHNa0WrL4toJy7MQTsLoDDw
+	 FZpySMyMEIo1d695p08SRCGYCsErsLUEY/Kjt4b3T7OAMyaW2I3DCl2m1nt0NZeFSJoQW
+	 JmNiR2GbfHFXtlDbvgDgxzQlIKGLMUbP1FZy7vTmna5v57/bM8xtJx48/+vhlOQljjWaX
+	 RXLhjKBsund6CBsP3pqij9PRK2q8inCvXtncw5s5yCwiX3DIDRI71NXnGw3RForfj25gi
+	 2jjITCYsSQ33mxjkPZniMmptaBhckm9ObjTffpep07NUlGnEOJT0kll8Q+cc32/hjHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992280;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UEIDUONSGidlTrVtjOJ2MqwysANuc/qbmLZusp94L0c=;
-	b=0Hk2OUBwE5Of9E6D360GgLwkZQLvnTLb/+oas0+DZeQtmqTpCG9EA0B7jBAigJMoFSCI
-	 APhAeaVGdSWuQ0uK2IZBsoXjrrduSSrzfRF5W9gKnyVt3TY2k6lJBtvTT4P+6veHWiihy
-	 0WxXxLzqLK6p421TMtzoQzMzQ9DoFxotor2CYYG4MTBc1DGCj4XA14tVVFaoKXGsdvnas
-	 Va42vi/8PBQEPo+SQ/phqks1gebocfpB1C4WGQg9dw3lTwmXBmaPiPnPAs4Vel1fQhKTV
-	 50//SFHWtmpjt3I+SPQRZRkFELhQkBHMlvklFkHivpHWBp/hifATH5WqrYMqi59f6xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797046684;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=Vc9M0K2cq+ws3eRvHKRNtphxibRIXZ+jOS23TsdkQ/w=;
+	b=i4XgAGU3nWUgORpINdYbeIuash5ruvXVCawKd2EPCc4fesEzjDai76MrJbWN/IJF5AaU
+	 FzNBZ/3c7S4YOeAW/62EeZOBLMUTzXEZpmgOuoSZB1wBPK2kBIjCd2NtNK5RlydRcJWGi
+	 7n9E7ZSu3RF7qn7HCogonErJ6yYokGdSxYZEIhoORcyQyOS3xZgAikc5zpOQpTXGOqKJi
+	 4t4Bq50dCiJ06FbNPqPBRr6G8Bas2WAIcHfCOhKy52VTz8s0MsB1LBCeeyhCn91ycyo55
+	 Nld5PZ/zzF0wB9ktsw+abaOBON+0xprxylbHoGWTvOtAWWXqri7+FxgbZ0NQZUvQOsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dawidwrobel.com;
-	spf=pass smtp.mailfrom=dawidwrobel.com;
-	dkim=pass header.d=dawidwrobel.com header.i=@dawidwrobel.com header.a=rsa-sha256 header.s=protonmail2 header.b=McqjV6Qu;
-	arc=none smtp.remote-ip=185.70.43.17
-Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsqDx0ru;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0E5606A325
-	for <mhi@lists.linux.dev>; Fri, 11 Dec 2026 12:31:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC0E5606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dawidwrobel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dawidwrobel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2667606A325;
+	Sat, 12 Dec 2026 03:38:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dawidwrobel.com header.i=@dawidwrobel.com header.a=rsa-sha256 header.s=protonmail2 header.b=McqjV6Qu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dawidwrobel.com;
-	s=protonmail2; t=1796992277; x=1797251477;
-	bh=UEIDUONSGidlTrVtjOJ2MqwysANuc/qbmLZusp94L0c=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=McqjV6QuYEleI2sYH+SburbWaDambnT77PdnDlQQpipr20fs5cXLlZ7tOKQDBLvCu
-	 RZ8HkuapHQ5kVEjK2r0abOunYBk4A2aUWM7nCd5UxrQR+hTjBM01nJvGwivj7miHGG
-	 foSIAm9LMoody8BLHvdtwoXZbc58Sno98TImqlpG5PCCyb8GiAVa0LrCUmD+xiljYo
-	 ejDucsD+Kvcx9B+OSLNHxawAKvbc8uM8UY614a5Z16sxYhzxqP+TvnVQ8G5oaYEUN9
-	 Cx71m6D0UJAZSu2YTEcLqDy0xrL9BF3KSe+PY549ND7Jp5IDNmN+ulNOz+mVYY/IhJ
-	 xdwD7efTjQ9dg==
-Date: Fri, 11 Dec 2026 12:31:13 +0000
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Manivannan Sadhasivam <mani@kernel.org>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>, Bjorn Helgaas <bhelgaas@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Abel Vesa <abelvesa@kernel.org>
-From: Dawid Wrobel <me@dawidwrobel.com>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, Kishore Batta <kishore.batta@oss.qualcomm.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?utf-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, Johan Hovold <johan@kernel.org>, Chris Lew <christopher.lew@oss.qualcomm.com>, Daniel J Blueman <daniel@quora.org>, Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg <johannes@sipsolutions.net>, mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC 2/7] bus: mhi: host: pci_generic: add a DT-selected flashless SDX55M profile
-Message-ID: <a21e0028-16c2-4351-be25-4571e2af71dd@dawidwrobel.com>
-In-Reply-To: <47579ba0-0048-4549-822d-688b9a8da106@oss.qualcomm.com>
-References: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com> <20261211-work-sdx55m-rfc-b4-v1-2-760486466777@dawidwrobel.com> <47579ba0-0048-4549-822d-688b9a8da106@oss.qualcomm.com>
-Feedback-ID: 173987960:user:proton
-X-Pm-Message-ID: a8d7fbdd3ff2259eb392dadfb372d2537c9f8ddb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsqDx0ru
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FA911F00936;
+	Sat, 12 Dec 2026 03:37:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797046683;
+	bh=Vc9M0K2cq+ws3eRvHKRNtphxibRIXZ+jOS23TsdkQ/w=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=XsqDx0ruJdaFL37DkggfmzTyPiYAxWhdcGiHGCx5I+q6D+TLwLQfjHfJDNAMk+3yh
+	 +OgecsRA8OMqjQqDjszPAwhe7cHN0qs4T7llLFcidi1ahoPedFKZ67Rus2Q5u0EQtQ
+	 H3lGWwLKrTYo2kcfKUA9xe8NHVkQGyFoKevdtJQlW/KmF4BUCQEP+aKcQAC0FCmIZE
+	 HzeqCM9IC90kwVfR8gZSVWMrauTBtXiIeNelzt7Y/sJFLKLNBcHqsPyNsbfFWzPRLD
+	 p2+S6QF0QmTjHjFenyjIWv4VREysyUVVyxLZopRcsdv1AovlvBAB96IGE3rBg4++Qg
+	 ZBUZvmPavvZfQ==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>, 
+ Len Brown <len.brown@intel.com>, stable@vger.kernel.org
+In-Reply-To: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
+References: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
+Subject: Re: [PATCH 0/2] bus: mhi: host: Do not abort system suspend when
+ the MHI device is busy
+Message-Id: <179704667765.9401.4897460259126969462.b4-ty@b4>
+Date: Sat, 12 Dec 2026 09:07:57 +0530
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -64,32 +62,30 @@ List-Unsubscribe: <mailto:mhi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mhi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-On 11.12.2026 13:18, Dawid Wrobel wrote:
-> On 11.12.2026 11:31, Konrad Dybcio wrote:
->=20
->> Can we not discern them by the fact that the flashless one requests
->> more images then? (i.e. runtime detection, no dt flag)
->=20
-> I think we learn about that too late, i.e. it shows its flashless nature
-> after sbl1, when it sends a Sahara HELLO, but for that to happen,
-> pci_generic first needs to set the SAHARA channels, etc.
->=20
 
-Well actually, my LLM corrects me here: it should be possible, but it
-involves creating a catch-all/superset profile for all these 0306
-modems, where the host either:
-- pushes sbl1 over BHI, and once in SBL EE, serves its
-  Sahara HELLO and the images, then AMSS,
-- or finds the modem already booted on its own, so it goes
-  straight to AMSS.
+On Wed, 02 Dec 2026 09:43:55 +0100, Manivannan Sadhasivam wrote:
+> This series fixes the system suspend issue reported on both Qcom Glymur based
+> laptops and Lenovo Thinkpad T16. The MHI driver was preventing the system
+> suspend by erroring out the suspend callback if the device was busy. But now,
+> the series tries to drain the in flight uplink transfers and proceeds with the
+> system suspend upon timeout. During resume, the resume callback will recover
+> the device if needed.
+> 
+> [...]
 
-This is a larger change, though, and I can't test this on all the modem
-variants it touches.
+Applied, thanks!
 
---=20
-Regards,
-Dawid
+[1/2] bus: mhi: host: Add mhi_pm_suspend_force() API
+      commit: 41cff416e25165756ea51d1949153338a3aeaa13
+[2/2] bus: mhi: host: pci_generic: Use mhi_pm_suspend_force() for system suspend
+      commit: 2e0e254f096341899320821cfac61cb0a2f1e0ea
+
+Best regards,
+-- 
+மணிவண்ணன் சதாசிவம்
+
 
