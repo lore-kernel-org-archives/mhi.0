@@ -1,32 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047667;
-	b=tDF04mgWadACtDBTvd2dIoOansgVhwuG3JzOiybMJOq8MDbGI4JqUbNixkU4kVhfmTK9
-	 28KMxLGfCeeZVHVJZyjFusRP53U3NszfkvDkzOtYtRX0zJVA+u2+Hx4WyzmxveGC4GeVg
-	 1+81XEq0wQ+YWkLLk9Yksx2GJ7BRgxlL6ENAd1CnQ0gktcPx9WrNjDb3icEICSJtdRHfs
-	 YlL9cU/qpO6s1/TIBx20Nfoio8I9f+Do4NaAzMi2aN6wHrFeuED4XUovPyrGLF+fBc6dG
-	 fX0v6me1v8ERFHiUnqe1WzEQiErlLOS672ond/67MkkH+893Fo6PHqY8RUDPJaBp+qA==
+	t=1797080917;
+	b=WBmtrEtwF1QWIPuOiLNEpYPfLzNUZi7H/xSDRe8ZC9vu+fpv7dVMDvZO6CFzcFkznkLZ
+	 4LGA+WbvSSJz2H7CvYc8iWS25g7IDXTnX7UPLJDxuKaP7Af3J/MPRmYyx8OeVvna41JMq
+	 kWjyLjzLiqYMyAkuirgRpfu2wyRS2Qt/HS+1wRgtzNRdPLCIDXuIEh3qRqUpAlysLo5mN
+	 8YLExDjsCDZrojf3aQSuE9G4CWqV9mRhbbjLOZZr4DSRQ2jFP1IANlrYba7S8BlkICSgN
+	 JVB2fFC1IjDl4DhZxL1ExGquQMGxEjg5JwpSVcEcf9wMWv/680PySmH7PZI3Ek0Borw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047667;
-	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
-	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=tTkiCuBuRQdn7bKzCzc+pLZD9K4yySlJeSVmcoinI3c=;
-	b=fUJ4UZ7gNWc4NHftTYz1HGJMiMl0sl6taVAqluXzRm2RXU7x8488yu4y4B+r0RKnpboy
-	 bQlQZw3DlUD+ybxvpQsuB9LFEJUCMC8mxsIkiGXnnUttxzFO9GfPgAB36kWSVybjE+gWo
-	 80EDkrjBAvt4iB6sQ0tGZv7jsrvQNkUZNW/xe7GofPjhR0LIpsBTSOHZzNrIQB/CAy4hb
-	 fmuc6S4ghBnDDsSLxBwvJVgIKbiGOJqwwMB1nzzXlqxiS+6RiCkQbLi/70V5wmRKEUVSO
-	 8xFnu0UGTWYhiHMvHKsCOZbeKkMC6TaSA9EzZGtBslZzJ6AuHHtVu040yQYP1kAR1xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797080917;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=EMK1m3D8Y+uKziIFVkEk0EqS19flgD7qj0imf0Y0nN8=;
+	b=u2d236YD2xa/cxNKpenqoAFWG1PE6JMDXMbznQBI9tukb50uBKir0+rf3eurUcG3clJS
+	 fQ4qZC66YRIEGsSvh6UBX079M4DzlaOJuBzeMz4Qfr3eOl93xVoup+upK5Fy+2Z6UPkKC
+	 kw7o9cjJCf6zEFz9fP5vwKzoS5IKJaoWV5ldiRlqnfcR7vA1f4k+969tiQxkqesUeW8WE
+	 Uo1vFLCtkcGA1Zu45VxZfCpxhqm9zLwGoUsca3dZ2rVg0ihtT9rTxOkrdyZLnImHAg4+U
+	 o61pNZagrIhXGV8+FyDuoqXxBVZR7oRigN4ImWq1rcZ8h64Hj2iPLDru6gJwHGyHUyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDEOWLWL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 683F1606A31A;
-	Sat, 12 Dec 2026 03:54:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A91191F01562;
-	Sat, 12 Dec 2026 03:54:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE9C0606A325
+	for <mhi@lists.linux.dev>; Sat, 12 Dec 2026 13:08:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDEOWLWL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3593B1F01562;
+	Sat, 12 Dec 2026 13:08:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797080917;
+	bh=EMK1m3D8Y+uKziIFVkEk0EqS19flgD7qj0imf0Y0nN8=;
+	h=Date:From:To:Cc:Subject;
+	b=bDEOWLWL7r02jhvaOsfBsIzn/cusVL173ev85iRVt7oYrSqsPvvjfRx3+iLWK0ZF8
+	 uJbd99LQV/34ViGl07E15myYp8BHUR8kOOxDduHrgWKuGk0MJMsnvGe3FBN3/Wtiqq
+	 g+3MN7cP3lLSaIEKCtgS39E4CejxzrmodBZxEZdxlI06DYq7tLtUF6qdqC6h5hKwyd
+	 qzojXfj9zlUtBeo0jOVCwOjcn8WfEt5BNc8PYzNGUPnuZuIwTh/WyAkgiEE0APcdsF
+	 BIAwEMnYb1BH/2zrJDcFMlBXSONKzGcdhYLYXKidz/N3ldzoM3C9OjUjzrUegVVlnw
+	 eIx4Wayz/q32w==
+Date: Sat, 12 Dec 2026 18:38:27 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: gregkh@linuxfoundation.org
+Cc: mhi@lists.linux.dev, Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+Subject: [GIT PULL] MHI changes for v7.5
+Message-ID: <ax1FgaCPeqLdZor7@debian>
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -36,221 +55,106 @@ List-Unsubscribe: <mailto:mhi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mhi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v9 1/2] bus: mhi: pci_generic: add Rolling Wireless
- RW135R-GL and RW151 support
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Wanquan Zhong <zwq2226404116@163.com>
-Cc: mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
- netdev@vger.kernel.org, Manivannan Sadhasivam <mani@kernel.org>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
- Johannes Berg <johannes@sipsolutions.net>, 
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>
-In-Reply-To: <a76e20e604d3a1078083b10659089bf988ed6576.1796868087.git.zwq2226404116@163.com>
-References: <cover.1796868087.git.zwq2226404116@163.com>
- <a76e20e604d3a1078083b10659089bf988ed6576.1796868087.git.zwq2226404116@163.com>
-Date: Sat, 12 Dec 2026 09:24:08 +0530
-Message-Id: <179704764848.3231.3739526086539040596.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7321;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=5hamGrnUMDunm01ZZ/QX+aDmCdlkosEEp1S45ijqCJc=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrHMVq+Nga1JYCmSiBK74DbwIlv6SdOkoMyuAWy
- p5qT63bE+uJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxzFagAKCRBVnxHm/pHO
- 9cUTB/9VjZC/fmkRd/aFHiqFJ8lf/Zsm0wLyglEVEOWfRhOtbg87BbWuCK7OjO8hlRG63CFGj7P
- L7NqCJOmLBe9RqbGVhbpw9+eCEjqIffeQCFljNC5ppXO22Nmv4NYhCEJd++qtv17P6C2HP71mSy
- Jn3nPHTWBnGhmOazq5SVm2Azq4iQF3R6lO5xyffG8V7EAngNrd6liL29IU3dFON9KqHslt95Cqx
- pl0vefRSIQVUVuU5gGuMaR5uBMa1WxrGw/00gHHuV9UTZHWcs0N+x9iBVtkPbrDDydJuiJ29bXB
- xQzffF0lmiPvhMUEIp1o2SY0Flk9v++x5vj1Be68KpCPCSZl
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-10 10:03 +0800, Wanquan Zhong wrote:
-> Add MHI PCIe device configuration for Rolling Wireless modules:
-> 
-> - RW135R-GL (Qualcomm sdx35): SAHARA, DIAG, MBIM, DUN, FIREHOSE, ADB,
->   NMEA and IP_HW0
-> - RW151 (Qualcomm sdx75): MBIM-based config for most SKUs
-> - RW151 SP (2099:1502): QMI on channels 14/15 instead of MBIM
-> 
-> Share one channel and event table for RW135R-GL and RW151 MBIM SKUs.
-> Keep a separate channel and event config for the SP variant so future
-> SP-only tuning does not affect other Rolling modules.
-> 
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Do not worry about future variant now. As of now, you've just duplicated both
-the tables.
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-> Register PCI_DEVICE_SUB entries on QCOM 0x011a (sdx35) and 0x0309 (sdx75):
-> Rolling sub-vendor 0x2099 with PCI_ANY_ID sub-device where MHI layout is
-> shared; explicit 1502 before the wildcard; HP OEM sub-vendor 0x103c,
-> sub-devices 0x8fb8 and 0x8fb4.
-> 
-> Add PCI_VENDOR_ID_ROLLING_WIRELESS to pci_ids.h for the official PCI
-> subsystem vendor ID; pci_generic uses numeric 0x2099 in the ID table.
-> 
+are available in the Git repository at:
 
-You should not add the vendor ID definition unless it is used by multiple
-drivers. So for now, just add it in pci_generic.c itself as like other vendor
-IDs.
+  https://git.kernel.org/pub/scm/linux/kernel/git/mani/mhi.git tags/mhi-for-v7.5
 
-> Use Rolling-specific EDL firmware paths under qcom/sdx35/rolling/ and
-> qcom/sdx75/rolling/.
-> 
-> Tested-on: Rolling RW135R-GL hardware (MHI probe, MBIM, DIAG, ADB,
-> suspend-to-RAM)
-> Tested-on: Rolling RW151 hardware (MHI probe, MBIM, DIAG, ADB,
-> suspend-to-RAM)
-> 
+for you to fetch changes up to 2e0e254f096341899320821cfac61cb0a2f1e0ea:
 
-Tested-on is not a valid tag. Just use plain text.
+  bus: mhi: host: pci_generic: Use mhi_pm_suspend_force() for system suspend (2026-12-12 09:06:54 +0530)
 
-> Signed-off-by: Wanquan Zhong <zwq2226404116@163.com>
-> ---
->  drivers/bus/mhi/host/pci_generic.c | 129 +++++++++++++++++++++++++++++
->  include/linux/pci_ids.h            |   2 +
->  2 files changed, 131 insertions(+)
-> 
-> diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
-> index b636e2c23b4d..a99bff013b5c 100644
-> --- a/drivers/bus/mhi/host/pci_generic.c
-> +++ b/drivers/bus/mhi/host/pci_generic.c
-> @@ -948,6 +948,121 @@ static const struct mhi_pci_dev_info mhi_netprisma_fcun69_info = {
->  	.sideband_wake = true,
->  };
->  
-> +static const struct mhi_channel_config mhi_rolling_generic_channels[] = {
-> +	MHI_CHANNEL_CONFIG_UL_SBL(2, "SAHARA", 32, 0),
-> +	MHI_CHANNEL_CONFIG_DL_SBL(3, "SAHARA", 32, 0),
-> +	MHI_CHANNEL_CONFIG_UL(4, "DIAG", 64, 1),
-> +	MHI_CHANNEL_CONFIG_DL(5, "DIAG", 64, 1),
-> +	MHI_CHANNEL_CONFIG_UL(12, "MBIM", 32, 0),
-> +	MHI_CHANNEL_CONFIG_DL(13, "MBIM", 32, 0),
-> +	MHI_CHANNEL_CONFIG_UL(32, "DUN", 32, 0),
-> +	MHI_CHANNEL_CONFIG_DL(33, "DUN", 32, 0),
-> +	MHI_CHANNEL_CONFIG_UL_FP(34, "FIREHOSE", 32, 0),
-> +	MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
-> +	MHI_CHANNEL_CONFIG_UL(36, "ADB", 32, 0),
-> +	MHI_CHANNEL_CONFIG_DL(37, "ADB", 32, 0),
-> +	MHI_CHANNEL_CONFIG_UL(60, "NMEA", 32, 0),
-> +	MHI_CHANNEL_CONFIG_DL(61, "NMEA", 32, 0),
-> +	MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 128, 2),
-> +	MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 128, 3),
-> +};
-> +
-> +static struct mhi_event_config mhi_rolling_generic_events[] = {
-> +	MHI_EVENT_CONFIG_CTRL(0, 128),
-> +	MHI_EVENT_CONFIG_DATA(1, 128),
-> +	MHI_EVENT_CONFIG_HW_DATA(2, 1024, 100),
-> +	MHI_EVENT_CONFIG_HW_DATA(3, 2048, 101),
-> +};
-> +
-> +static const struct mhi_controller_config modem_rolling_rw135r_config = {
-> +	.max_channels = 128,
-> +	.timeout_ms = 8000,
-> +	.num_channels = ARRAY_SIZE(mhi_rolling_generic_channels),
-> +	.ch_cfg = mhi_rolling_generic_channels,
-> +	.num_events = ARRAY_SIZE(mhi_rolling_generic_events),
-> +	.event_cfg = mhi_rolling_generic_events,
-> +};
-> +
-> +static const struct mhi_pci_dev_info mhi_rolling_rw135r_info = {
-> +	.name = "rolling-rw135r",
-> +	.edl = "qcom/sdx35/rolling/prog_firehose_ddr.elf",
-> +	.config = &modem_rolling_rw135r_config,
-> +	.bar_num = MHI_PCI_DEFAULT_BAR_NUM,
-> +	.dma_data_width = 32,
-> +	.mru_default = 32768,
-> +	.sideband_wake = false,
-> +	.edl_trigger = true,
-> +};
-> +
-> +static const struct mhi_controller_config modem_rolling_rw151_config = {
-> +	.max_channels = 128,
-> +	.timeout_ms = 8000,
-> +	.num_channels = ARRAY_SIZE(mhi_rolling_generic_channels),
-> +	.ch_cfg = mhi_rolling_generic_channels,
-> +	.num_events = ARRAY_SIZE(mhi_rolling_generic_events),
-> +	.event_cfg = mhi_rolling_generic_events,
-> +};
-> +
-> +static const struct mhi_pci_dev_info mhi_rolling_rw151_info = {
-> +	.name = "rolling-rw151",
-> +	.edl = "qcom/sdx75/rolling/prog_firehose_lite.elf",
-> +	.config = &modem_rolling_rw151_config,
-> +	.bar_num = MHI_PCI_DEFAULT_BAR_NUM,
-> +	.dma_data_width = 32,
-> +	.mru_default = 32768,
-> +	.sideband_wake = false,
-> +	.edl_trigger = true,
-> +};
-> +
-> +static const struct mhi_channel_config mhi_rolling_rw151_sp_channels[] = {
-> +	MHI_CHANNEL_CONFIG_UL_SBL(2, "SAHARA", 32, 0),
-> +	MHI_CHANNEL_CONFIG_DL_SBL(3, "SAHARA", 32, 0),
-> +	MHI_CHANNEL_CONFIG_UL(4, "DIAG", 64, 1),
-> +	MHI_CHANNEL_CONFIG_DL(5, "DIAG", 64, 1),
-> +	MHI_CHANNEL_CONFIG_UL(14, "QMI", 32, 0),
-> +	MHI_CHANNEL_CONFIG_DL(15, "QMI", 32, 0),
-> +	MHI_CHANNEL_CONFIG_UL(32, "DUN", 32, 0),
-> +	MHI_CHANNEL_CONFIG_DL(33, "DUN", 32, 0),
-> +	MHI_CHANNEL_CONFIG_UL_FP(34, "FIREHOSE", 32, 0),
-> +	MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
-> +	MHI_CHANNEL_CONFIG_UL(36, "ADB", 32, 0),
-> +	MHI_CHANNEL_CONFIG_DL(37, "ADB", 32, 0),
-> +	MHI_CHANNEL_CONFIG_UL(60, "NMEA", 32, 0),
-> +	MHI_CHANNEL_CONFIG_DL(61, "NMEA", 32, 0),
-> +	MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 128, 2),
-> +	MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 128, 3),
-> +};
-> +
-> +/* SP (2099:1502): same as generic today; kept separate so SP-only tuning
-> + * does not affect MBIM SKUs sharing mhi_rolling_generic_events.
-> + */
-> +static struct mhi_event_config mhi_rolling_rw151_sp_events[] = {
-> +	MHI_EVENT_CONFIG_CTRL(0, 128),
-> +	MHI_EVENT_CONFIG_DATA(1, 128),
-> +	MHI_EVENT_CONFIG_HW_DATA(2, 1024, 100),
-> +	MHI_EVENT_CONFIG_HW_DATA(3, 2048, 101),
-> +};
-> +
-> +static const struct mhi_controller_config modem_rolling_rw151_sp_config = {
-> +	.max_channels = 128,
-> +	.timeout_ms = 8000,
-> +	.num_channels = ARRAY_SIZE(mhi_rolling_rw151_sp_channels),
-> +	.ch_cfg = mhi_rolling_rw151_sp_channels,
-> +	.num_events = ARRAY_SIZE(mhi_rolling_rw151_sp_events),
-> +	.event_cfg = mhi_rolling_rw151_sp_events,
-> +};
-> +
-> +static const struct mhi_pci_dev_info mhi_rolling_rw151_sp_info = {
-> +	.name = "rolling-rw151",
-> +	.edl = "qcom/sdx75/rolling/prog_firehose_lite.elf",
-> +	.config = &modem_rolling_rw151_sp_config,
-> +	.bar_num = MHI_PCI_DEFAULT_BAR_NUM,
-> +	.dma_data_width = 32,
-> +	.mru_default = 32768,
-> +	.sideband_wake = false,
-> +	.edl_trigger = true,
-> +};
-> +
->  /* Keep the list sorted based on the PID. New VID should be added as the last entry */
->  static const struct pci_device_id mhi_pci_id_table[] = {
->  	{PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x0116),
-> @@ -961,6 +1076,9 @@ static const struct pci_device_id mhi_pci_id_table[] = {
->  	/* Telit FE912C04 (sdx35) */
->  	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x011a, 0x1c5d, 0x2045),
->  		.driver_data = (kernel_ulong_t) &mhi_telit_fe912c04_info },
-> +	/* Rolling RW135R-GL (sdx35) */
-> +	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x011a, 0x2099, PCI_ANY_ID),
+----------------------------------------------------------------
+MHI Host
+--------
 
-Why are you matching against all sub-Device IDs? Just use explicit IDs.
+- Introduce mhi_pm_suspend_force() API that waits for pending packets to drain
+  and ignores device WAKE counts instead of bailing out with -EBUSY. This API is
+  used for system suspend in the pci_generic driver, so that a busy modem no
+  longer aborts the entire system suspend on Qcom Glymur and Lenovo Thinkpad T16
+  laptops
 
-- Mani
+- Add a DMI based override config for the modem devices that don't work with
+  the default configuration. Use it for SDX65 on Surface Pro 11 5G so that the
+  modem binds to mhi_wwan_mbim driver instead of mhi_net
 
+- Add support for the HP Snapdragon X72 5G modem found in HP Snapdragon X
+  laptops
 
+- Enlarge the generic Qualcomm IP_HW0 rings to 512 descriptors. At 128 the
+  DL ring drained faster than mhi_net could refill it, resulting in the
+  non-functioning of modem's hardware DL channels
+
+- Disable doorbell burst mode on the Quectel RM500Q-AE hardware channels to
+  fix a downlink stall under sustained multi-stream load
+
+- Update the default autosuspend_delay_ms to 5000ms, as the old default was
+  not always enough to handle the last wake event
+
+- Avoid graceful power down in the pci_generic driver when the PCI device is
+  disconnected, to stop the register accesses from flooding dmesg with AER
+  completion timeouts on hotplug removal
+
+- Fix uninitialized status handling on BHI/BHIe read errors, where the
+  short-circuit poll condition could make firmware load report success
+  after failing to read the status register
+
+- Shut down the health check timer before cancelling recovery_work in the
+  pci_generic driver, as the worker could otherwise rearm it and let it fire
+  after the controller was released
+
+MHI Endpoint
+------------
+
+- Cancel reset_work during controller teardown, as the worker is queued on
+  the system workqueue and could run after the controller state was freed
+
+----------------------------------------------------------------
+Haipeng Lin (1):
+      bus: mhi: host: pci_generic: Add override config for generic SDX65
+
+Ian Rogers (1):
+      bus: mhi: host: Fix uninitialized status handling on BHI/BHIe read errors
+
+Jiale Yao (1):
+      bus: mhi: ep: cancel reset work during controller teardown
+
+Juerg Haefliger (1):
+      bus: mhi: host: pci_generic: Add HP Snapdragon X72 5G modem support
+
+Krishna Chaitanya Chundru (1):
+      bus: mhi: host: pci_generic: Avoid graceful power down when device is disconnected
+
+Manivannan Sadhasivam (2):
+      bus: mhi: host: Add mhi_pm_suspend_force() API
+      bus: mhi: host: pci_generic: Use mhi_pm_suspend_force() for system suspend
+
+Muhammad Huda Nugroho (1):
+      bus: mhi: host: pci_generic: Enlarge the generic Qualcomm IP_HW0 rings to 512
+
+Myeonghun Pak (1):
+      bus: mhi: host: pci_generic: Shut down the health check timer on removal
+
+Slark Xiao (1):
+      bus: mhi: host: pci_generic: Update the default autosuspend_delay_ms as 5000ms
+
+Steve Meek (1):
+      bus: mhi: host: pci_generic: Disable doorbell burst mode for Quectel RM500Q-AE
+
+ drivers/bus/mhi/ep/main.c          |   1 +
+ drivers/bus/mhi/host/boot.c        |  11 ++++++----
+ drivers/bus/mhi/host/internal.h    |   3 +++
+ drivers/bus/mhi/host/pci_generic.c | 162 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++----------
+ drivers/bus/mhi/host/pm.c          |  38 +++++++++++++++++++++++++++------
+ include/linux/mhi.h                |  14 ++++++++++++
+ 6 files changed, 208 insertions(+), 21 deletions(-)
+
+-- 
+மணிவண்ணன் சதாசிவம்
