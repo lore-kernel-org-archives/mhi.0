@@ -1,94 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797204180;
-	b=MqHmcwx+aPyBk5tHJnTMbFpa7hcMggLBGpfiyTz1T5SP87vCWFBlnNQ0D/mPEtvlviUi
-	 wJ9qFEIu3tScRjgS5Vh4asi4n4VokPAmaMXk9+NMYiUfQGVURKprd4LY8KtO+/GhYp7Bx
-	 P9eM6tg44sn4t1foHMYxBEplUYAsDbqAKKQkJ0C2sz9jICIluP6e4M5zTx2+HZ2wYFjFJ
-	 CLA8yfsm9JwXHCk6fqKVO30zlkGFWvR8EjVv9mvQ6tGMUZTmwxEJvlWvWQ7y1R7AuFGgv
-	 Za+ELmOehATUEYlV8MO0OwUv7bHyaeWZzhzHmnxzxq6vvjKvJMGsfBjNrbgoM/UxGXg==
+	t=1797219397;
+	b=y9pWvt50FDrdmyAmtSB/VfAFudPQgZCsiIpbqhNRdf8Rpzpmuwaup5yKQpMFz+3HCzdr
+	 7Kr6YGNTC5LrP6FzdWRTb2wrl9ffzONszcjI5Waq3GyFHdUdw02AS//CLCUA2NMyF6xPk
+	 8RoVV4KI0kEv9ljiEo1nI+zIEisQLIr3N3UqiQSqWrF79gQzJT/Y8yppNrum6MjtUuoZs
+	 nJZEvZFy0M+hpxeuawB+eZoIYAeU7puNFFwiqqjzVOZ0OVcLIMPWwCvPiR+y7JdRDDju0
+	 kiaZujfWZ9EsweVtJjgTSRVqTOxd+Ch12NTt1PiQagwzIXC5ZR9UhKL8BEtH6OzsoEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797204180;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:User-Agent;
-	bh=vqxPmp9MBroOuk4eqFAQMM8NJ4M4pXVNa0Xbw21YDJM=;
-	b=B+slc7cBj24oVVj4zhAULrahPExlcuTK9Zi4tWVjxpbMblCtmBF2XYLFulCnIL18wQRp
-	 MggSDHmlJ5SDALoPSpDmqzCf2iRsWXfZLKoX7WS6d6bPqhfmZKu1iOtL9YBiaWbiyRkGl
-	 gWfQRjoCvac6pFnJXkFzpLIv9tuOIqQZLbuvUvkOrbghrybVJeORBepYZv1OWJjDH4kkM
-	 fPc4adESrks2FxYvT7qX1J+T59oNiQlUlJAW4xwMTfNQqCd97WpSdjBjZ1E/3mypupv/t
-	 qOORnuifAM04tE7k3o+KLMHHpjb0FjSJ1GWxWXwJ1LKYsm+6GtLJknMvJ0V0u2kK1yQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797219397;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=suXFM8+EeHeGkSOU2XdMs6B1zI/B8zXBoCG4HV/a+Es=;
+	b=oEDD+Qgdz/dTl++b9wKl+fZlCQpqCdy9WaICdN6WlG+mL4ImmBVcuiVJu7IKYkAo/C7S
+	 Cqbwk8C/4SIJXtbhWekp2mArH2jFE1DEKP0YoruR7cP16isRB/emlzfHEsWwMbie2YNlp
+	 K79Nz76eVddVrE85yZt2k8rYoUWkpk/MMvhq+n6Wm10qnMCExGDj+lNPffDln6wekveDu
+	 +jr3O8IU+oSCFOXJMtyAQMKCu8sUGlLig93Rfc7SwvbhfemWyJ38ZC8qX8IFoW2knC85+
+	 BuQ8hZuxX+YWXPkt1LS1++kYKxy7yfO+0zHRlF6yInTW91oUJilX2OPjyQc84nKYskA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dEa4OqVD;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W0NLGV+O;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F47D606A329
-	for <mhi@lists.linux.dev>; Sun, 13 Dec 2026 23:23:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F47D606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816DE606A327
+	for <mhi@lists.linux.dev>; Mon, 14 Dec 2026 03:36:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816DE606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dEa4OqVD
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so2893364a91.1
-        for <mhi@lists.linux.dev>; Sun, 13 Dec 2026 15:23:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797204180; x=1797808980; darn=lists.linux.dev;
-        h=user-agent:references:in-reply-to:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vqxPmp9MBroOuk4eqFAQMM8NJ4M4pXVNa0Xbw21YDJM=;
-        b=dEa4OqVDHI/VyIxL0Wkl4hP5Fi5k6hHiUU0f2lGrdT5q6cHLRFS/pOaQ5QauNFJ8Dr
-         Ear37xPep6U7Fcov4PcJg29bydHYZJUiC0H/DoyDB1WlncYG1cMljFU4Xw96L9BsC8Su
-         UmSahceOKK8b7QH1kYdFvQBgceJVmiEeCe+sCszlEg/aYJ6KAUqj7kqf0c5HoSnMvSxQ
-         IzgNpEAW61NX7u87xDdc7/tqpfzgQDAC5rtr1905y0thlZ2fBm6BgBZij4yk7CzQpa+s
-         2k1t1xZTPVlvjGDBHu8Mol58gqkulHVuKoWvjc57ELyhuvNCkrpBXa3gGhlXWbUGOJhA
-         bQUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797204180; x=1797808980;
-        h=user-agent:references:in-reply-to:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vqxPmp9MBroOuk4eqFAQMM8NJ4M4pXVNa0Xbw21YDJM=;
-        b=e7UxQQiVBMwkHFVPKkiHlFsgTXFvLZGHXvoQURshOBYLOqR7ivc+RkU0QMsyxPc1Fl
-         aelfuDX5B6SKYD0YAoub0x0KrZXaDKiAFSqD/NJsdrIrwNYeO6yh77oIA73LhkHvSOtg
-         AOl6mHbe3V7w7PQNHfUI0Ot3XeVetIFutt2z9pRLBl6xJLWxJMpmiwDufLyGZaMvOrvK
-         3B1j8GuAsscxNEZD1DUrlU4ZWGvpVkXkNFGa3JeweVdngNXVXGnzItL7O9ZCWC1xP716
-         WjVX215OiSRQ1AimuGophLl0IErs6Jm5nOoytBxcILAntbaE8BCZ46TEAqqXBSol0VPC
-         5WJQ==
-X-Forwarded-Encrypted: i=1; AL+hErGI5oR8myeZwh2K/vU6VVNUqBSpYowaic2mY1D7CmJUKBgRqAntrIhj7FelOYHcyzBhZaY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGbygm4fTh9WKDHwVpMDyIwXxuMkcuukD5hEecCR0MrF/GO18Bf
-	1KmnXRjTOaf1S5H2yXYDH7xPC88y25FWaQJyNhQhuHBCnnkwMEm+bsoN
-X-Gm-Gg: AZFdTZfbjubC4TBlQyvvGaPbZh82krnOtgUjr707U6aaB/3ITCXiWEUy8OIjySkOx/g
-	5w8z+dH0zhycEre7/kG2a0ZOxCjDEHpfXXiaLH0yY6OYESI7TusxU/6FTTDdKxsVRTZrx9OV7pI
-	i82MfXVeAqqLw8o/yPqnZ4q2jYEf1EJldswDevEazqpqRhoZ3RuWM3uHDGu7ZvP67MOXM0msIgH
-	8ZpW0fypuegGfcDr71RDtN9ENiHV8sWVCRaiOkPeLSh8jWcewUzFGZQ+r1Po+p/eiUElI+0gnwy
-	lyPo/ECpi2jO/hUOfGwgQyVeGNVKjlgj/rHgk9km/JM5EzKLSjlZPBafnAepCxj9+S2M6DDDP15
-	H18CyYiLHGFeuAzFSLW6nqbls3qo1/cazSFYKKiJH9hdyn4KYNmRrLOlvb6smoU1csbRlcNplY8
-	tUCQNfCLojvuaNEFXJao7QXOgjYmdsp5N5fV4rET/2GebiSDLwCoeh526nudnDSF+EjntktsRA3
-	/GwvBM5CMzx8IpUhiJeJ9fOoEs+EXPWeLtnxu5TLh81y8sZ2fkzmmZt6JSFkzDrJnUP/ElTsVcy
-	kLz3eEPrBVbJk55Bu26EP5c1GltItnLT0nNzmM7tTEdDbC+8HFG2v8tMoJlJNy7IRNguo1Aqzhg
-	DJailEXwkL4FLIo0rLd1OCRRnD1FKy4A/y7u3UkfK
-X-Received: by 2002:a17:90b:4ace:b0:3b3:b636:5643 with SMTP id 98e67ed59e1d1-3b8dcda692dmr3260853a91.8.1797204179649;
-        Sun, 13 Dec 2026 15:22:59 -0800 (PST)
-Received: from asus-ux3405ca ([2400:9800:158:7bfb:5e53:be36:4fe4:d14d])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea457508f3sm1908038b3a.56.2026.12.13.15.22.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 15:22:59 -0800 (PST)
-Date: Mon, 14 Dec 2026 06:22:54 +0700
-From: Muhammad Huda Nugroho <mhudan21@gmail.com>
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jeffrey Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] bus: mhi: host: pci_generic: Enlarge the generic
- Qualcomm IP_HW0 rings to 512
-Message-ID: <20261213232254.lW0-w%mhudan21@gmail.com>
-In-Reply-To: <20261129175239.Kyoce%mhudan21@gmail.com>
-References: <20261129175239.Kyoce%mhudan21@gmail.com>
-User-Agent: mail v14.9.25
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W0NLGV+O
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=suXFM8+EeHeGkSOU2XdMs6B1zI/B8zXBoCG4HV/a+Es=;
+	b=W0NLGV+OiPQyRcqmA1789xl9qPhkReAqffiSyxC6+tLFvN0ocg376PU0HWtEQX
+	VHnsdcKzy6vZzG/0/wyVWzFz7U4byrxRKbJi9L88cjhTPeYn39LF3RtJQUIv0u7G
+	btHCiyj1W6aM/Lo1AVQZ+6yzEYUJJ5b+dyHZYLZuZNaPY=
+Received: from GHT-5854251031.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgBXmyspZB9rsGlXLw--.53582S2;
+	Mon, 14 Dec 2026 11:36:10 +0800 (CST)
+From: Wanquan Zhong <zwq2226404116@163.com>
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Wanquan Zhong <zwq2226404116@163.com>,
+	mhi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: Re: [PATCH v9 1/2] bus: mhi: pci_generic: add Rolling Wireless RW135R-GL and RW151 support
+Date: Mon, 14 Dec 2026 11:36:06 +0800
+Message-ID: <20261214033606.2230-1-zwq2226404116@163.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179704764848.3231.3739526086539040596.b4-reply@b4>
+References: <cover.1796868087.git.zwq2226404116@163.com> <a76e20e604d3a1078083b10659089bf988ed6576.1796868087.git.zwq2226404116@163.com> <179704764848.3231.3739526086539040596.b4-reply@b4>
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -97,53 +71,45 @@ List-Subscribe: <mailto:mhi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mhi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mhi+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgBXmyspZB9rsGlXLw--.53582S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr13tr18WF15uF4ftry8AFb_yoW8JFy3pF
+	W3JwsYyw4DGw18u3WkX348ZwnYvws5CayDJ39YgryI9w15JFyrGF48KF1UJr13t3s7Wr4j
+	vayq9a4rCa9xA37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUtOzsUUUUU=
+X-CM-SenderInfo: h2ztjjaswuikqrrwqiywtou0bp/xtbC9ArFHWsfZConmQAA3i
 
-Hi Mani, Greg,
+On Sat, Dec 12, 2026 at 09:24:08AM +0530, Manivannan Sadhasivam wrote:
+> Why are you matching against all sub-Device IDs? Just use explicit IDs.
 
-A correction to the evidence behind this patch, while it is still in
-char-misc-next and before it reaches a release. Nothing here is false,
-but the causal claim in the commit message is weaker than it reads, and
-I would rather say so myself.
+Hi Mani,
 
-The message says the 128-descriptor IP_HW0 ring "wedged after 30-43k
-packets, a few tens of MB", and "nothing short of a modem reset recovers
-it".
+Thanks for the review.
 
-Over the last two days I ran the unpatched 128-descriptor configuration
-on the same board again, deliberately, to answer a separate question on
-Steve Meek's RM500Q-AE burst-mode thread. It no longer behaves that way.
-Roughly 65 GB of sustained single-stream downlink produced four downlink
-freezes, every one of which cleared on its own in about 40 s. No hard
-wedge, and no modem reset was needed at any point. The old wedge used to
-appear within a few tens of MB; individual clean runs now reach 6.3 GB
-and 4.5M packets with no freeze at all.
+For PCI_DEVICE_SUB(..., PCI_VENDOR_ID_ROLLING_WIRELESS, PCI_ANY_ID) on
+QCOM 0x011a / 0x0309: we use PCI_ANY_ID for Rolling subvendor 0x2099 only
+when the MHI channel/event layout matches the existing MBIM SKUs. New
+Rolling modules under the same PID that reuse that layout can then bind
+without another pci_generic ID-table patch. SKUs with a different layout
+(e.g. 2099:1502 QMI) stay on an explicit entry listed before the wildcard.
 
-I also checked the obvious host-side variable. Receive steering was the
-main suspect, since the wedge-era runs and the recent ones differ there.
-It does not account for it: rps_cpus=2 ran 2.7 GB and 1.5M packets
-clean, far past the old 30-43k-packet wedge point, and rps_cpus=0 ran
-the rest. Both settings now survive well beyond where it used to fail.
+This follows the same pattern as the Foxconn T99W696 entry in this file.
+If you prefer explicit subdevice IDs for every Rolling SKU anyway, we can
+list them in v10 — please let us know.
 
-So something about this board or the network changed between October and
-now, and I have not identified it. What that means for the patch is that
-the before/after comparison spans more than this one-line change, and
-the "it wedged, then it did not" reading is not as isolated as my
-wording suggests.
+On Loic's v8 comments (for the next revision):
 
-I am not asking for a revert, and I do not think the change is wrong.
-512 is what Qualcomm's own out-of-tree pcie_mhi driver uses, two
-profiles in the same file already use it for channels 100 and 101, and
-the cost is ~27 KiB per channel. The deeper ring is defensible on those
-grounds alone. But if you would rather amend the message, drop the
-causal sentences, or hold it, that is your call and I will not be put
-out by it.
+1) Merge modem_rolling_rw135r_config and modem_rolling_rw151_config into
+   one shared controller config (only EDL path / mhi_pci_dev_info differ).
 
-For completeness, on the separate question: the stall this board still
-shows is not the db_mode wedge Steve found. At the freeze, db covers wp
-on both hardware channels, the DL event ring is empty with its doorbell
-already holding that value, and neither the channel nor the event-ring
-doorbell written by hand restarts the downlink. Details are in my reply
-on that thread.
+2) Keep mhi_rolling_rw151_sp_events separate from mhi_rolling_generic_events
+   even though they match today, so future SP-only event tweaks do not
+   affect MBIM SKUs.
+
+3) Use PCI_VENDOR_ID_ROLLING_WIRELESS in the PCI ID table instead of 0x2099.
 
 Thanks,
-Muhammad Huda Nugroho
+Wanquan Zhong
+
