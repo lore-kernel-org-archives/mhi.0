@@ -1,68 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411400;
-	b=QGSTW6TI7+Y+lxbmBKU9CUWGERtYQD274xCOw9mHAqSvGEt/yIoevWbL+p2/22rsDtxE
-	 x2AKxU9qkTVXvC7pjnBLJ+5TEQzQP2becLQPRDEiJgdUyRLjEv46awXtIe0jm5rqGTWrE
-	 xV5xjdKy6jr01hxK95uTF8B1sEHpNfT/hczuvBJz+L5SQUZIM+srE4bFNbenH/C4Lys9E
-	 8GnQodccn2O9kWx/SxYQ+oQE7pNS/Xqai+ldPWFvjmFwd7K7RdxqaBiQWtLmCsm1wO080
-	 sVEyW8nZ+qvgEy72rX9MdhORILy1KL72hV5XXdP184Cx7enmgq7mR2zqglWNuKNVY9g==
+	t=1797421666;
+	b=kkdMmHf8LbHH7i0Mdv/cUDIdknkUZzDPnFmHz89xWAWxiFTOgm1/Lu8qTOVfnjJPpdZs
+	 bdPr5nkM6bvJhDvOQzrC//i4bkeAsz50NGOIIe9ps7DaBI2A1QQ3mPAAbTX3bsxpghz/1
+	 qijPNXFBrZQCtytr5F1r/hJ6Y8libaYGi1Yo0zIKZDiI9cfat2EhcIiT6wYVwXVwO7QfA
+	 GSd9YDzK5r8TSCVLVF0vqv3Gzqg1ILJyAriRAhHIKtab/TdxWu0hYFjYkyFZxA0J4F8vI
+	 k8QNnSg+1JSVlppRFZAcXQumogjyhlBKy9jn87mi4a9N/B3OFIeoDRTwfhcYgO0xJvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421666;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=8zMEyIMCQYOhsdEQZY+Y3QDUgHuatpJUFgjuegq3PUw=;
-	b=3MULNvpxQDfRNzbUmUHU0zIb/TNbR71LLs+yVMhmR0n07Z9tA2+XzESkG1rbB3WSucvK
-	 9gDr3iKUjs3dQGSswU7duEOAvpPu3W4XrJsJUABAXZTZolztSNsGzaz0fTRf+R2GsBB1J
-	 6UZtFvohs+4KGuEW9KFrdTr/f1X1JHXCxbSela/CT0qVdJ9RuP/To/7M5uPQSomfTvWIY
-	 0gbBCvLZM/xFObccNr8dgv4ROjsqPaMqFhMi6+3yybBg6w6RJ56iYK2C9Bq3VqHwbBymp
-	 ISwSAnNSUOz7d+l6j9iqsqCG+UNbQ6PnNHV8kT5L+kw8leIsTTLztPSEe8AlZe7n4Cg==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Z3TcrSrwOvNTWx/Btl1x6SHtuJYJzsVJ/Ju5KzOBjrY=;
+	b=TGakPdFhgRf7G+FR2hLF2duBgGyp8DVq1zrmmZ0esN37kaAa/tX8x5Oi3CAcUxCzHmwS
+	 TdLsey+cJqDlnFPVPPfxtKlfb04ckvmUZateMVMEWSYFsPDqjgzpWEAGucT1P7iE93qRS
+	 b/13RBkAutHZWA2/iTlnk7h1gUqen4WLQWm4nSmKdPusO9WKFdu8ZFSz9b4DjOSnN0j33
+	 mym5D5PzO+2Xm0huqU8Mr8tArdo/jAGBQ40bkfV6lhT8i2BIINIV1KYxebua7yKFZqFeG
+	 E9Cu911SQLuoXZMHeNIxFng9haQ/0cmkV+LBFSc2S8CHzL1etN3tXV1BjoRRJM+Yn5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Ah/ACPmU";
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50045606A320
-	for <mhi@lists.linux.dev>; Wed, 16 Dec 2026 08:56:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50045606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ah/ACPmU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=8z
-	MEyIMCQYOhsdEQZY+Y3QDUgHuatpJUFgjuegq3PUw=; b=Ah/ACPmUDwk4idsCIp
-	qKBjZU1lVylXNiH8ogsmtlRHogKVyBXE8TG6ei/X3YQGLC20O5sVUGimT3awa3SU
-	uVaWtMrzZEiEjCyXeTleXvX9TnL1c8Ygdh15rn9vhcvsrDSRE5yTfuNOBguTqaNA
-	yEqprjnPHRmcH2aCPfanZNW+8=
-Received: from GHT-5854251031.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3P9MsUiJr1CNnOw--.57435S3;
-	Wed, 16 Dec 2026 16:56:21 +0800 (CST)
-From: Wanquan Zhong <zwq2226404116@163.com>
-To: mhi@lists.linux.dev,
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 582DA606A31D
+	for <mhi@lists.linux.dev>; Wed, 16 Dec 2026 11:47:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 582DA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Z3TcrSrwOv
+	NTWx/Btl1x6SHtuJYJzsVJ/Ju5KzOBjrY=; b=CQbrqB4JYhl6SsNNVWl9M0TlR4
+	KJVIDw/A4BXIFWkHoHxnRySiK1QYfnFb3PDnrNbyEukbfmvZUkdSt+40QC0IodZx
+	mTeOCC894fKav0tuuMWckKQd0uEqaw+1BYh83BG/oCO8aiv6XD0Sy39qFIi3BvSV
+	j00vy2f0TZ+BW/Iyg=
+Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkDGj8lXeiJrJbJZAA--.20396S2;
+	Wed, 16 Dec 2026 19:47:36 +0800 (CST)
+From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	mhi@lists.linux.dev,
 	linux-arm-msm@vger.kernel.org,
-	netdev@vger.kernel.org
-Cc: Wanquan Zhong <zwq2226404116@163.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH v10 1/2] bus: mhi: pci_generic: add Rolling Wireless RW135R-GL and RW151 support
-Date: Wed, 16 Dec 2026 16:56:04 +0800
-Message-ID: <485f1c4ac4569826d3e27042e8947e7549cd1355.1797411130.git.zwq2226404116@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797411130.git.zwq2226404116@163.com>
-References: <cover.1797411130.git.zwq2226404116@163.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>
+Subject: [PATCH] bus: mhi: host: pci_generic: free saved PCI state on error and removal
+Date: Wed, 16 Dec 2026 19:47:34 +0800
+Message-Id: <20261216114735.115062-1-26031212453@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -73,205 +59,89 @@ List-Owner: <mailto:mhi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3P9MsUiJr1CNnOw--.57435S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtr45ZF4kuw4UtF1fCr1rWFg_yoW3tw48pF
-	WfArZ5tr4kJw15WFW8A34kGF9Yvan8GryUKrsrK34Ig3WFya18XrWkK342yFyYvw4vgr1F
-	qFn3Cry8uanrJrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRq9aPUUUUU=
-X-CM-SenderInfo: h2ztjjaswuikqrrwqiywtou0bp/xtbC8xUFXGsiUjVR4QAA3h
+X-CM-TRANSID:BrQMCkDGj8lXeiJrJbJZAA--.20396S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Zw1fCFW3uFWkXr15WrWktFb_yoW8tw17pF
+	s5ur4YkrZ3JrWUta1DKay2yrn8Gws2vryUCry7Gw1jqF9xtryqqrWv9FyYgF17C3929ay7
+	A3W5G34UWayvvF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4kMxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJV
+	W8JbIYCTnIWIevJa73UjIFyTuYvjxU4TKZDUUUU
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUJBWshVOCBVAACsi
 
-Add MHI PCIe device configuration for Rolling Wireless modules:
+mhi_pci_probe() saves a copy of the PCI configuration for recovery
+and reset. pci_load_saved_state() leaves the copy intact so it can be
+reused. The driver never frees it, even when probe fails after saving
+the state. In one test kmemleak reported:
 
-- RW135R-GL (Qualcomm sdx35): SAHARA, DIAG, MBIM, DUN, FIREHOSE, ADB,
-  NMEA and IP_HW0
-- RW151 (Qualcomm sdx75): MBIM-based config for most SKUs
-- RW151 SP (2099:1502): QMI on channels 14/15 instead of MBIM
+  unreferenced object (size 96):
+    backtrace:
+      pci_store_saved_state+0x100/0x220
+      mhi_pci_probe+0xce1/0x1510
 
-Share one channel, event and controller config for RW135R-GL and RW151
-MBIM SKUs. Keep separate channel and event tables for the SP variant so
-SP-only tuning does not affect other Rolling modules.
+Free mhi_pdev->pci_state in mhi_pci_remove() after unregistering the MHI
+controller and on the mhi_pci_probe() error unwind paths.
 
-Register PCI_DEVICE_SUB on QCOM 0x011a and 0x0309 using
-PCI_VENDOR_ID_ROLLING_WIRELESS: PCI_ANY_ID sub-device where the MHI layout
-matches the MBIM config (same approach as Foxconn T99W696 in this file);
-explicit 1502 before the wildcard for the QMI SP SKU. HP OEM sub-vendor
-0x103c sub-devices 0x8fb8 and 0x8fb4 use the RW151 MBIM config.
+Found with syzkaller in QEMU. Compile-tested on x86-64 with W=1.
+The fix has not been runtime-tested.
 
-Add PCI_VENDOR_ID_ROLLING_WIRELESS to pci_ids.h and use it in the ID
-table.
-
-Use Rolling-specific EDL firmware paths under qcom/sdx35/rolling/ and
-qcom/sdx75/rolling/.
-
-Tested-on: Rolling RW135R-GL hardware (MHI probe, MBIM, DIAG, ADB,
-suspend-to-RAM)
-Tested-on: Rolling RW151 hardware (MHI probe, MBIM, DIAG, ADB,
-suspend-to-RAM)
-
-Signed-off-by: Wanquan Zhong <zwq2226404116@163.com>
+Fixes: 8ccc3279fcad ("mhi: pci_generic: Add support for reset")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
 ---
- drivers/bus/mhi/host/pci_generic.c | 120 +++++++++++++++++++++++++++++
- include/linux/pci_ids.h            |   2 +
- 2 files changed, 122 insertions(+)
+ drivers/bus/mhi/host/pci_generic.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
-index b636e2c23b4d..36e2b5ef8c18 100644
+index b636e2c23..30fff82fc 100644
 --- a/drivers/bus/mhi/host/pci_generic.c
 +++ b/drivers/bus/mhi/host/pci_generic.c
-@@ -948,6 +948,112 @@ static const struct mhi_pci_dev_info mhi_netprisma_fcun69_info = {
- 	.sideband_wake = true,
- };
+@@ -14,6 +14,7 @@
+ #include <linux/module.h>
+ #include <linux/pci.h>
+ #include <linux/pm_runtime.h>
++#include <linux/slab.h>
+ #include <linux/timer.h>
+ #include <linux/workqueue.h>
  
-+static const struct mhi_channel_config mhi_rolling_generic_channels[] = {
-+	MHI_CHANNEL_CONFIG_UL_SBL(2, "SAHARA", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL_SBL(3, "SAHARA", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(4, "DIAG", 64, 1),
-+	MHI_CHANNEL_CONFIG_DL(5, "DIAG", 64, 1),
-+	MHI_CHANNEL_CONFIG_UL(12, "MBIM", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(13, "MBIM", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(32, "DUN", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(33, "DUN", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL_FP(34, "FIREHOSE", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(36, "ADB", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(37, "ADB", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(60, "NMEA", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(61, "NMEA", 32, 0),
-+	MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 128, 2),
-+	MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 128, 3),
-+};
-+
-+static struct mhi_event_config mhi_rolling_generic_events[] = {
-+	MHI_EVENT_CONFIG_CTRL(0, 128),
-+	MHI_EVENT_CONFIG_DATA(1, 128),
-+	MHI_EVENT_CONFIG_HW_DATA(2, 1024, 100),
-+	MHI_EVENT_CONFIG_HW_DATA(3, 2048, 101),
-+};
-+
-+static const struct mhi_controller_config modem_rolling_generic_config = {
-+	.max_channels = 128,
-+	.timeout_ms = 8000,
-+	.num_channels = ARRAY_SIZE(mhi_rolling_generic_channels),
-+	.ch_cfg = mhi_rolling_generic_channels,
-+	.num_events = ARRAY_SIZE(mhi_rolling_generic_events),
-+	.event_cfg = mhi_rolling_generic_events,
-+};
-+
-+static const struct mhi_pci_dev_info mhi_rolling_rw135r_info = {
-+	.name = "rolling-rw135r",
-+	.edl = "qcom/sdx35/rolling/prog_firehose_ddr.elf",
-+	.config = &modem_rolling_generic_config,
-+	.bar_num = MHI_PCI_DEFAULT_BAR_NUM,
-+	.dma_data_width = 32,
-+	.mru_default = 32768,
-+	.sideband_wake = false,
-+	.edl_trigger = true,
-+};
-+
-+static const struct mhi_pci_dev_info mhi_rolling_rw151_info = {
-+	.name = "rolling-rw151",
-+	.edl = "qcom/sdx75/rolling/prog_firehose_lite.elf",
-+	.config = &modem_rolling_generic_config,
-+	.bar_num = MHI_PCI_DEFAULT_BAR_NUM,
-+	.dma_data_width = 32,
-+	.mru_default = 32768,
-+	.sideband_wake = false,
-+	.edl_trigger = true,
-+};
-+
-+static const struct mhi_channel_config mhi_rolling_rw151_sp_channels[] = {
-+	MHI_CHANNEL_CONFIG_UL_SBL(2, "SAHARA", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL_SBL(3, "SAHARA", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(4, "DIAG", 64, 1),
-+	MHI_CHANNEL_CONFIG_DL(5, "DIAG", 64, 1),
-+	MHI_CHANNEL_CONFIG_UL(14, "QMI", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(15, "QMI", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(32, "DUN", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(33, "DUN", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL_FP(34, "FIREHOSE", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(36, "ADB", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(37, "ADB", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(60, "NMEA", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(61, "NMEA", 32, 0),
-+	MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 128, 2),
-+	MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 128, 3),
-+};
-+
-+/* SP (2099:1502): same as generic today; kept separate so SP-only tuning
-+ * does not affect MBIM SKUs sharing mhi_rolling_generic_events.
-+ */
-+static struct mhi_event_config mhi_rolling_rw151_sp_events[] = {
-+	MHI_EVENT_CONFIG_CTRL(0, 128),
-+	MHI_EVENT_CONFIG_DATA(1, 128),
-+	MHI_EVENT_CONFIG_HW_DATA(2, 1024, 100),
-+	MHI_EVENT_CONFIG_HW_DATA(3, 2048, 101),
-+};
-+
-+static const struct mhi_controller_config modem_rolling_rw151_sp_config = {
-+	.max_channels = 128,
-+	.timeout_ms = 8000,
-+	.num_channels = ARRAY_SIZE(mhi_rolling_rw151_sp_channels),
-+	.ch_cfg = mhi_rolling_rw151_sp_channels,
-+	.num_events = ARRAY_SIZE(mhi_rolling_rw151_sp_events),
-+	.event_cfg = mhi_rolling_rw151_sp_events,
-+};
-+
-+static const struct mhi_pci_dev_info mhi_rolling_rw151_sp_info = {
-+	.name = "rolling-rw151",
-+	.edl = "qcom/sdx75/rolling/prog_firehose_lite.elf",
-+	.config = &modem_rolling_rw151_sp_config,
-+	.bar_num = MHI_PCI_DEFAULT_BAR_NUM,
-+	.dma_data_width = 32,
-+	.mru_default = 32768,
-+	.sideband_wake = false,
-+	.edl_trigger = true,
-+};
-+
- /* Keep the list sorted based on the PID. New VID should be added as the last entry */
- static const struct pci_device_id mhi_pci_id_table[] = {
- 	{PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x0116),
-@@ -961,6 +1067,9 @@ static const struct pci_device_id mhi_pci_id_table[] = {
- 	/* Telit FE912C04 (sdx35) */
- 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x011a, 0x1c5d, 0x2045),
- 		.driver_data = (kernel_ulong_t) &mhi_telit_fe912c04_info },
-+	/* Rolling RW135R-GL (sdx35), MBIM SKUs same MHI layout */
-+	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x011a, PCI_VENDOR_ID_ROLLING_WIRELESS, PCI_ANY_ID),
-+		.driver_data = (kernel_ulong_t) &mhi_rolling_rw135r_info },
- 	{ PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x011a),
- 		.driver_data = (kernel_ulong_t) &mhi_qcom_sdx35_info },
- 	{ PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x0304),
-@@ -995,6 +1104,17 @@ static const struct pci_device_id mhi_pci_id_table[] = {
- 	/* Telit FE990B40 (sdx72) */
- 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, 0x1c5d, 0x2025),
- 		.driver_data = (kernel_ulong_t) &mhi_telit_fe990b40_info },
-+	/* Rolling RW151 (sdx75), SP variant (QMI); before MBIM wildcard */
-+	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, PCI_VENDOR_ID_ROLLING_WIRELESS, 0x1502),
-+		.driver_data = (kernel_ulong_t) &mhi_rolling_rw151_sp_info },
-+	/* Rolling RW151 (sdx75), MBIM SKUs same MHI layout */
-+	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, PCI_VENDOR_ID_ROLLING_WIRELESS, PCI_ANY_ID),
-+		.driver_data = (kernel_ulong_t) &mhi_rolling_rw151_info },
-+	/* Rolling RW151 (sdx75), HP variant */
-+	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, 0x103c, 0x8fb8),
-+		.driver_data = (kernel_ulong_t) &mhi_rolling_rw151_info },
-+	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, 0x103c, 0x8fb4),
-+		.driver_data = (kernel_ulong_t) &mhi_rolling_rw151_info },
- 	{ PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x0309),
- 		.driver_data = (kernel_ulong_t) &mhi_qcom_sdx75_info },
- 	/* QDU100, x100-DU */
-diff --git a/include/linux/pci_ids.h b/include/linux/pci_ids.h
-index 63774ae2bf71..e4c5eb9fa3a1 100644
---- a/include/linux/pci_ids.h
-+++ b/include/linux/pci_ids.h
-@@ -2644,6 +2644,8 @@
- #define PCI_DEVICE_ID_SPACEMIT_K1	0x0001
- #define PCI_DEVICE_ID_SPACEMIT_K3	0x0002
+@@ -1440,7 +1441,7 @@ static int mhi_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
  
-+#define PCI_VENDOR_ID_ROLLING_WIRELESS	0x2099
-+
- #define PCI_VENDOR_ID_PICOHEART		0x20fa
+ 	err = mhi_register_controller(mhi_cntrl, mhi_cntrl_config);
+ 	if (err)
+-		return err;
++		goto err_free_state;
  
- #define PCI_VENDOR_ID_HINT             0x3388
+ 	/* MHI bus does not power up the controller by default */
+ 	err = mhi_prepare_for_power_up(mhi_cntrl);
+@@ -1475,6 +1476,8 @@ static int mhi_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	mhi_unprepare_after_power_down(mhi_cntrl);
+ err_unregister:
+ 	mhi_unregister_controller(mhi_cntrl);
++err_free_state:
++	kfree(mhi_pdev->pci_state);
+ 
+ 	return err;
+ }
+@@ -1504,6 +1507,7 @@ static void mhi_pci_remove(struct pci_dev *pdev)
+ 		mhi_soc_reset(mhi_cntrl);
+ 
+ 	mhi_unregister_controller(mhi_cntrl);
++	kfree(mhi_pdev->pci_state);
+ }
+ 
+ static void mhi_pci_shutdown(struct pci_dev *pdev)
 -- 
-2.53.0
+2.34.1
 
