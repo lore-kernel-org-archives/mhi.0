@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797644138;
-	b=FD8Zt/piFq1MHobWW6JRTPgviTAgmsp0LDodaxHS1K8CyFl/x33cQYokctdCI2/JSnV5
-	 HC4qWrNZUXIc9vSt8VdpfVdRXmaYBptPLE2obSDbBuM4CUfvvg9SSAkAXT1wFUNI3wIdc
-	 9cSXesBLnU6D4OECnphl3GN8ZYGLLg6kuI4l7tXifMbfvH3Y9XHs8+w9u8LgL5KgHn7Uz
-	 m0kz9frV0XPP0i+5gA3/ksERfMZMjP08+qN1ecUISttzH4JUN7Z3XaRmh9SNm5qMnh8Ym
-	 wG0D1NRMJzsp7+9U2Y2/iSf1mpKlldAaH98jG8uUcN36ZMDubwSsfgdp7BmSa/Zs5aw==
+	t=1797644145;
+	b=Ka4halTzXu3jx9QzxBTaV6fehzHSLnhZnq06J7tmw0/74smJnTuP44mFjU26AmUzoeC3
+	 UlOZPcAyvbWKJjQ68d2h+yhpylENptdAhG0wUOppUFT9Q05PoUaqkRCrHyfQSiOziwNpC
+	 vR4SWwJk1e9g698hsb1J/KWsJ7NQOq4OANPViUGtdZRGdUV+RsxQ1/VfDhPHiXw006gfa
+	 gp5jRIyNyZ3m0v9Xhh/usNGDqtI5a/DO/2qV7o2Wd5+M+OgQ2H5RFKeaPrHW9I/Dg+ycM
+	 kWz7nnEFs4Xt9GX0ECr3hzWidT0SyZz9xyGj7WQ1b40ilCAmQYoUva163vd+UkxA8Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797644138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797644145;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
@@ -16,96 +16,96 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=O8EsesalrV9cXuLK9u7g90yCjkVxo627eRCsyrBfsSc=;
-	b=tTw9ANSgZ0eF6aL8HTrvbugXWLa4Y7DWhfQokXXLE6qFaKU4aHBZ6Dmt9UxuLmKq1/NW
-	 RnszKRw+uGvxAPtSOCeAsTJ1PJNkcqkgpjGOY/P30sRjJWeQ20Mrfhj7HNKXRRHzp8QTG
-	 iox5w5t0QuhCeU8mhJE+QdMhtJAe3qCLN0LrJ1VgxiplmM34uq6p122/oTL5FiacV0wnW
-	 CaqZ4TRy8tsW3lkg7UZWETrWJ+1dP5EwfhnCqnqhazzMv9vVrq9SbNfVcb3MdaA73Fpw2
-	 ukmcDXR5MwbL4AUVeb6W5qrSfqbsktlf/57lcD/mBBTNbWHq86OuX0HvtQCuMUAMQPw==
+	bh=MMEaN6JFQBNyV0wAFzVuN6b42vvxeE1l3jdO+ojZBoU=;
+	b=KE91gUJRI26bvI/f4a3YYNzh1cFq0RgukkpN71NBfkFpwriQx0IhaMBgv7gLIdxgaeM7
+	 LmMaXke55rpHtBaZQq+PTAGhgtxDsIn0ErsYU7QvkceAVPXu7Z3eUPiTqm+PNMPYw33Pd
+	 cDmuxv0RAqNsIwAnv3qkXZy1coBKDpsIE4PIH5qT0NGCfu37vUsW0CvjKVgIvyrtSmUNu
+	 pyXVWtUud/3DDfXsK7QCmwLfbZp1YDjiuIN4DPMquoWm09CYYK1bFAY5HozZFts3NypCZ
+	 Y0MFsVCxQQZOPfGL78BnMKrf0qW+UsYKEnxHMvwoyTOqIoxXir3H1UMPkq7xixI5NWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FyuMMIBU;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IDZUSgif;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k993j6OR;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CwyGR3bH;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C21FE606A332
-	for <mhi@lists.linux.dev>; Sat, 19 Dec 2026 01:35:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C21FE606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A75606A32E
+	for <mhi@lists.linux.dev>; Sat, 19 Dec 2026 01:35:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8A75606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FyuMMIBU;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IDZUSgif
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k993j6OR;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CwyGR3bH
 Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BINR9663118990
-	for <mhi@lists.linux.dev>; Sat, 19 Dec 2026 01:35:37 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BINQtFS3118738
+	for <mhi@lists.linux.dev>; Sat, 19 Dec 2026 01:35:44 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	O8EsesalrV9cXuLK9u7g90yCjkVxo627eRCsyrBfsSc=; b=FyuMMIBUv08AsHoK
-	rc0PjiMwQiINb2lzdly6g4dx/o0Y9siOm96qElBVoR1U3mM0W1aVhR2x1l+8XJYv
-	/8lInkOReXt2doQMePqRY7Ee418Dmu/N9Zh3RPfL/uTIPwc8uZ8cLAK10x7EX7y6
-	w015fGb7InnwGlYhEnIH6dM0zg7w8iNIOqyDtqed+JlTCRDA+P0ihCG/PqANg/sy
-	j/A3GPy0rsNPC4EFkiucALGvLEvqinbpRaReLQ1rwJMUYxsYBjvPiUXVy+4v9maH
-	4GJeyGzQJlKgKoq9mpB3YBFMqkpN4z+UoItoPpAGL5KwHwwfGT+x8GivA4CLRo4j
-	UNKUQQ==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn4v3tmjm-1
+	MMEaN6JFQBNyV0wAFzVuN6b42vvxeE1l3jdO+ojZBoU=; b=k993j6ORMAUfdIHh
+	B3P9nrVYnTOblEouzDKPBZSvMU6bueSUfuxp/VVcqsLt8pTjp1q2wCJO+vtZ5keD
+	2OKHEa0rlYxYUtTyrlNCFS+jTSxdskXZ9DRg2Q6FdO7ie/LUMaDclq7IV7Sv/jI9
+	mCRjbzU3ogOzReEh/89VWQEzM9nzXxEXImtHGsuv9LI+92u4WzmZfhpTy4au/d9Q
+	o16+HYd/q7lbvNukgOAZk8VgYBL5iaPoy/qz7MI+6zYFKxbnlMPhzsfcB2pUQQTH
+	kVrRWMGRtx6r+pxsqU3d/hkaoESHmqI38JS5FcAhxGLQfJesBnnQkyLrWBTdAtDd
+	y3dDaQ==
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn4v3tmkc-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <mhi@lists.linux.dev>; Sat, 19 Dec 2026 01:35:36 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cdb8e8bccdeso1539754a12.0
-        for <mhi@lists.linux.dev>; Fri, 18 Dec 2026 17:35:36 -0800 (PST)
+	for <mhi@lists.linux.dev>; Sat, 19 Dec 2026 01:35:44 +0000 (GMT)
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cd66551e02cso3349831a12.2
+        for <mhi@lists.linux.dev>; Fri, 18 Dec 2026 17:35:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797644136; x=1798248936; darn=lists.linux.dev;
+        d=oss.qualcomm.com; s=google; t=1797644143; x=1798248943; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=O8EsesalrV9cXuLK9u7g90yCjkVxo627eRCsyrBfsSc=;
-        b=IDZUSgifY4Tsawy21QEVHb5Zve5JkTBbjhu6xF2FgNFpm8HnM2dcranJP+tBtWVtn+
-         j1OudQz2wuYKLybgl4izA2aWSiGEJv5GQvM8mgI8E0UENlJUBb44werHhzkZ3qphtAtF
-         xYtQ1pn0B5we1bJu/dJTApEG+RYPvH4wxcLaOFYf8/IkiltOK6iJzudh4qixklvVNRND
-         XLE6BwOSIwE8vN49idt/Ys6LZjyOr6bOb8k/IlEL7jXb333wOnZ3q+bDIJFr9y4Mbz8R
-         QBtw9SUMk9cmLBEHCiIxHPpn0XMirrw8iA1Wi1vRM9gfrTNrn2uT3nDCHH4t4t5U3Uw3
-         Xu8g==
+        bh=MMEaN6JFQBNyV0wAFzVuN6b42vvxeE1l3jdO+ojZBoU=;
+        b=CwyGR3bHqaNU2OPC5QagYakGSX27mW8alaOAfy9fiV2INMMhMqOJ4g2U79fFYNPB1y
+         0k9iKHoDvjYTjwbpy4mpDqk+r1+UDif4G3FsQU2nGXxDWylORU+TFlfBODIguaVrY76W
+         HX+gU6b5oK5i5x4eDBg0iLAaD26viwmd1S+UsuNf4zwHBt7JDID0ozhsXwFVEGab1w9n
+         iJeW4t6Pho0NVZPyGjgKQATCTQikVpS21MEVGUvcnqqL7I4S3MhSYbu/g9olHiKabX7g
+         SU91tl8V0cxNwwt1gKrnC727Ra/gzPYoDLigJ1ar1ggD5PholSlXI81OfsR8ew3Jo7Xz
+         /rhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797644136; x=1798248936;
+        d=1e100.net; s=20260707; t=1797644143; x=1798248943;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=O8EsesalrV9cXuLK9u7g90yCjkVxo627eRCsyrBfsSc=;
-        b=FkITnMJt2PUj6oiR7ylN/IPiDpauyLGTPrfq3Z4EMreEKXeSjs7FieKpRYKiLhtqHk
-         2Pg5ah0Z7C6+aNvzkBYxV88RMT7gU6iqySOl7eZLGNBU2jSToLJCAjXV7zarWUzHz2Bo
-         njQB2jRAlkhGfVCvUdThy72GM513d3dHzJ6buSgwsQqJIEaHKkBJhX4HEZR+wBNi+do+
-         BrJM88dvKXdlys3ALZbVdB22KFNKzshvLmZACySXxMLT+xnI6W9vOWEM7F+dt0adFrkP
-         ZfS0dUU6/gfMZLpc8XN+2EBcGvzGwXk5wI5BEyUEBgOaY4wQkWs3zGHKEY8lGQDEvUps
-         KCDg==
-X-Gm-Message-State: AB4q+uEEkqQ47X4569/0kK4wWHOKcM6w87ZOly5oRzfpz7jlU6aQL9Fq
-	XtbgrtYDRRpMPwn3gtVNZJzCeWv1ciiGC6lzp+527YJhNoLLurqwnGefvtFta+TNem4KlJNUW9c
-	pEscsA6xXvYzI86kZQmygd0W7kvta+X8q0GTgdkTcXgtkbFm5AGF1ZFQ=
-X-Gm-Gg: AZFdTZeUif+YMC2lOi/m2CKUYhvxMHC3dXw4+yVDeIyRVXdiGuo5RCMzkSJWGx9nHn9
-	p49FurT80+mwrLAIxuVcfikhQG1LhnM5Q9f/fj9WQVKOu4BMrSuPSLguXEdTpj06lcl2YJjDxT7
-	Xyy1XVa3JuY1GQN02vWw4BKmQtHaJp9CEbL2bAOjCz5sydQXCvB+QFxm8hvVD3N5BAdBT5ZANjI
-	Dv9OPI9aUG8ipLFwzGDmHQbbSIopdR7m5Z89qMetXdyUzlE+W9tqk3z+kqZZsK2d/C9/oVGQJo7
-	hLJZUaX+x/GDGLd/qxzCbezHEEN2o1hhb54D9Gk9YQhb2XV/BeI6Ksc9+Agodueo/Q70wMjbZ84
-	m1oQKIYyZcYbI34ypErpFrOTx798WdHkSXcoTSatZ3tL/PNdzYKztoGjiYHoE5K8qPqjAMmUXvI
-	ALR0vM+h/4MP8KrDxtjcs=
-X-Received: by 2002:a05:6a21:3b8e:b0:3f6:11f0:9508 with SMTP id adf61e73a8af0-42ccfd8ad66mr212619637.22.1797644136331;
-        Fri, 18 Dec 2026 17:35:36 -0800 (PST)
-X-Received: by 2002:a05:6a21:3b8e:b0:3f6:11f0:9508 with SMTP id adf61e73a8af0-42ccfd8ad66mr212593637.22.1797644135843;
-        Fri, 18 Dec 2026 17:35:35 -0800 (PST)
+        bh=MMEaN6JFQBNyV0wAFzVuN6b42vvxeE1l3jdO+ojZBoU=;
+        b=Aup5mFRNaDeRJQ80GPgiHPaQYPTp+twrBCk4GUMSaujXkfP6EX66Q/huww69WT2aOL
+         qsCxNwFeuyjVkpD5Z5NOVYN6rfDauMTEJzX2KPtPHf4CGgYiY4GQKGR39Ms0zT5trkMn
+         RxMRolb6xkZpoOiMza8df4Cj2BapEq+Hj5NELoS52V13P9xkFGj0klU1BC2W4uNunxhE
+         3CnuSu16GoRT2uCxp5cPlG65Hyi5QK8Y56EZA26s465LLW6PbfpNrY/4vA3OaeHQjRF0
+         fHeTIV1P+riW7W6pm41W/kxIsA3QMB54a+j/Azt1Fgg7mBZGKDZMjXzYWUAaMdLShpbA
+         NwDg==
+X-Gm-Message-State: AB4q+uFeJ1knT78aBkL0OO1MahAyKCWcbpVE5rHio7/KlL0XrN09Wulx
+	dxR2tdQuKeu2d/srFbFYgwsf/N0VlRob5rGXa31Jd8PBuAe61B+/EkPSIu7FirN4fWU/V3QtDNf
+	al5Bmba65AJBI2YoZVbqbVOdxr74oOfJvoN3d/T2t3WZK0O11YbE9rgo=
+X-Gm-Gg: AZFdTZcymPQUl7pTZiMY/jS0xQqXVzNlh1BrNdRalVLmhJntHnJT6g51etKSq3PNOVq
+	XyIpbQgd2XWNeh8tL0wMofWI385IpyWRf/viheUE6oZeIYLMEdr9gy3ipUBdS18UCLC8oHRE8p7
+	crYjn67PMB5EtDQN2akkaT3XEqvorQ7ba5BQ8eeH+o9HZnJPtrp2dorF51X+Y2q3k3qiQ9ssQUv
+	MsxCYLZvq8ox4SH3stJxO8jV7+qmsdpwphDJhHTx6MT8d+O+g7JA9Q8iLjFPFiiQOAgLpLqPcZb
+	U1Xkyd4VGAKzqBnd48eENsnnjeoAN6ItS9wk58r5rk0WXohjulB4K+mUo0Mlg2nV5OUGU32wcpH
+	d7CYwJ2At1PeDE8RiktrPMCqqtvn2/AyUpWXyrIc4+Nmm7X3YPqanbmAMsuvnEwJMHalj7h8L1u
+	SCfTaQZga1lZoikzGZmRA=
+X-Received: by 2002:a05:6a20:10f5:b0:424:4926:a14b with SMTP id adf61e73a8af0-42ccd5de420mr225756637.1.1797644143311;
+        Fri, 18 Dec 2026 17:35:43 -0800 (PST)
+X-Received: by 2002:a05:6a20:10f5:b0:424:4926:a14b with SMTP id adf61e73a8af0-42ccd5de420mr225719637.1.1797644142782;
+        Fri, 18 Dec 2026 17:35:42 -0800 (PST)
 Received: from hu-krichai-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d1535besm231524a12.17.2026.12.18.17.35.29
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d1535besm231524a12.17.2026.12.18.17.35.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 17:35:35 -0800 (PST)
+        Fri, 18 Dec 2026 17:35:42 -0800 (PST)
 From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 07:04:43 +0530
-Subject: [PATCH v2 07/13] phy: qcom: qmp-pcie: Add PCIe endpoint mode
- support
+Date: Sat, 19 Dec 2026 07:04:44 +0530
+Subject: [PATCH v2 08/13] phy: qcom: qmp-pcie: Add Nord endpoint mode init
+ sequences
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -117,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-nord_ep-v2-7-1e2287dffd23@oss.qualcomm.com>
+Message-Id: <20261219-nord_ep-v2-8-1e2287dffd23@oss.qualcomm.com>
 References: <20261219-nord_ep-v2-0-1e2287dffd23@oss.qualcomm.com>
 In-Reply-To: <20261219-nord_ep-v2-0-1e2287dffd23@oss.qualcomm.com>
 To: Manivannan Sadhasivam <mani@kernel.org>,
@@ -138,34 +138,35 @@ To: Manivannan Sadhasivam <mani@kernel.org>,
 Cc: mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org,
         linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
         linux-phy@lists.infradead.org,
-        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+        Frank Li <Frank.Li@nxp.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797644082; l=3292;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797644082; l=9945;
  i=krishna.chundru@oss.qualcomm.com; s=20230907; h=from:subject:message-id;
- bh=52DEYufilcetmGPQg9Wd6e+ZAnJ+pWP+5tEDcbdtlHI=;
- b=c2p1MvRXcBLoC1T8rndBWQmr3qnxUH+aRfBnacrVlbt2YqcGWlRa4/TnEvILJoG3OOl0uc7Ud
- JLMAsC2hTWgByG0At/VazSM7B5z1rcxcBzS8ewKvwif4VyXAwRj8RsM
+ bh=2HP3sm7QHLT7qaj0CJcIf3PPCOzpzRUSmNXI6eafK44=;
+ b=RPs4pPlkcQcpKWPd/mzZIoHcmcyi+SWrs6wDb0RoEV47LzOo9fLLW/MSkAx8Jjb1BDpoWBZnX
+ aln6q30yMn6AO9Up21+N1UZbmmx11r73XyNMidTkVthh2MSox9mMrGi
 X-Developer-Key: i=krishna.chundru@oss.qualcomm.com; a=ed25519;
  pk=10CL2pdAKFyzyOHbfSWHCD0X0my7CXxj8gJScmn1FAg=
-X-Proofpoint-ORIG-GUID: bSy1Wp6SOVCkkxh9WlvznMuVMfJarbFz
-X-Proofpoint-GUID: bSy1Wp6SOVCkkxh9WlvznMuVMfJarbFz
-X-Authority-Analysis: v=2.4 cv=dZYVTnXe c=1 sm=1 tr=0 ts=6b25df69 cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-ORIG-GUID: gacl5-hGU4YwSACluctcYoLoJqVr887h
+X-Proofpoint-GUID: gacl5-hGU4YwSACluctcYoLoJqVr887h
+X-Authority-Analysis: v=2.4 cv=dZYVTnXe c=1 sm=1 tr=0 ts=6b25df70 cx=c_pps
+ a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=6UplpfP5sh12OrJsvicA:9 a=QEXdDO2ut3YA:10
- a=bFCP_H2QrGi7Okbo017w:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAwNiBTYWx0ZWRfX+LZ5D9UrBnHb
- 2kwPoD5+uRwx1StWk2YMM2nTALZWFpNYiosGqhV6TaCOHw9QTOUrZek5tH1XKYW3/HRMXwm0emb
- UrN1GjuwG5ttwkQ+W7CxAnIWvCwjPdl7khKrnhpWCzjB29pcH3t+tfKQxCgCqqgj+k4Mf8dLPel
- 9cVvanQwa2xYarRiTlyE1Cj2P6YlmcOZBmCoXQbx/T19HsA3rZQ4yQZsiw4j4fNt9Hm750oPrSR
- JhPTB1h5ByTSxJhSpQvgsT8dK1ekJ0lboWZBjPcnS7CDPgOb6UKoXPuSNz7J7PpZcIGah4G4EAH
- AOj2bFvFgn1JGj3I8c1ERY6HHNg/shtiNQCL2W3bU53veMVVXtoXZVCaBgagQ7uM1Y0LR0nshsT
- JPcG0ejfRPYHSk3svzO5u6lh29oEAc52G2MIqYQUGiYL6Y+AXozS7sTmY+atLValcySYZXg6RQv
- N2er+939m6h6akMSn+g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAwNiBTYWx0ZWRfXxZDe68X2cUm+
- lBQFOqykEeLpymfbS96lHJpppamtODwwe8A7N4jHln2l/kw0SkcyOnoGS4q7fKywMdknvXy3lTO
- n5IAzWE/5OjLaeroOd9GsP1nPVJbu88=
+ a=EUspDBNiAAAA:8 a=8AirrxEcAAAA:8 a=M0-FShWpiT1w59nLMbgA:9 a=QEXdDO2ut3YA:10
+ a=3WC7DwWrALyhR5TkjVHa:22 a=ST-jHhOKWsTCqRlWije3:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAwNiBTYWx0ZWRfX4GSwVB9CZXQ7
+ 1rzoWTj60aOdlxPgCXFUY25dyk9dOE4R0NoCzQVd6eUUqdrcquo0AmKfFLupg57rhnVVCmqqzrb
+ llFQ5n3DWKMe2a3U5KyIO7qAB9hMiyrol/xkAwsnGjU8mtn9BujDeW2H7J7wKmGMZW1oQQuSeOL
+ KcnEek/qdRve2ZPpVKASJHcRC6vtO0e9lr4H9WPjMr4yDv96pLC5xU9Pc/0h8L041QFgg2d2l9i
+ 1W2Bbk1LaV6Hp8+daE02WDtjKTUlSy7Vf65VZiYLcQn5kgrO4aoWOZotDX0ggs/3HSsGQx54WHu
+ KoTUkPhKWW65rPBEC9SYCKVm9G8Pli/MnVstHlJMjaleJQTnJkLQ61ZfETTXMNIExR01WhSLqKl
+ 94/YYxZ141kjrU/qFbMskwI9xETLsp3JaFqDJoNc9ORZs7gqH+bukqchuS+5A4EtwI9uG+pcDdk
+ xdLlNMExWsgruYTOZkQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAwNiBTYWx0ZWRfX0v5v+3FsG/Bo
+ +p21OwHz/0Kt8uzmLCqlpWRKsRH2Z724h6I2y5ki0PPw/Dq9+U45VGfpSnBVYnjV5Ux++z/jEac
+ Pmvp3Fa3kejwrZHZMdi+vhQFdgc0Xx0=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_06,2026-12-18_01,2025-10-01_01
@@ -175,95 +176,175 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190006
 
-The register initialization sequence differs slightly between root complex
-and endpoint mode. Add a .set_mode() op that records the endpoint-mode
-init tables to apply, and an optional per-config tbls_ep delta that is
-applied as a second qmp_configure() pass over the pll_common/txrxz/pcs
-blocks when the PHY was put into endpoint mode before power-on.
+Provide the endpoint-mode PLL, TXRXZ and PCS init table deltas for the
+Nord Gen5x16 PCIe multi-PHY and wire them up as tbls_ep so they are
+applied on top of the shared root-complex tables when the controller is
+operated in endpoint mode.
 
-Configs that do not provide tbls_ep are unaffected and continue to program
-only the root-complex tables.
+Add the QSERDES v6_40 COM register offsets (INTEGLOOP_GAIN0/1 for all
+three modes and CLK_FWD_CONFIG_2) used by these sequences.
 
 Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 ---
- drivers/phy/qualcomm/phy-qcom-qmp-pcie-multiphy.c | 26 +++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ drivers/phy/qualcomm/phy-qcom-qmp-pcie-multiphy.c  | 97 ++++++++++++++++++++++
+ .../qualcomm/phy-qcom-qmp-qserdes-com-pcie-v6_40.h |  7 ++
+ 2 files changed, 104 insertions(+)
 
 diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-pcie-multiphy.c b/drivers/phy/qualcomm/phy-qcom-qmp-pcie-multiphy.c
-index ccdb7748a9e1..72a4f1e5f10e 100644
+index 72a4f1e5f10e..27608ff640e9 100644
 --- a/drivers/phy/qualcomm/phy-qcom-qmp-pcie-multiphy.c
 +++ b/drivers/phy/qualcomm/phy-qcom-qmp-pcie-multiphy.c
-@@ -13,6 +13,7 @@
- #include <linux/mfd/syscon.h>
- #include <linux/module.h>
- #include <linux/of.h>
-+#include <linux/phy/pcie.h>
- #include <linux/phy/phy.h>
- #include <linux/platform_device.h>
- #include <linux/pm_domain.h>
-@@ -89,6 +90,7 @@ struct qmp_phy_cfg_tbls {
- struct qmp_phy_cfg {
- 	const struct qmp_pcie_offsets *offsets;
- 	const struct qmp_phy_cfg_tbls tbls;
-+	const struct qmp_phy_cfg_tbls *tbls_ep;
- 	const struct qmp_phy_init_tbl * const *pll_tbls;
- 	const int *pll_nums;
- 	bool port_split;
-@@ -121,6 +123,7 @@ struct qmp_pcie {
- 	struct reset_control_bulk_data *nocsr_resets;
- 	struct regulator_bulk_data *vregs;
- 	struct device **pd_devs;
-+	const struct qmp_phy_cfg_tbls *tbls_ep;
+@@ -653,6 +653,102 @@ static const struct qmp_phy_cfg_tbls nord_qmp_pcie_tbls = {
+ 	.port_split_post_cfg_num	= ARRAY_SIZE(nord_qmp_pcie_port_split_post_cfg_tbl),
  };
  
- struct qmp_pcie_multiphy {
-@@ -930,6 +933,7 @@ static void qmp_pcie_init_port_registers(struct qmp_pcie *qmp)
- 	const struct qmp_phy_cfg *cfg = qmp->cfg;
- 	const struct qmp_pcie_offsets *offs = cfg->offsets;
- 	const struct qmp_phy_cfg_tbls *tbls = &cfg->tbls;
-+	const struct qmp_phy_cfg_tbls *ep_tbls = qmp->tbls_ep;
- 	int i;
- 
- 	for (i = 0; i < cfg->num_regs; i++) {
-@@ -957,6 +961,15 @@ static void qmp_pcie_init_port_registers(struct qmp_pcie *qmp)
- 		qmp_configure(qmp->dev, port + offs->pcs_lanez,
- 			      tbls->pcs_lanez, tbls->pcs_lanez_num);
- 
-+		if (ep_tbls) {
-+			qmp_configure(qmp->dev, port + offs->pll,
-+				      ep_tbls->pll_common, ep_tbls->pll_common_num);
-+			qmp_configure(qmp->dev, port + offs->txrxz,
-+				      ep_tbls->txrxz, ep_tbls->txrxz_num);
-+			qmp_configure(qmp->dev, port + offs->pcs,
-+				      ep_tbls->pcs, ep_tbls->pcs_num);
-+		}
++static const struct qmp_phy_init_tbl nord_qmp_pcie_pll_ep_tbl[] = {
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_CLK_FWD_CONFIG_2, 0x28),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_CP_CTRL_MODE2, 0x28),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_PLL_RCTRL_MODE2, 0x0d),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_PLL_CCTRL_MODE2, 0x00),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_LOCK_CMP1_MODE2, 0xff),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_LOCK_CMP2_MODE2, 0x09),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_DEC_START_MODE2, 0x28),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_INTEGLOOP_GAIN0_MODE2, 0xfb),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_INTEGLOOP_GAIN1_MODE2, 0x03),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_BIN_VCOCAL_CMP_CODE1_MODE2, 0x87),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_BIN_VCOCAL_CMP_CODE2_MODE2, 0x17),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_CP_CTRL_MODE1, 0x28),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_PLL_RCTRL_MODE1, 0x0d),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_PLL_CCTRL_MODE1, 0x00),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_LOCK_CMP1_MODE1, 0xff),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_LOCK_CMP2_MODE1, 0x04),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_DEC_START_MODE1, 0x28),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_INTEGLOOP_GAIN0_MODE1, 0xfb),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_INTEGLOOP_GAIN1_MODE1, 0x03),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_BIN_VCOCAL_CMP_CODE1_MODE1, 0xc4),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_BIN_VCOCAL_CMP_CODE2_MODE1, 0x0b),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_CP_CTRL_MODE0, 0x28),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_PLL_RCTRL_MODE0, 0x0d),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_PLL_CCTRL_MODE0, 0x00),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_LOCK_CMP1_MODE0, 0x3f),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_LOCK_CMP2_MODE0, 0x01),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_DEC_START_MODE0, 0x19),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_INTEGLOOP_GAIN0_MODE0, 0xfb),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_INTEGLOOP_GAIN1_MODE0, 0x03),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_BIN_VCOCAL_CMP_CODE1_MODE0, 0xab),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_BG_TIMER, 0x06),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_SYS_CLK_CTRL, 0x07),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_PLL_IVCO, 0x0f),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_SYSCLK_EN_SEL, 0x00),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_PSM_CAL_EN, 0x01),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_COM_CMN_IETRIM, 0x1b),
++};
 +
- 		if (cfg->port_split)
- 			qmp_configure(qmp->dev, port + offs->txrxz,
- 				      tbls->port_split_post_cfg, tbls->port_split_post_cfg_num);
-@@ -1179,9 +1192,22 @@ static int qmp_pcie_disable(struct phy *phy)
- 	return qmp_pcie_exit(phy);
- }
- 
-+static int qmp_pcie_set_mode(struct phy *phy, enum phy_mode mode, int submode)
-+{
-+	struct qmp_pcie *qmp = phy_get_drvdata(phy);
++static const struct qmp_phy_init_tbl nord_qmp_pcie_txrxz_ep_tbl[] = {
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE2_B1, 0x30),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE2_B3, 0x60),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE2_B4, 0x2c),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE2_B7, 0x1d),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE3_B0, 0xde),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE3_B1, 0x35),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE3_B2, 0x38),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE3_B4, 0x2c),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE3_B5, 0xdd),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE3_B7, 0x23),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE4_B0, 0xed),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE4_B1, 0x68),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE4_B2, 0x6d),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE4_B3, 0x20),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE4_B4, 0x8c),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE4_B7, 0x06),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE_0_1_B1, 0x42),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_MODE_RATE_0_1_B4, 0x1a),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_LANE_MODE_4, 0x00),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_TOP_LDO_CODE_CTRL3, 0x83),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_CDR_CP_CUR_PLL_RATE3, 0x01),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_CDR_CP_CUR_PLL_RATE4, 0x02),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_CDR_IQTUNE_CTRL, 0x00),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_KP_CAL_LOWER_FREQ_DIFF_BND_RATE3, 0x15),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_KP_CAL_LOWER_FREQ_DIFF_BND_RATE4, 0x0a),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RX_IVCM_CAL_CTRL4, 0x03),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_CDR_LOOP_RCODE_FAST_RATE_0_1, 0x00),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_CDR_LOOP_RCODE_FAST_RATE4, 0x02),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_CDR_VCO_CTUNE_MEAS_CNT1_RATE2, 0x09),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_CDR_VCO_CTUNE_MEAS_CNT1_RATE3, 0x09),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_VGA_CAL_MAN_VAL_RATE4, 0x0a),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_KVCO_IDEAL_FREQ_DIFF1_RATE3, 0x2f),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_KVCO_INIT_RATE_2_3, 0x11),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_KVCO_INIT_RATE_4, 0x03),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_RESTRIM_VREF_SEL, 0x12),
++	QMP_PHY_INIT_CFG(QSERDES_PCIE_V6_40_TXRXZ_VTHRESH_CAL_MAN_VAL_RATE4, 0x45),
++};
 +
-+	if (mode != PHY_MODE_PCIE)
-+		return -EINVAL;
++static const struct qmp_phy_init_tbl nord_qmp_pcie_pcs_ep_tbl[] = {
++	QMP_PHY_INIT_CFG(QPHY_PCIE_V6_40_PCS_COM_POWER_STATE_CONFIG2, 0x34),
++	QMP_PHY_INIT_CFG(QPHY_PCIE_V6_40_PCS_COM_PCS_TX_RX_CONFIG5, 0x01),
++	QMP_PHY_INIT_CFG(QPHY_PCIE_V6_40_PCS_COM_PCS_TX_RX_CONFIG10, 0x00),
++	QMP_PHY_INIT_CFG(QPHY_PCIE_V6_40_PCS_COM_ALIGN_DETECT_CONFIG7, 0x30),
++	QMP_PHY_INIT_CFG(QPHY_PCIE_V6_40_PCS_COM_EQ_CONFIG2, 0xdc),
++	QMP_PHY_INIT_CFG(QPHY_PCIE_V6_40_PCS_COM_G345_EQ_CONFIG1, 0x07),
++};
 +
-+	qmp->tbls_ep = submode == PHY_MODE_PCIE_EP ? qmp->cfg->tbls_ep : NULL;
++static const struct qmp_phy_cfg_tbls nord_qmp_pcie_ep_tbls = {
++	.pll_common	= nord_qmp_pcie_pll_ep_tbl,
++	.pll_common_num	= ARRAY_SIZE(nord_qmp_pcie_pll_ep_tbl),
++	.txrxz		= nord_qmp_pcie_txrxz_ep_tbl,
++	.txrxz_num	= ARRAY_SIZE(nord_qmp_pcie_txrxz_ep_tbl),
++	.pcs		= nord_qmp_pcie_pcs_ep_tbl,
++	.pcs_num	= ARRAY_SIZE(nord_qmp_pcie_pcs_ep_tbl),
++};
 +
-+	return 0;
-+}
-+
- static const struct phy_ops qmp_pcie_phy_ops = {
- 	.power_on	= qmp_pcie_enable,
- 	.power_off	= qmp_pcie_disable,
-+	.set_mode	= qmp_pcie_set_mode,
- 	.owner		= THIS_MODULE,
+ static const struct qmp_phy_init_tbl * const nord_qmp_pcie_pll_a[] = {
+ 	nord_qmp_pcie_pll_a_ovl_tbl,
  };
+@@ -839,6 +935,7 @@ static const char * const nord_pciephy_port_d_pipeclk_l[] = { "pipe_d" };
+ static const struct qmp_phy_cfg nord_qmp_pcie_port_##_port##_cfg = {		\
+ 	.offsets		= &nord_pcie_offsets_v6_40,			\
+ 	.tbls			= nord_qmp_pcie_tbls,				\
++	.tbls_ep		= &nord_qmp_pcie_ep_tbls,			\
+ 	.pll_tbls		= nord_qmp_pcie_pll_##_port,			\
+ 	.pll_nums		= nord_qmp_pcie_pll_##_port##_nums,		\
+ 	.port_split		= _port_split,					\
+diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-qserdes-com-pcie-v6_40.h b/drivers/phy/qualcomm/phy-qcom-qmp-qserdes-com-pcie-v6_40.h
+index 0eeab0693e9b..3cc030625f25 100644
+--- a/drivers/phy/qualcomm/phy-qcom-qmp-qserdes-com-pcie-v6_40.h
++++ b/drivers/phy/qualcomm/phy-qcom-qmp-qserdes-com-pcie-v6_40.h
+@@ -8,6 +8,8 @@
  
+ #define QSERDES_PCIE_V6_40_COM_SSC_STEP_SIZE1_MODE1		0x000
+ #define QSERDES_PCIE_V6_40_COM_SSC_STEP_SIZE2_MODE1		0x004
++#define QSERDES_PCIE_V6_40_COM_INTEGLOOP_GAIN0_MODE1		0x040
++#define QSERDES_PCIE_V6_40_COM_INTEGLOOP_GAIN1_MODE1		0x044
+ #define QSERDES_PCIE_V6_40_COM_CLK_EP_DIV_MODE1			0x00c
+ #define QSERDES_PCIE_V6_40_COM_CP_CTRL_MODE1			0x010
+ #define QSERDES_PCIE_V6_40_COM_PLL_RCTRL_MODE1			0x014
+@@ -26,6 +28,8 @@
+ #define QSERDES_PCIE_V6_40_COM_BIN_VCOCAL_CMP_CODE2_MODE0	0x05c
+ #define QSERDES_PCIE_V6_40_COM_SSC_STEP_SIZE1_MODE0		0x060
+ #define QSERDES_PCIE_V6_40_COM_SSC_STEP_SIZE2_MODE0		0x064
++#define QSERDES_PCIE_V6_40_COM_INTEGLOOP_GAIN0_MODE0		0x0a0
++#define QSERDES_PCIE_V6_40_COM_INTEGLOOP_GAIN1_MODE0		0x0a4
+ #define QSERDES_PCIE_V6_40_COM_CLK_EP_DIV_MODE0			0x06c
+ #define QSERDES_PCIE_V6_40_COM_CP_CTRL_MODE0			0x070
+ #define QSERDES_PCIE_V6_40_COM_PLL_RCTRL_MODE0			0x074
+@@ -68,6 +72,8 @@
+ #define QSERDES_PCIE_V6_40_COM_CMN_CONFIG_2			0x22c
+ #define QSERDES_PCIE_V6_40_COM_SSC_STEP_SIZE1_MODE2		0x1cc
+ #define QSERDES_PCIE_V6_40_COM_SSC_STEP_SIZE2_MODE2		0x1d0
++#define QSERDES_PCIE_V6_40_COM_INTEGLOOP_GAIN0_MODE2		0x208
++#define QSERDES_PCIE_V6_40_COM_INTEGLOOP_GAIN1_MODE2		0x20c
+ #define QSERDES_PCIE_V6_40_COM_CP_CTRL_MODE2			0x1dc
+ #define QSERDES_PCIE_V6_40_COM_PLL_RCTRL_MODE2			0x1e0
+ #define QSERDES_PCIE_V6_40_COM_PLL_CCTRL_MODE2			0x1e4
+@@ -83,6 +89,7 @@
+ #define QSERDES_PCIE_V6_40_COM_DCC_CAL_3			0x2e0
+ #define QSERDES_PCIE_V6_40_COM_PSM_CAL_EN			0x2f0
+ #define QSERDES_PCIE_V6_40_COM_CLK_FWD_CONFIG_1			0x2f4
++#define QSERDES_PCIE_V6_40_COM_CLK_FWD_CONFIG_2			0x2f8
+ #define QSERDES_PCIE_V6_40_COM_IP_CTRL_AND_DP_SEL		0x2fc
+ #define QSERDES_PCIE_V6_40_COM_PLL_SPARE_FOR_ECO		0x2b8
+ #define QSERDES_PCIE_V6_40_COM_PLL_IVCO_MODE1			0x0f8
 
 -- 
 2.34.1
