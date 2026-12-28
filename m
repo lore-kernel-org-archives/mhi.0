@@ -1,79 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285653;
-	b=h065b+FS6JKgwPr5iJISwvr8NqVqxNvCPaGBiZQfo1BiAwku/z8P4mvRqka5m5cMxRHT
-	 4KCP4+QBchgyBqCi8rvRb4+Gm1kXTkaJSGeJ8ss8021o3PSpVCKAzIi+KGmpEd2iONIci
-	 wFaqvq6mpTSTYHmWSW5tIAWuef7QMKSjJe7ddCCPigsQ71yzsyjr1h20esBSdBJC0LRaJ
-	 yjIN+aducbahNNeIR6t6UYljxAbtfHLv+857AZ6B16UamCv9/sPCFA2Hxlu10oSbbNi+n
-	 9XFAmIsR0Ow6BnVUEYmKjJZNg3zW+ni6GZUNLdGaCSO4j/log6U0+cTSqzRLH1U7eUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285653;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/s0t40xkNNFH1v3z/ehUTukI/WzshFSL54lZLo2WiCI=;
-	b=KLvr5Lepu5GfzC1Uj5dKFOZoUjPJJL+DyYWsQ0abo6qb/T+7WzKbSZfBvB8hCD3AnxDM
-	 eDiw7ck1FqCaRE6OUx6LD87orgM+2iCPTcVOLPuWSWStyEdTDf92E+NFh2C+65yrJ7fD4
-	 RyywOEMKUjVLC6dReTRu9PoXSQVLWSz9rxz8zZBbHOglH5WjynOoFqppRVN9jDCu10W2a
-	 cFquEM61RJXiFA6gPuoSqLHMl8hCP4yWX1+649wLbPDLv3JMdA+rUM9MGZNSW3ZlCbWzX
-	 aEnECajT46N8Dd6A6IKW+mcai88X5DwQaBCnN7mzIdXkMm1DnxkXmm9nsjf1Wmitzow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oF+g9vD2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 681E5606A322;
-	Sat, 26 Dec 2026 11:47:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oF+g9vD2
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285653;
-	b=lbLlQRf5qWOSzzLYf6jd35u5cE2sDt/TR4W0VJ2BSiIgP+6VNe2yn1TjsAkk/ZeJXHR6
-	 5zImXzGtZszcDhYQY0iwcrNsiEsaHFZCN5hUqfxk+ftejoE0Oj73G+8V7XEp9N9iLD8n9
-	 AxgPMq5my7lWXPqMi7HkDRn/3059bZtadw3acT6ZezUHpZBIXQtmMBi7KSRgYyiIv8F7U
-	 La24SlZQiFMd1RnQeD/cCHyp4f0o0IrAmqoAPGFoCKPmVzTOZWCUdfzvbgEF24Hbe9JPF
-	 bNXOn/5qqIeX71o8v4cVVKRibUcM6Aa534ytiruOIGsD30QD3WRM6WGyUODZPfw+f8A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285653;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/s0t40xkNNFH1v3z/ehUTukI/WzshFSL54lZLo2WiCI=;
-	b=NnK7SZGlYo39+hOF5OipNddGqu7vGati9XFLHo2Ts/BoF3vcD9rtL48fgbmfjgkpHQeP
-	 s5PnEl+hMHVzYk8VhNecCELZ1qQp71F9bCK4dgq4DiaScmyT0Lb3B7pISzLShdOy9PBar
-	 CI8HV3cWvmsgeUg1uh/3NFSEaijwnVJJ3GENjDLcxUwQ+hQMc+n52IeyuOXLFIKgHcaLK
-	 ML17T4PTs1aZh7piX+c5EAOhJ1FpxttV9yZkIDdv2RPUT7zMm2Pe6qvIbeBmUCIB19m1u
-	 Oae8hyNhfKkK6QsiInQRBKijgNvUwknVw/PeOR5A22NPBTSsePEMAaxuTGvZdVgp06A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798422839;
+	b=dXcUR0ypdVGimVSsdMVCkMdzUGk73qwebUSLwRiHUQWm220iXe0L1pd2/2GDKe1P4zRb
+	 T9f0nK0P2dYXEj80R188kCCnxIc32U7+jgVHkE/WTa5mt3wOZHXZt2BC9N94du6jooC/8
+	 xR1SqcAPmueoaaGoJc4upaLO4rBpn1/0bPiKPghh8OVhA1KJ7AjMGSPn4nHPWQ6DM6Wgc
+	 m7Sr6LNXsL7o243t25N9ZHwHrzDt3weiic+cjY7fLDCqnLHim8CB+QYYKB2dtI2yo9vGa
+	 RnUkJuXNPF/7ILThlg0WpvYdBtQGaoQvL+MJfBLk6R7nnWt3Wndt2P2ZB1Dt1RVeCNg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798422839;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:From:To:
+	 Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:X-NTES-SC:
+	 Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
+	 X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=/HfMZ+YJ+GyAZtu54sYi0DezsCtlwlDCX2wy2h9p0tQ=;
+	b=nHrTGL3fskN5Hd5vjsHaJSyR2c+gV7f603eAsldTbd83YUH2+3Gb+7VnL3JH6dMyslYz
+	 /CNMnBCIjjAc5MplyeFRYhWzgBBFB2niCDTGWtaalLfyLpSJXEyr1LsrtPh9Hp74WWV0W
+	 98pk3gljDKEiYnfKDXeSdYLTWa3+0u0aLqHVTt76bb5LHBOE1jF2o2x/ME0W/HLSk6yg+
+	 2wnzeX9XAodX1/jagAJxdjgtclZDBs9tA2EUAJz+HuqocrVjBmP3pVrpHqvcjuiqywGrh
+	 XwT2nxOgeB2jgXORPPgQsaaZ7cLYUj/9p8l4GsSadbKJQPavgAFz3sByZnhMbVQCUSQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fnCUXZLe;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9F9DB1F008B4;
-	Sat, 26 Dec 2026 11:47:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285653;
-	bh=/s0t40xkNNFH1v3z/ehUTukI/WzshFSL54lZLo2WiCI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oF+g9vD2UuFCtuqp5l5n5A7FYn15/C1+2iKF6FKFPmrizP+ovJ8xV4vxVMFAmyKvm
-	 D2CJpPRyZHrvWGS9oZCSs+Q1/sV8XaPKlFcmYTrDSyJjQUtzmiVy4nkWk/6lZcNPZx
-	 dWpZHdteBa+1SXSMmeuQkewoVDStNZeYwEtKNNencDBu6WgH3sNOvPxAq6n+mLYEHw
-	 cwKzoDV+Jh1l23Crx7leeHSo47CT/F6S8OfEOxo0G9TYyn6Ay7PgtcCoRVfutFVQ4L
-	 8FblEUWB9oO87pgvbxINH70yj1VroM+DYCSqJdr1NDeIUtw2P6qX20R9akYCU+Y/pX
-	 lpfvQBEpaZaMw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2681457C11;
-	Sat, 26 Dec 2026 11:47:32 +0000 (UTC)
-From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:47:33 +0000
-Subject: [PATCH 3/3] bus: mhi: pci_generic: Validate CHDBOFF before writing
- EDL doorbell
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7C9606A31F
+	for <mhi@lists.linux.dev>; Mon, 28 Dec 2026 01:53:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A7C9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fnCUXZLe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+	Message-ID; bh=/HfMZ+YJ+GyAZtu54sYi0DezsCtlwlDCX2wy2h9p0tQ=; b=f
+	nCUXZLem43ddY6qP4whVB2ulGuYSv61IXJ3kRPUOIjv+yiU0wXPGoi79jmhSeypw
+	KkO45FreAugerQ8OJyzmg5sr62iqxLM+tPAw06NLYMTEsftUALso5QwZDx2Pg8qn
+	O9zn/OqdSD8wRKXH65+EkL40hzaROQAa3fzdi3dNsE=
+Received: from slark_xiao$163.com (
+ [2408:8459:3830:d47d:41cc:7e2f:ab38:9a1d] ) by ajax-webmail-wmsvr-40-120
+ (Coremail) ; Mon, 28 Dec 2026 09:53:40 +0800 (CST)
+Date: Mon, 28 Dec 2026 09:53:40 +0800 (CST)
+From: "Slark Xiao" <slark_xiao@163.com>
+To: "Manivannan Sadhasivam" <mani@kernel.org>
+Cc: "HyeongJun An" <sammiee5311@gmail.com>, jeff.hugo@oss.qualcomm.com,
+	mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+	linux-pci@vger.kernel.org
+Subject: Re:Re: bus: mhi: host: pci_generic: DW5930e does not come back from
+ D3cold on a Latitude 9420
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
+In-Reply-To: <aywAGJrkVI_vtGcq@debian>
+References: <20261106141605.2918662-1-sammiee5311@gmail.com>
+ <axafv71RtE4Yt4Aq@debian> <20261213024124.3949740-1-sammiee5311@gmail.com>
+ <aywAGJrkVI_vtGcq@debian>
+X-NTES-SC: AL_Qu2SCviZvUAp5iaeYukckk4WhuY7WcOyuPkg2YZSc/MEpybhxw0GZnh4En3k8fK0LDqKjz6PThZI8s1jRoN/l5o3XClWzPs56BaaSlTjNA==
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -83,79 +70,52 @@ List-Unsubscribe: <mailto:mhi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mhi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-bus-mhi-host-bounds-v1-3-d08d61eb9237@gmail.com>
-References: <20261226-bus-mhi-host-bounds-v1-0-d08d61eb9237@gmail.com>
-In-Reply-To: <20261226-bus-mhi-host-bounds-v1-0-d08d61eb9237@gmail.com>
-To: mani@kernel.org
-Cc: linux-kernel@vger.kernel.org, jeff.hugo@oss.qualcomm.com, 
- linux-arm-msm@vger.kernel.org, mhi@lists.linux.dev
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285650; l=1977;
- i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=HW44sfBiZZ1QvhPF9r/3gdX/JlbETzFh6DaFVuH//H8=;
- b=vkLSmnm/9jkO+djubTu6KfOS2ZqfWnPTsMsMQCHRsgN5nOaeFNudP3PMQVSsPWVoQD+FX7VrR
- oADjPqkssaqDnLL1sEpFxQVKqXbDN6hNXBVyWjEZFfZhtFcJnGCvNdm
-X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
- pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
-X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
- auth_id=1914
-X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
+Message-ID: <4335362c.1572.1a2ba5a7744.Coremail.slark_xiao@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:eCgvCgDnj+EkwTFrWZqLAA--.23390W
+X-CM-SenderInfo: xvod2y5b0lt0i6rwjhhfrp/xtbC6ASgBWsxwSR6dwAA37
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-
-mhi_pci_generic_edl_trigger() is reachable from userspace via the
-trigger_edl sysfs attribute on devices setting .edl_trigger = true. It
-reads CHDBOFF via mhi_get_channel_doorbell_offset() (which performs no
-bounds checking; mhi_pci_read_reg() unconditionally returns 0) and then
-writes two 32-bit values at base + val + (8 * MHI_EDL_DB) (+4 and +0).
-
-If the device is inaccessible (e.g. link-down, D3cold, Unsupported
-Request returning 0xffffffff) or reports a bogus CHDBOFF, edl_db points
-outside the mapped MMIO region and the writes fault or corrupt adjacent
-mappings.
-
-Validate that 8 * (MHI_EDL_DB + 1) bytes starting at val fit within
-mhi_cntrl->reg_len using an overflow/underflow-safe check, returning
--ERANGE via the existing err_get_chdb cleanup path otherwise.
-
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
----
- drivers/bus/mhi/host/pci_generic.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
-index ca9ef4a..3f09315 100644
---- a/drivers/bus/mhi/host/pci_generic.c
-+++ b/drivers/bus/mhi/host/pci_generic.c
-@@ -1348,6 +1348,7 @@ static void health_check(struct timer_list *t)
- 
- static int mhi_pci_generic_edl_trigger(struct mhi_controller *mhi_cntrl)
- {
-+	const size_t db_size = 8UL * (MHI_EDL_DB + 1);
- 	void __iomem *base = mhi_cntrl->regs;
- 	void __iomem *edl_db;
- 	int ret;
-@@ -1366,6 +1367,15 @@ static int mhi_pci_generic_edl_trigger(struct mhi_controller *mhi_cntrl)
- 	if (ret)
- 		goto err_get_chdb;
- 
-+	if (db_size > mhi_cntrl->reg_len ||
-+	    val > mhi_cntrl->reg_len - db_size) {
-+		dev_err(mhi_cntrl->cntrl_dev,
-+			"CHDB offset: 0x%x out of range (size: 0x%zx, reg_len: 0x%zx)\n",
-+			val, db_size, mhi_cntrl->reg_len);
-+		ret = -ERANGE;
-+		goto err_get_chdb;
-+	}
-+
- 	edl_db = base + val + (8 * MHI_EDL_DB);
- 
- 	mhi_cntrl->write_reg(mhi_cntrl, edl_db + 4, upper_32_bits(MHI_EDL_COOKIE));
-
--- 
-2.98.0
-
-
+CgpBdCAyMDI2LTEyLTI0IDAxOjA5OjA2LCAiTWFuaXZhbm5hbiBTYWRoYXNpdmFtIiA8bWFuaUBr
+ZXJuZWwub3JnPiB3cm90ZToKPk9uIFN1biwgRGVjIDEzLCAyMDI2IGF0IDExOjQxOjI0QU0gKzA5
+MDAsIEh5ZW9uZ0p1biBBbiB3cm90ZToKPj4gSGkgTWFuaSwKPj4gCj4+IE9uIE1vbiwgRGVjIDA3
+LCAyMDI2IGF0IDEyOjA3OjI3UE0gKzAwMDAsIE1hbml2YW5uYW4gU2FkaGFzaXZhbSB3cm90ZToK
+Pj4gPiAyZjRkZGYyYmQxYmEgQUNQSTogc2NhbjogU3RvcCBjYWxsaW5nIGFjcGlfYnVzX2luaXRf
+cG93ZXIoKSBlYXJseQo+PiA+IDU2MzZlZWJiN2JiMSBBQ1BJOiBQTTogRHJvcCBwYXJlbnQgc3Rh
+dGUgdXBkYXRlIGZyb20gYWNwaV9kZXZpY2VfZ2V0X3Bvd2VyKCkKPj4gPgo+PiA+IFRyeSByZXZl
+cnRpbmcgdGhlbSBzZXBhcmF0ZWx5IGFuZCBzZWUgaWYgaXQgaGVscHMuIElmIG5vdCwgdGhlbiBJ
+J2Qgc3VnZ2VzdAo+PiA+IHJ1bm5pbmcgZ2l0IGJpc2VjdCB0byBmaW5kIHRoZSByZWFsIGN1bHBy
+aXQuCj4+IAo+PiBUaGFua3MgZm9yIHRoZSBwb2ludGVycy4gSSB0cmllZCBib3RoIG9uIHY3LjQt
+cmM2LiBSZXZlcnRpbmcKPj4gMmY0ZGRmMmJkMWJhICh0b2dldGhlciB3aXRoIGl0cyBmaXggYjkx
+YWQzOWYyOWNlLCB3aGljaCBjb25mbGljdHMKPj4gb3RoZXJ3aXNlKSBvciA1NjM2ZWViYjdiYjEg
+ZG9lcyBub3QgY2hhbmdlIGFueXRoaW5nLiBUaGUgZmlyc3QgcmVzdW1lCj4+IHN0aWxsIGZhaWxz
+IHdpdGggLTIyLCBhbmQgdGhlIGxvb3AgcmVwZWF0cyBhYm91dCBldmVyeSA1OCBzZWNvbmRzLgo+
+PiAKPj4gSSB0aGVuIGxvb2tlZCBmb3IgYSBnb29kIGtlcm5lbCB0byBzdGFydCBhIGJpc2VjdCBm
+cm9tLCBhbmQgZm91bmQgbm9uZS4KPj4gTWFpbmxpbmUgNi4xLjE5MywgNi42LjE2NCBhbmQgNi4x
+Mi4xMjEgZmFpbCB0b28uIE9uIHRoZXNlIGtlcm5lbHMgdGhlCj4+IGZpcnN0IHJlc3VtZSBmcm9t
+IEQzY29sZCBhZnRlciBib290IHdvcmtzLCBhbmQgdGhlIHNlY29uZCBvbmUgZmFpbHMuCj4+IEl0
+IHN0YXJ0cyB3aXRoIHRoZSBzYW1lICJVbmFibGUgdG8gY2hhbmdlIHBvd2VyIHN0YXRlIGZyb20g
+RDNjb2xkIHRvCj4+IEQwLCBkZXZpY2UgaW5hY2Nlc3NpYmxlIiwgYW5kIGFib3V0IDIwIHNlY29u
+ZHMgbGF0ZXI6Cj4+IApIaSwKSSBoYXZlIHRvIGNvbW1lbnQgaGVyZTogdGhpcyBpc3N1ZSBjb21l
+cyBmcm9tIHRoZSBCSU9TIHNldHRpbmdzLgpXZSBnb3Qgc2FtZSBpc3N1ZSBvbiBEVzU5MzJlIGFu
+ZCBEVzU5MzRlLgpUaGUgcm9vdCBjYXVzZSBpcyB0aGUgQklPUyBkaWRuJ3QgY29ycmVjdGx5IGhh
+bmRsZSB0aGUgUEVXQUtFIHNpZ25hbApkdXJpbmcgdGhlIHdha2UgdXAuCgpDYW4gSSBmaW5kIG91
+dCBpZiB0aGlzIG1vZGVsKExhdGl0dWRlIDk0MjApIGhhcyBvZmZpY2lhbGx5IHN0YXRlZCBzdXBw
+b3J0CmZvciBMaW51eD8gQWxzbywgaXMgdGhpcyBwbGF0Zm9ybSBjdXJyZW50bHkgYXQgdGhlIGVu
+ZCBvZiBpdHMgbGlmZSAoRU9MKT8KCklmIHllcywgeW91IGNhbiByZXF1ZXN0IERFTEwgdG8gZG8g
+YSBCSU9TIHVwZGF0ZS4gT3IgeW91IGNhbiB0cnkgdG8gZGlzYWJsZQptMyBieSBhZGRpbmcgbm9f
+bTMuCgpUaGFua3MKCj4+ICAgbWhpIG1oaTA6IERpZCBub3QgZW50ZXIgTTAgc3RhdGUsIE1ISSBz
+dGF0ZTogTTMsIFBNIHN0YXRlOiBNMy0+TTAKPj4gICBtaGktcGNpLWdlbmVyaWMgMDAwMDphNTow
+MC4wOiBmYWlsZWQgdG8gcmVzdW1lIGRldmljZTogLTUKPj4gCj4+IFRoZSByZWNvdmVyeSB0aGVu
+IGJyaW5ncyB0aGUgbW9kZW0gYmFjaywgaXQgcnVudGltZSBzdXNwZW5kcyBhZ2FpbiwKPj4gYW5k
+IHRoZSBmYWlsdXJlIHJlcGVhdHMgYWJvdXQgZXZlcnkgODAgc2Vjb25kcy4KPj4gCj4+IFRoZSA2
+LjEga2VybmVsIHJ1bnMgd2l0aG91dCBETUEgcmVtYXBwaW5nIGFuZCBsb2dzIG5vIERNQVIgZmF1
+bHRzLCBidXQKPj4gaXQgZmFpbHMgdGhlIHNhbWUgd2F5LiBTbyB0aGUgRE1BUiBmYXVsdHMgbG9v
+ayBsaWtlIGEgcmVzdWx0IG9mIHRoZQo+PiBmYWlsdXJlLCBub3QgaXRzIGNhdXNlLgo+PiAKPj4g
+U28gdGhpcyBkb2VzIG5vdCBsb29rIGxpa2UgYSByZWdyZXNzaW9uLiBJdCBsb29rcyBsaWtlIHRo
+ZSBtb2RlbSBkb2VzCj4+IG5vdCBmdWxseSBjb21lIGJhY2sgZnJvbSBEM2NvbGQgb24gdGhpcyBt
+YWNoaW5lLCBhcyB5b3Ugc2FpZC4gSSB3aWxsCj4+IHRha2UgaXQgdG8gdGhlIFBDSSBhbmQgQUNQ
+SSBzaWRlIG5leHQsIHVubGVzcyB5b3Ugd291bGQgbGlrZSBtZSB0byB0cnkKPj4gc29tZXRoaW5n
+IG9uIHRoZSBNSEkgc2lkZSBmaXJzdC4KPj4gCj4KPlNvcnJ5LCBNSEkgaXMgaG9wZWxlc3MgaGVy
+ZS4KPgo+LSBNYW5pCj4KPi0tIAo+4K6u4K6j4K6/4K614K6j4K+N4K6j4K6p4K+NIOCumuCupOCu
+vuCumuCuv+CuteCuruCvjQo=
