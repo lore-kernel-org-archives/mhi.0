@@ -1,66 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798422839;
-	b=dXcUR0ypdVGimVSsdMVCkMdzUGk73qwebUSLwRiHUQWm220iXe0L1pd2/2GDKe1P4zRb
-	 T9f0nK0P2dYXEj80R188kCCnxIc32U7+jgVHkE/WTa5mt3wOZHXZt2BC9N94du6jooC/8
-	 xR1SqcAPmueoaaGoJc4upaLO4rBpn1/0bPiKPghh8OVhA1KJ7AjMGSPn4nHPWQ6DM6Wgc
-	 m7Sr6LNXsL7o243t25N9ZHwHrzDt3weiic+cjY7fLDCqnLHim8CB+QYYKB2dtI2yo9vGa
-	 RnUkJuXNPF/7ILThlg0WpvYdBtQGaoQvL+MJfBLk6R7nnWt3Wndt2P2ZB1Dt1RVeCNg==
+	t=1798552325;
+	b=u4WyuNK2X8iCNveLNQg5bLKBCHrLwcPXXnnA72Vp5XcXNCvApckHxdbgV04LX/Iebwca
+	 jJH47eBPhnMux9AvbX9SC+gucbeDiWYfBsn/YIqOCNFvMuHFo0u3+tjLwPwHEvcdPmtDD
+	 msH3D0JFgEwUIm2Y8HQ9XAS0pu79MXF8BLLS3qY0pexDLINXQ4OIGJzxnwb1PKP8D5N8R
+	 xqKLEehc4WevUTR8QW8/ZFmuC6A84QHc7YbdjaVWghji7irfmHxlC7Z4zPl5csO39EKF4
+	 0EHtsoxVfQAmCDaLVYcklhlz+Fyd764dIskiXDXc4VGGoyow9Q/7tdCfOh2m7QqRi5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798422839;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:From:To:
-	 Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:X-NTES-SC:
-	 Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
-	 X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=/HfMZ+YJ+GyAZtu54sYi0DezsCtlwlDCX2wy2h9p0tQ=;
-	b=nHrTGL3fskN5Hd5vjsHaJSyR2c+gV7f603eAsldTbd83YUH2+3Gb+7VnL3JH6dMyslYz
-	 /CNMnBCIjjAc5MplyeFRYhWzgBBFB2niCDTGWtaalLfyLpSJXEyr1LsrtPh9Hp74WWV0W
-	 98pk3gljDKEiYnfKDXeSdYLTWa3+0u0aLqHVTt76bb5LHBOE1jF2o2x/ME0W/HLSk6yg+
-	 2wnzeX9XAodX1/jagAJxdjgtclZDBs9tA2EUAJz+HuqocrVjBmP3pVrpHqvcjuiqywGrh
-	 XwT2nxOgeB2jgXORPPgQsaaZ7cLYUj/9p8l4GsSadbKJQPavgAFz3sByZnhMbVQCUSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798552325;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=6H6hue+2OOeL+wePcB9eFopdTCLl3O5cQMIecVpCSjY=;
+	b=Q13EbGUMmLia/rqLWCFoBwY28rr0GVqO8lxPR9fLGtvr/qvS7+OHaW1XpwdMoggQAvls
+	 4KUgptOahvNB5vtJ3bCPeuSjk9txwgWwLyQPGzRybz4WhIWnvuGnsPcnoNx4olIq5j0Ka
+	 m+aEOlk8TYWsLaZsvS/l3ysmBz7vg/gHLyfLhlPNcak2Q1F8PtcXz5HYUWRjyO/R/Clkc
+	 i65jPC76qYRkGjT5gMfzOftvokcjtF5TdykT5TAliWdU0Q3exWjZ2SqZrPfm7RFAIADi6
+	 WaFjtNasOdqimcjhPy/6z9m67+nqiz1aT9okoDnSCUukmgXELio33prU/lFzQhlt2Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fnCUXZLe;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XB2JQPcC;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7C9606A31F
-	for <mhi@lists.linux.dev>; Mon, 28 Dec 2026 01:53:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A7C9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA4A606A335
+	for <mhi@lists.linux.dev>; Tue, 29 Dec 2026 13:52:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBA4A606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fnCUXZLe
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XB2JQPcC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=/HfMZ+YJ+GyAZtu54sYi0DezsCtlwlDCX2wy2h9p0tQ=; b=f
-	nCUXZLem43ddY6qP4whVB2ulGuYSv61IXJ3kRPUOIjv+yiU0wXPGoi79jmhSeypw
-	KkO45FreAugerQ8OJyzmg5sr62iqxLM+tPAw06NLYMTEsftUALso5QwZDx2Pg8qn
-	O9zn/OqdSD8wRKXH65+EkL40hzaROQAa3fzdi3dNsE=
-Received: from slark_xiao$163.com (
- [2408:8459:3830:d47d:41cc:7e2f:ab38:9a1d] ) by ajax-webmail-wmsvr-40-120
- (Coremail) ; Mon, 28 Dec 2026 09:53:40 +0800 (CST)
-Date: Mon, 28 Dec 2026 09:53:40 +0800 (CST)
-From: "Slark Xiao" <slark_xiao@163.com>
-To: "Manivannan Sadhasivam" <mani@kernel.org>
-Cc: "HyeongJun An" <sammiee5311@gmail.com>, jeff.hugo@oss.qualcomm.com,
-	mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-	linux-pci@vger.kernel.org
-Subject: Re:Re: bus: mhi: host: pci_generic: DW5930e does not come back from
- D3cold on a Latitude 9420
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
-In-Reply-To: <aywAGJrkVI_vtGcq@debian>
-References: <20261106141605.2918662-1-sammiee5311@gmail.com>
- <axafv71RtE4Yt4Aq@debian> <20261213024124.3949740-1-sammiee5311@gmail.com>
- <aywAGJrkVI_vtGcq@debian>
-X-NTES-SC: AL_Qu2SCviZvUAp5iaeYukckk4WhuY7WcOyuPkg2YZSc/MEpybhxw0GZnh4En3k8fK0LDqKjz6PThZI8s1jRoN/l5o3XClWzPs56BaaSlTjNA==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=6H
+	6hue+2OOeL+wePcB9eFopdTCLl3O5cQMIecVpCSjY=; b=XB2JQPcCZpGRyFDITA
+	DZV11mwMcruX5SN/s2uVYcregD8a42KZouRbjg9COkCzd/8lgPOf5apL3q9sIlL+
+	vL0bwWeV2FrmBrknvfDm0ZFiIqKU04TRXIitT9dOMLogSHJiTXaBAgPhcNcuSeHb
+	G9ZToeuPGGviJ5urQ8q7an2To=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3f+bwujNrre9FRg--.51453S2;
+	Tue, 29 Dec 2026 21:51:49 +0800 (CST)
+From: Hongxing Xu <xing1989093@163.com>
+To: loic.poulain@oss.qualcomm.com
+Cc: mhi@lists.linux.dev,
+	jeff.hugo@oss.qualcomm.com,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] bus: mhi: host: pci_generic: Add ACPI reset support
+Date: Tue, 29 Dec 2026 21:49:53 +0800
+Message-Id: <20261229134953.1162-1-xing1989093@163.com>
+X-Mailer: git-send-email 2.40.0.windows.1
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -70,52 +62,145 @@ List-Unsubscribe: <mailto:mhi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mhi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <4335362c.1572.1a2ba5a7744.Coremail.slark_xiao@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:eCgvCgDnj+EkwTFrWZqLAA--.23390W
-X-CM-SenderInfo: xvod2y5b0lt0i6rwjhhfrp/xtbC6ASgBWsxwSR6dwAA37
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3f+bwujNrre9FRg--.51453S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuF18Gr17Ary7Wr43JF4xJFb_yoWrKr4kpF
+	s09F43JrZ5Gr17CFsxAw10yr1rZrsYvryUKFZ7Cw1UKwsIgryqqFWqkrn0qF48urZ7Way5
+	AF4UJryDWF4qyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jw5rcUUUUU=
+X-CM-SenderInfo: 50lqwiqzyzimqt6rljoofrz/xtbC4BWTUGszuvX3tQAA3j
 
-CgpBdCAyMDI2LTEyLTI0IDAxOjA5OjA2LCAiTWFuaXZhbm5hbiBTYWRoYXNpdmFtIiA8bWFuaUBr
-ZXJuZWwub3JnPiB3cm90ZToKPk9uIFN1biwgRGVjIDEzLCAyMDI2IGF0IDExOjQxOjI0QU0gKzA5
-MDAsIEh5ZW9uZ0p1biBBbiB3cm90ZToKPj4gSGkgTWFuaSwKPj4gCj4+IE9uIE1vbiwgRGVjIDA3
-LCAyMDI2IGF0IDEyOjA3OjI3UE0gKzAwMDAsIE1hbml2YW5uYW4gU2FkaGFzaXZhbSB3cm90ZToK
-Pj4gPiAyZjRkZGYyYmQxYmEgQUNQSTogc2NhbjogU3RvcCBjYWxsaW5nIGFjcGlfYnVzX2luaXRf
-cG93ZXIoKSBlYXJseQo+PiA+IDU2MzZlZWJiN2JiMSBBQ1BJOiBQTTogRHJvcCBwYXJlbnQgc3Rh
-dGUgdXBkYXRlIGZyb20gYWNwaV9kZXZpY2VfZ2V0X3Bvd2VyKCkKPj4gPgo+PiA+IFRyeSByZXZl
-cnRpbmcgdGhlbSBzZXBhcmF0ZWx5IGFuZCBzZWUgaWYgaXQgaGVscHMuIElmIG5vdCwgdGhlbiBJ
-J2Qgc3VnZ2VzdAo+PiA+IHJ1bm5pbmcgZ2l0IGJpc2VjdCB0byBmaW5kIHRoZSByZWFsIGN1bHBy
-aXQuCj4+IAo+PiBUaGFua3MgZm9yIHRoZSBwb2ludGVycy4gSSB0cmllZCBib3RoIG9uIHY3LjQt
-cmM2LiBSZXZlcnRpbmcKPj4gMmY0ZGRmMmJkMWJhICh0b2dldGhlciB3aXRoIGl0cyBmaXggYjkx
-YWQzOWYyOWNlLCB3aGljaCBjb25mbGljdHMKPj4gb3RoZXJ3aXNlKSBvciA1NjM2ZWViYjdiYjEg
-ZG9lcyBub3QgY2hhbmdlIGFueXRoaW5nLiBUaGUgZmlyc3QgcmVzdW1lCj4+IHN0aWxsIGZhaWxz
-IHdpdGggLTIyLCBhbmQgdGhlIGxvb3AgcmVwZWF0cyBhYm91dCBldmVyeSA1OCBzZWNvbmRzLgo+
-PiAKPj4gSSB0aGVuIGxvb2tlZCBmb3IgYSBnb29kIGtlcm5lbCB0byBzdGFydCBhIGJpc2VjdCBm
-cm9tLCBhbmQgZm91bmQgbm9uZS4KPj4gTWFpbmxpbmUgNi4xLjE5MywgNi42LjE2NCBhbmQgNi4x
-Mi4xMjEgZmFpbCB0b28uIE9uIHRoZXNlIGtlcm5lbHMgdGhlCj4+IGZpcnN0IHJlc3VtZSBmcm9t
-IEQzY29sZCBhZnRlciBib290IHdvcmtzLCBhbmQgdGhlIHNlY29uZCBvbmUgZmFpbHMuCj4+IEl0
-IHN0YXJ0cyB3aXRoIHRoZSBzYW1lICJVbmFibGUgdG8gY2hhbmdlIHBvd2VyIHN0YXRlIGZyb20g
-RDNjb2xkIHRvCj4+IEQwLCBkZXZpY2UgaW5hY2Nlc3NpYmxlIiwgYW5kIGFib3V0IDIwIHNlY29u
-ZHMgbGF0ZXI6Cj4+IApIaSwKSSBoYXZlIHRvIGNvbW1lbnQgaGVyZTogdGhpcyBpc3N1ZSBjb21l
-cyBmcm9tIHRoZSBCSU9TIHNldHRpbmdzLgpXZSBnb3Qgc2FtZSBpc3N1ZSBvbiBEVzU5MzJlIGFu
-ZCBEVzU5MzRlLgpUaGUgcm9vdCBjYXVzZSBpcyB0aGUgQklPUyBkaWRuJ3QgY29ycmVjdGx5IGhh
-bmRsZSB0aGUgUEVXQUtFIHNpZ25hbApkdXJpbmcgdGhlIHdha2UgdXAuCgpDYW4gSSBmaW5kIG91
-dCBpZiB0aGlzIG1vZGVsKExhdGl0dWRlIDk0MjApIGhhcyBvZmZpY2lhbGx5IHN0YXRlZCBzdXBw
-b3J0CmZvciBMaW51eD8gQWxzbywgaXMgdGhpcyBwbGF0Zm9ybSBjdXJyZW50bHkgYXQgdGhlIGVu
-ZCBvZiBpdHMgbGlmZSAoRU9MKT8KCklmIHllcywgeW91IGNhbiByZXF1ZXN0IERFTEwgdG8gZG8g
-YSBCSU9TIHVwZGF0ZS4gT3IgeW91IGNhbiB0cnkgdG8gZGlzYWJsZQptMyBieSBhZGRpbmcgbm9f
-bTMuCgpUaGFua3MKCj4+ICAgbWhpIG1oaTA6IERpZCBub3QgZW50ZXIgTTAgc3RhdGUsIE1ISSBz
-dGF0ZTogTTMsIFBNIHN0YXRlOiBNMy0+TTAKPj4gICBtaGktcGNpLWdlbmVyaWMgMDAwMDphNTow
-MC4wOiBmYWlsZWQgdG8gcmVzdW1lIGRldmljZTogLTUKPj4gCj4+IFRoZSByZWNvdmVyeSB0aGVu
-IGJyaW5ncyB0aGUgbW9kZW0gYmFjaywgaXQgcnVudGltZSBzdXNwZW5kcyBhZ2FpbiwKPj4gYW5k
-IHRoZSBmYWlsdXJlIHJlcGVhdHMgYWJvdXQgZXZlcnkgODAgc2Vjb25kcy4KPj4gCj4+IFRoZSA2
-LjEga2VybmVsIHJ1bnMgd2l0aG91dCBETUEgcmVtYXBwaW5nIGFuZCBsb2dzIG5vIERNQVIgZmF1
-bHRzLCBidXQKPj4gaXQgZmFpbHMgdGhlIHNhbWUgd2F5LiBTbyB0aGUgRE1BUiBmYXVsdHMgbG9v
-ayBsaWtlIGEgcmVzdWx0IG9mIHRoZQo+PiBmYWlsdXJlLCBub3QgaXRzIGNhdXNlLgo+PiAKPj4g
-U28gdGhpcyBkb2VzIG5vdCBsb29rIGxpa2UgYSByZWdyZXNzaW9uLiBJdCBsb29rcyBsaWtlIHRo
-ZSBtb2RlbSBkb2VzCj4+IG5vdCBmdWxseSBjb21lIGJhY2sgZnJvbSBEM2NvbGQgb24gdGhpcyBt
-YWNoaW5lLCBhcyB5b3Ugc2FpZC4gSSB3aWxsCj4+IHRha2UgaXQgdG8gdGhlIFBDSSBhbmQgQUNQ
-SSBzaWRlIG5leHQsIHVubGVzcyB5b3Ugd291bGQgbGlrZSBtZSB0byB0cnkKPj4gc29tZXRoaW5n
-IG9uIHRoZSBNSEkgc2lkZSBmaXJzdC4KPj4gCj4KPlNvcnJ5LCBNSEkgaXMgaG9wZWxlc3MgaGVy
-ZS4KPgo+LSBNYW5pCj4KPi0tIAo+4K6u4K6j4K6/4K614K6j4K+N4K6j4K6p4K+NIOCumuCupOCu
-vuCumuCuv+CuteCuruCvjQo=
+Add a reset method for the device that goes through ACPI: where the
+firmware describes a platform level device reset (PLDR) as an ACPI
+method, that method can be used to reset the module.
+
+The method name is board specific: some firmware exposes a PowerResource
+_RST below the PCI device as "MRST._RST", while other boards may only
+have the device scope "_RST". Rather than making the name a per-board
+property, walk a list ordered from the most platform specific method to
+the most generic one and take the first name that resolves in the ACPI
+namespace. Both are relative paths from the device handle, so
+acpi_evaluate_object() resolves them and nothing has to be unwrapped.
+
+The order matters. "_RST" is the device scope function level reset,
+which must leave the device visible on the bus, so it only works while
+the device still answers. "MRST._RST" is the PowerResource reset, which
+power cycles the module regardless of device state. Try the former first
+and fall back to the latter.
+
+The chosen name is not cached in the driver state: struct mhi_pci_device
+is left untouched and the list is walked again when the reset runs. A
+NULL result keeps the generic MHI SoC reset, the same way fw and edl
+express "not supported".
+
+pci_save_state()/pci_restore_state() are not used around the ACPI call
+because they clobber dev->saved_config_space, which mhi_pci_reset_done()
+needs; pci_reset_function() recurses back through reset_prepare();
+pci_dev_acpi_reset() is not exported to modules. The call is skipped when
+oops_in_progress is set, since acpi_evaluate_object() allocates memory
+and takes ACPICA locks.
+
+CONFIG_MHI_PCI_GENERIC does not depend on CONFIG_ACPI, so the path is
+compiled out on such builds.
+
+Signed-off-by: Hongxing Xu <xing1989093@163.com>
+---
+ drivers/bus/mhi/host/pci_generic.c | 62 ++++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+
+diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
+index ca9ef4a..d87700e 100644
+--- a/drivers/bus/mhi/host/pci_generic.c
++++ b/drivers/bus/mhi/host/pci_generic.c
+@@ -8,12 +8,15 @@
+  * Copyright (C) 2020 Linaro Ltd <loic.poulain@linaro.org>
+  */
+ 
++#include <linux/acpi.h>
+ #include <linux/delay.h>
+ #include <linux/device.h>
+ #include <linux/mhi.h>
+ #include <linux/module.h>
+ #include <linux/pci.h>
+ #include <linux/pm_runtime.h>
++#include <linux/printk.h>
++#include <linux/slab.h>
+ #include <linux/timer.h>
+ #include <linux/workqueue.h>
+ 
+@@ -1180,6 +1183,60 @@ static bool mhi_pci_is_alive(struct mhi_controller *mhi_cntrl)
+ 	return true;
+ }
+ 
++#ifdef CONFIG_ACPI
++/*
++ * Platform level reset first, function level reset as fallback: "MRST._RST"
++ * power cycles the module whether or not the device still answers, while
++ * "_RST" only works on a live device. Both are relative to the device handle.
++ */
++static const char * const mhi_pci_acpi_reset_methods[] = {
++	"MRST._RST",
++	"_RST",
++};
++
++static const char *mhi_pci_probe_acpi_reset_method(struct pci_dev *pdev)
++{
++	acpi_handle handle = ACPI_HANDLE(&pdev->dev);
++	unsigned int i;
++
++	if (!handle)
++		return NULL;
++
++	for (i = 0; i < ARRAY_SIZE(mhi_pci_acpi_reset_methods); i++) {
++		const char *method = mhi_pci_acpi_reset_methods[i];
++
++		if (!acpi_has_method(handle, (char *)method))
++			continue;
++
++		return method;
++	}
++
++	return NULL;
++}
++
++static void mhi_pci_acpi_reset(struct mhi_controller *mhi_cntrl)
++{
++	struct pci_dev *pdev = to_pci_dev(mhi_cntrl->cntrl_dev);
++	struct acpi_buffer buffer = { ACPI_ALLOCATE_BUFFER, NULL };
++	const char *method = mhi_pci_probe_acpi_reset_method(pdev);
++	acpi_handle handle = ACPI_HANDLE(&pdev->dev);
++	acpi_status status;
++
++	/* acpi_evaluate_object() allocates and takes ACPICA locks: unsafe here */
++	if (oops_in_progress || !method)
++		return;
++
++	status = acpi_evaluate_object(handle, method, NULL, &buffer);
++	if (ACPI_FAILURE(status)) {
++		dev_err(&pdev->dev, "failed to execute ACPI %s: %s\n", method,
++			acpi_format_exception(status));
++		return;
++	}
++
++	kfree(buffer.pointer);
++}
++#endif /* CONFIG_ACPI */
++
+ static int mhi_pci_claim(struct mhi_controller *mhi_cntrl,
+ 			 unsigned int bar_num, u64 dma_mask)
+ {
+@@ -1435,6 +1492,11 @@ static int mhi_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	if (info->edl_trigger)
+ 		mhi_cntrl->edl_trigger = mhi_pci_generic_edl_trigger;
+ 
++#ifdef CONFIG_ACPI
++	if (mhi_pci_probe_acpi_reset_method(pdev))
++		mhi_cntrl->reset = mhi_pci_acpi_reset;
++#endif
++
+ 	if (info->sideband_wake) {
+ 		mhi_cntrl->wake_get = mhi_pci_wake_get_nop;
+ 		mhi_cntrl->wake_put = mhi_pci_wake_put_nop;
+-- 
+2.55.0.windows.3
+
