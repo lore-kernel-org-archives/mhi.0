@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798580591;
-	b=IOi1qKhKRoT2z7xX+tayKpKBzDdHM879zqgliKugANdIvbAPNMRCJlinTzSXeym3B4yB
-	 uZ9kKUngCqJBfpECHJsYmWad9PyXWpu9ngnIk6O/KoMCziTftzmPRLwwq9P9IPpSeuMix
-	 R7DrU2IYclV8W7cdvfMZbZx+noi4GAiMRvdgLHRV0WOVreY69kRGCU8dq9EvzrgAX8++j
-	 EGPNuK2CxdG3emJ7Rtb19HXFIsoZXug6NARNpb2DNR16ayWq9FtIVkKQE2IXJY7eV/OUQ
-	 /CC7Lr2KeYMf4lI8wg669YML4rdsyQITKJHpEnAU08rENrqp21shOHrUFHb9OoQCDIw==
+	t=1798613078;
+	b=M58W12AS6zK9Rmbi6sKE3XNIxPUultKCa8jzAQz6vZqua9ao+R+SlDddt8zInMDwGO0K
+	 lojJd9sVztcx5gaWEiNnncNNVh5FB1jVLA7WobGvKczchDGi91x3FEDyMfgY0BhGRTlPg
+	 ASRgJ7TT6p+MQS81Qy+E528c5yeB4Qge01IaALyQ3AR/1ULxl8pq5PEND8B62VlwJNo+2
+	 6xKAObsC+z6oRneCnDvyVjOqwPccqFsANO0J1p2mp5sSZMU1YHrLW/15EMXdfr38hW0ov
+	 aSv1QJuXV4e78jCmSdMgAOfqtU8235xMPSPCgUz5adqJOS3MIdnIJ6pa5GrLd8zdC0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798580591;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=dTRzZ816lqX1Y+Ll/5FDxzXdIhVXiHBCTxWW1AjpVcs=;
-	b=SCYxz5g3BJIAX/9RLP0Ed2s9uV0xj3ydbw0ybjxZtsrzfMT/LpbNMazK/3KUXiaQJpsk
-	 ejn6PRTTrhZz925/pBBjV3tln/etdk5PbXzN3MgTLAyarrqN9Cli9rQdq8R8A10XFdl4O
-	 a4H3IGN55mXxPHkQ3EyR7FsrWKOk3UUMXbg34FO91FwUfP7tCgnub9nEN0ccHwW6iYEBD
-	 tVqslyDSRIBuFykPsfguuO84S0j2FeS2DNox+zycVS5ixkNiED/zYIAMl/TL9vhtkmJjI
-	 HLHRIXSAnHTyhK46OFjxuKmo8A4Y/kZQp89MvkiiO5OW/ztWODncScBWeF+aQhxkvqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613078;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=3TcduSxVe2Vq9hv3wBYJCSdvf9+hOlesrvvSVWGV8LQ=;
+	b=RYcglNyrAglVYKNnBFd9YTqIDSw2EIuHzH4zTcuxrR5D5cYoUMJjkS4bF/jtlxzvOux/
+	 iSHhWZlR6HyxgsYepyQT84G7g/JLiesCxuLornm/DRrF1LM8QRUMqZ2oDmzWUO66H/Nxn
+	 YMoGjSX1p/rYFfG0cHQW4QZtUcE3iM69icLscsWyO2/mhEvNPo+sweb8tnmdxOkyvDv+a
+	 5f2foCoNSLZ0kj7xPhxkm74elN0i/gLZ0aR3TKKU6JLcfjibckK+0aYFX7L/DLs7fDJjR
+	 3A90gKDHjAlGkt+HcBX9GcrOADSz0w/1u4kVspYaO4MHzhb5Lpjomsy/rhRG+QZPQGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jiIDDknf;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mKaW0TMF;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8409E606A31F;
-	Tue, 29 Dec 2026 21:43:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8409E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C042606A68D
+	for <mhi@lists.linux.dev>; Wed, 30 Dec 2026 06:44:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C042606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jiIDDknf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798580590; x=1830116590;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=dTRzZ816lqX1Y+Ll/5FDxzXdIhVXiHBCTxWW1AjpVcs=;
-  b=jiIDDknfpnmSOMlrZjK7/Sx5JgqMoFfParUrqRGVnXxxmYQ/8QefySRA
-   d4aPRX9JbaLew2bvhOM9rCl49VnZMNXan64CTILtRz8DtdEWw3AUtIQA6
-   qbjBiOuMORQlzA8nfRAyoNzFbo41r08N2iac+B3kCUlZAj2e4P0k1rFeZ
-   lIBDDEHBKox7/pnMvh9SbzdgpXjHXjbNkaMoZRHcM/aKhht2I54lcjAYy
-   JSSemT1PGUTIqErrd9TX+HX1sur2grn9/VDBGwtLMJQE1p0VWTdT0FxrV
-   486hyIgOkfftRcp2M7OTqmuoe/PMvDPd6b9k+EXn5llHRIjtjlSCFP/C6
-   Q==;
-X-CSE-ConnectionGUID: vXDT6+b2T5KCaAPF/5D+AA==
-X-CSE-MsgGUID: X7ofKHOXRZStWuCa3JcVsA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7402200"
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7402200"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 13:43:09 -0800
-X-CSE-ConnectionGUID: QZui+fCuT46wrtPH3p8DOQ==
-X-CSE-MsgGUID: piwkx84tSlOdIi7uNqeLzA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="20618594"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 29 Dec 2026 13:43:08 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xieyH-000000004M3-0U0r;
-	Tue, 29 Dec 2026 21:43:05 +0000
-Date: Tue, 29 Dec 2026 22:42:29 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hongxing Xu <xing1989093@163.com>, loic.poulain@oss.qualcomm.com
-Cc: oe-kbuild-all@lists.linux.dev, mhi@lists.linux.dev,
-	jeff.hugo@oss.qualcomm.com, Manivannan Sadhasivam <mani@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] bus: mhi: host: pci_generic: Add ACPI reset support
-Message-ID: <20261229223819.meBrdL7c-lkp@intel.com>
-References: <20261229134953.1162-1-xing1989093@163.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mKaW0TMF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=3T
+	cduSxVe2Vq9hv3wBYJCSdvf9+hOlesrvvSVWGV8LQ=; b=mKaW0TMFJbxCyYIHN9
+	X2PgJlfGnKNYkXSEfcjfnUNTwLZvJTqIvVvQzStFGCn5RKg1C0GvsVSaenedJsb6
+	4ZYiSHgWuWVSb8WPiKTh91rzhtWyhb0qgStHAiVfY1/bUhL/wDZt5RkfFkCzIagQ
+	FClLAlVKxVwEGXahuvnfxhyus=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wC3vxNEqDRr8gBJSQ--.59756S2;
+	Wed, 30 Dec 2026 14:44:24 +0800 (CST)
+From: Hongxing Xu <xing1989093@163.com>
+To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+	mhi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] bus: mhi: host: Add debug port personality switching
+Date: Wed, 30 Dec 2026 14:44:07 +0800
+Message-Id: <20261230064407.1210-1-xing1989093@163.com>
+X-Mailer: git-send-email 2.40.0.windows.1
+In-Reply-To: <6b3fbc60-34ec-4b7e-bbc7-84a0ec5d496e@oss.qualcomm.com>
+References: <6b3fbc60-34ec-4b7e-bbc7-84a0ec5d496e@oss.qualcomm.com>
 X-Mailing-List: mhi@lists.linux.dev
 List-Id: <mhi.lists.linux.dev>
 List-Post: <mailto:mhi@lists.linux.dev>
@@ -83,78 +64,47 @@ List-Unsubscribe: <mailto:mhi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mhi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229134953.1162-1-xing1989093@163.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wC3vxNEqDRr8gBJSQ--.59756S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AFWDJF4xJr4kCF13tr1xuFg_yoW8Gw4kpw
+	s8KF90qr4kWw1fAry8X3yxGrWSka95G345GryrZ34jvr15uF9F934fKrW8ZFZ8Xrn5Xr4Y
+	kF9293sxJFWkAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UZiSLUUUUU=
+X-CM-SenderInfo: 50lqwiqzyzimqt6rljoofrz/xtbC-Agk4Gs0qEho7AAA3L
 
-Hi Hongxing,
+Thanks Jeff and Mani. You are right that the premise needs work before
+the implementation details matter. I will drop patch 2 for now, since
+hiding DIAG on sdx65/sdx55/sdx24 is a regression I did not justify.
 
-kernel test robot noticed the following build warnings:
+On why this has to be sysfs rather than the existing MHI debugfs: it is
+because MHI debugfs is not available on every OS image. I checked stock
+Ubuntu 26.04 and Ubuntu 26.10, installed from images downloaded from
+ubuntu.com:
 
-[auto build test WARNING on v7.4]
-[also build test WARNING on linus/master next-20261229]
-[cannot apply to mani-mhi/mhi-next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+  $ grep CONFIG_MHI_BUS_DEBUG /boot/config-$(uname -r)
+  CONFIG_MHI_BUS_DEBUG is not set
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Hongxing-Xu/bus-mhi-host-pci_generic-Add-ACPI-reset-support/20261229-214953
-base:   v7.4
-patch link:    https://lore.kernel.org/r/20261229134953.1162-1-xing1989093%40163.com
-patch subject: [PATCH] bus: mhi: host: pci_generic: Add ACPI reset support
-config: x86_64-rhel-9.9-ltp (https://download.01.org/0day-ci/archive/20261229/20261229223819.meBrdL7c-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229223819.meBrdL7c-lkp@intel.com/reproduce)
+Since not all OS images support this MHI debugfs interface, so I did not
+choose to mhi debug fs method.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229223819.meBrdL7c-lkp@intel.com/
+Let me add the background and purpose of this patch, which I should have
+given from the start. 
 
-All warnings (new ones prefixed by >>):
+We have an Ubuntu OS Linux project running on a QC
+SDX75m chip. The current MHI driver creates a device node in /dev for
+every channel we configure, including DIAG, AT and ADB. These ports are
+very useful for developers debugging a WWAN module, but from an end
+user's point of view they do not need to care about them.
 
-   drivers/bus/mhi/host/pci_generic.c: In function 'mhi_pci_acpi_reset':
->> drivers/bus/mhi/host/pci_generic.c:1229:47: warning: passing argument 2 of 'acpi_evaluate_object' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
-    1229 |         status = acpi_evaluate_object(handle, method, NULL, &buffer);
-         |                                               ^~~~~~
-   In file included from include/acpi/acpi.h:31,
-                    from include/linux/acpi.h:27,
-                    from drivers/bus/mhi/host/pci_generic.c:11:
-   include/acpi/acpixf.h:557:62: note: expected 'acpi_string' {aka 'char *'} but argument is of type 'const char *'
-     557 |                                                  acpi_string pathname,
-         |                                                  ~~~~~~~~~~~~^~~~~~~~
-   include/acpi/acpixf.h:61:9: note: in definition of macro 'ACPI_EXTERNAL_RETURN_STATUS'
-      61 |         prototype;
-         |         ^~~~~~~~~
+Our goal is simple: DIAG, AT and ADB should only be exposed when they
+are actually needed, for example when capturing logs or when a developer
+is debugging, and hidden the rest of the time so that users do not see
+them.
 
+Given the above, I would like to ask for your advice: if this goal is
+worth solving in the kernel at all, what would be the acceptable way to
+do it? Any direction from you is very welcome.
 
-vim +1229 drivers/bus/mhi/host/pci_generic.c
+Thanks,
+Hongxing
 
-  1216	
-  1217	static void mhi_pci_acpi_reset(struct mhi_controller *mhi_cntrl)
-  1218	{
-  1219		struct pci_dev *pdev = to_pci_dev(mhi_cntrl->cntrl_dev);
-  1220		struct acpi_buffer buffer = { ACPI_ALLOCATE_BUFFER, NULL };
-  1221		const char *method = mhi_pci_probe_acpi_reset_method(pdev);
-  1222		acpi_handle handle = ACPI_HANDLE(&pdev->dev);
-  1223		acpi_status status;
-  1224	
-  1225		/* acpi_evaluate_object() allocates and takes ACPICA locks: unsafe here */
-  1226		if (oops_in_progress || !method)
-  1227			return;
-  1228	
-> 1229		status = acpi_evaluate_object(handle, method, NULL, &buffer);
-  1230		if (ACPI_FAILURE(status)) {
-  1231			dev_err(&pdev->dev, "failed to execute ACPI %s: %s\n", method,
-  1232				acpi_format_exception(status));
-  1233			return;
-  1234		}
-  1235	
-  1236		kfree(buffer.pointer);
-  1237	}
-  1238	#endif /* CONFIG_ACPI */
-  1239	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
